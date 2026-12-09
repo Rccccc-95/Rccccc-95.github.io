@@ -27,7 +27,10 @@ python3 -m http.server 8000 --directory _site
 ## Update content / 内容维护
 
 - `data/profile.json`: English and Chinese biography, research, career, education, awards, academic service, recruitment, and news.
-- `data/publications.json`: One shared bibliography for both languages. Edit titles, authors, venue, year, DOI, URL, and topic tags here. `selected: true` includes a paper on the homepage.
+- `data/publications.json`: One shared bibliography for both languages. Edit titles, authors, venue, year, DOI, URL, and topic tags here. `selected: true` includes a paper on the homepage; `selectedOrder` sets its position. The current selection has seven first-author papers plus the co-first-authored Nature Reviews Electrical Engineering review.
+- `data/paper-images.json`: Original article thumbnail paths, bilingual alt text, figure identifiers, and source/credit links for homepage selected papers. Full publication lists remain compact.
+- `assets/brand-mark.png`: CR monogram with an orbital motif.
+- `assets/fonts/`: Locally hosted Noto Sans CJK subsets, ensuring sans-serif Chinese typography.
 - `assets/portrait.jpg`: Portrait from the current UCAS profile.
 - `assets/site.css`: Layout and typography.
 - `assets/site.js`: Optional progressive enhancement for navigation and publication filters.
@@ -40,10 +43,14 @@ To refresh the committed root HTML for branch-based deployment, run `python3 scr
 ## Bibliography conventions
 
 - `type`: `journal`, `conference`, or `preprint`.
-- `topics`: any of `quantum`, `federated`, `energy`, `trustworthy`, `foundation`.
+- `topics`: any of `aerospace`, `quantum`, `federated`, `foundation`, `energy`, `trustworthy`, `communications`. A paper can have multiple relevant themes.
 - `yearBasis: "acceptance"`: clearly marks an acceptance year where the final journal issue year was not verified.
 - `urlLabel: "Scholar search"`: denotes a title search rather than a verified publisher link.
-- `note`: records early-access/issue-year differences.
+- `note` / `noteZh`: bilingual status or authorship notes, including early-access/issue-year differences.
+- `arxivUrl`: links an available manuscript without duplicating a journal record. Unpublished arXiv manuscripts use `type: "preprint"` and are visibly identified.
+- `firstAuthor` / `coFirstAuthor`: verified author roles; `equalContributionAuthors` records co-first authorship.
+
+The December 2026 revision contains 83 records, including 10 preprints and 20 arXiv manuscript links. To refresh local Chinese font subsets after content edits, run `python3 scripts/subset_fonts.py` on a maintenance system with FontTools and Noto Sans CJK installed; the normal build requires no font tooling.
 
 The bibliography was reconciled in December 2026 with the former homepage, proceedings, publisher records, author repositories, and institutional sources. Google Scholar could not be read directly during this update; this website does **not** automatically scrape or synchronize Scholar. The supplied Scholar profile remains prominently linked. See `data/PUBLICATIONS_NOTES.md` for source corrections and limitations. Unverified submission records are not presented as published papers.
 

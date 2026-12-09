@@ -2,14 +2,15 @@
 
 Reviewed 9 December 2026.
 
-`publications.json` contains 67 deduplicated entries: the original homepage's published/accepted list, papers whose former submission records could be matched to published versions, and newly verified public work. This is a maintained bibliography, not a live Google Scholar feed or a claim that all 67 entries were independently reverified. Google Scholar's profile was inaccessible during the update; the homepage should retain a prominent link to the supplied Scholar profile for the latest complete record.
+`publications.json` contains 83 deduplicated entries: the original homepage's published/accepted list, papers whose former submission records could be matched to published versions, and newly verified public work. This is a maintained bibliography, not a live Google Scholar feed or a claim that all 83 entries were independently reverified. Google Scholar's profile was inaccessible during the update; the homepage should retain a prominent link to the supplied Scholar profile for the latest complete record.
 
 ## Display conventions
 
-- Use `yearBasis: "acceptance"` to label an entry as **Accepted YEAR**, rather than implying that year is the final journal issue year. Fifteen older entries retain the original homepage's explicitly stated acceptance year.
+- Use `yearBasis: "acceptance"` to label an entry as **Accepted YEAR**, rather than implying that year is the final journal issue year. Fourteen older entries retain the original homepage's explicitly stated acceptance year.
 - Render `urlLabel` as the link label. `Scholar search` denotes a title search, not a direct publisher paper link.
-- Eight `selected: true` entries form a representative selection; this selection is editorial and can be changed without affecting the complete list.
-- The RingMoClaw entry is explicitly a preprint. The secure-aggregation journal entry links to its arXiv version because its final DOI was not verified against a primary source.
+- Eight `selected: true` entries, ordered by `selectedOrder`, form the homepage selection: seven papers with Chao Ren as the first-named author, plus the Nature Reviews Electrical Engineering review with Chao Ren as a verified co-first author. `firstAuthor` denotes first-named authorship; `coFirstAuthor` and `equalContributionAuthors` preserve the Nature article’s equal-contribution statement.
+- Preprints remain explicitly labelled as preprints, separate from published or accepted journal articles. When a published record already exists, its arXiv manuscript is an additional `arxivUrl`/`pdfUrl`, not a duplicate publication. The secure-aggregation journal entry links to its arXiv version because its final DOI was not verified against a primary source.
+- Research topics are nonexclusive: `aerospace` (aerospace and remote sensing), `quantum`, `federated`, `foundation`, `energy`, `trustworthy`, and `communications`. Power-system dynamic security assessment is classified under energy; the trustworthy topic is reserved for explicit privacy, robustness, interpretability, credibility, or adversarial-security contributions. Every entry has at least one topic.
 - Original corresponding-author asterisks are omitted; author ordering is retained or corrected against the sources below. Older entries retain author initials where the original homepage was the available source.
 - `unverified-submissions.json` is an internal migration inventory. **Do not publish or render it as a publication list.** It contains original submission claims with no independently verified outcome.
 
@@ -35,6 +36,47 @@ Reviewed 9 December 2026.
 - **Fluid Antenna Systems**: original JSAC submission; published in **IEEE Transactions on Communications**, 74, 9970–9984 (2026), with corrected author order. https://cordis.europa.eu/project/id/101072375/results; https://doi.org/10.1109/TCOMM.2026.3698822.
 - **Learning Redundancy-Aware Representations**: revised title replaces original "Redundancy-free" draft and fixes Zhonghao Lyu's name. WCNC 2026. https://scholars.hsu.edu.hk/en/publications/learning-redundancy-aware-representations-for-robust-multi-modal-/.
 - **SAR foundation models: a comprehensive review of data, models, and applications**: new 2026 publication. https://link.springer.com/article/10.1007/s11432-026-5040-3.
-- **RingMoClaw**: new September 2026 public preprint. https://arxiv.org/abs/2609.00814.
+- **RingMoClaw**: September 2026 public preprint, now matched to the published IEEE TGRS version; the arXiv version remains linked. https://arxiv.org/abs/2609.00814; https://doi.org/10.1109/TGRS.2026.3734082.
+
+## Selected papers and verified figures
+
+The final eight-paper homepage selection is: Quantum computing for smart grid; Advances and Open Challenges in Federated Foundation Models; Enhancing Dynamic Security Assessment in Smart Grids Through Quantum Federated Learning; Toward Quantum Federated Learning; Achieving 500X Acceleration; QFDSA; SecFedSA; and Understanding Discrepancy of Power System Dynamic Security Assessment with Unknown Faults. Each has an original-paper figure recorded in `paper-images.json`. The QFEVAL and ESQFL publications remain in the complete bibliography.
+
+**Understanding Discrepancy** was corrected from accepted 2023 to final issue 2024: CSEE Journal of Power and Energy Systems 10(1), 427–431. Full authors: Chao Ren, Han Yu, Yan Xu and Zhao Yang Dong. Primary source: https://www.sciopen.com/article/10.17775/CSEEJPES.2023.00230; original PDF: https://www.sciopen.com/local/article_pdf/10.17775/CSEEJPES.2023.00230.pdf.
+
+## December 2026 additions
+
+- **Quantum computing for smart grid**: Nature Reviews Electrical Engineering 3(7), 406–420 (2026), online 21 May 2026. The publisher explicitly states that Fanfan Lin, Zeheng Wang, Chao Ren and Xinze Li contributed equally. DOI/title/authors/issue checked against the publisher HTML and Monash institutional record: https://www.nature.com/articles/s44287-026-00295-6; https://research.monash.edu/en/publications/quantum-computing-for-smart-grid/.
+- **Conflict-averse federated multi-task learning for power system stability assessment**: Applied Energy 423, 128363 (15 November 2026). https://www.sciencedirect.com/science/article/pii/S0306261926010172.
+- **Enhancing credibility of transient stability assessment under stochastic operation modes in power systems: An incremental dataset recognition approach**: Electric Power Systems Research 253, 112435 (2026). https://www.sciencedirect.com/science/article/pii/S0378779625010223.
+- **An Efficient GPU-Based Halpern Accelerating Algorithm for Large-Scale DC Optimal Power Flow**: IEEE Transactions on Power Systems 41(3), 2187–2204 (May 2026), author list and final citation verified in the institutional manuscript record: https://ira.lib.polyu.edu.hk/handle/10397/117738.
+- **A Generic Scene-Dependent Credibility Evaluation Framework**: updated the prior 2025 listing to final IEEE Transactions on Power Systems 41(1), 773–776 (2026), restored full authors and DOI 10.1109/TPWRS.2025.3633106. KTH institutional author record: https://kth.diva-portal.org/smash/person.jsf?pid=authority-person%3A114525.
+
+Ten additional arXiv records were verified against primary arXiv records or the primary arXiv search index. Dates below use initial preprint publication, not the last revision date.
+
+| Paper | arXiv | First posted |
+| --- | --- | --- |
+| Generative AI-enabled Quantum Computing Networks and Intelligent Resource Allocation | https://arxiv.org/abs/2401.07120 | 13 January 2024 |
+| pFedMoE: Data-Level Personalization with Mixture of Experts for Model-Heterogeneous Personalized Federated Learning | https://arxiv.org/abs/2402.01350 | 2 February 2024 |
+| pFedAFM: Adaptive Feature Mixture for Batch-Level Personalization in Heterogeneous Federated Learning | https://arxiv.org/abs/2404.17847 | 27 April 2024 |
+| Federated Graph Learning with Adaptive Importance-based Sampling | https://arxiv.org/abs/2409.14655 | 23 September 2024 |
+| Heterogeneity-Aware Client Sampling for Optimal and Efficient Federated Learning | https://arxiv.org/abs/2505.11304 | 16 May 2025 |
+| Orbit-Planner: Towards Latent World Models for On-Orbit Obstacle Avoidance of Satellite Agents | https://arxiv.org/abs/2608.16651 | 17 August 2026 |
+| PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing | https://arxiv.org/abs/2609.18329 | 16 September 2026 |
+| RSure-Agent: Reliable Use of Tool Observations for Remote Sensing Agents | https://arxiv.org/abs/2610.04836 | 4 October 2026 |
+| DisasterAgent: An Evidence-Driven Agent for Verifiable Disaster Report Generation From Remote Sensing Imagery | https://arxiv.org/abs/2611.13776 | 10 November 2026 |
+| Dual-Space Discrepancy Sampling for Explainable Federated Active Learning | https://arxiv.org/abs/2612.09536 | 6 December 2026 |
+
+The last record’s arXiv comments state “Accepted by AAAI-27”. It is retained under its 2026 preprint date with the acceptance noted, not represented as a completed 2027 proceedings publication. pFedMoE is explicitly the arXiv version whose author list contains Chao Ren; do not substitute a later journal version with a different author list. PDA++ is described as an extended journal manuscript, not a verified accepted journal publication.
+
+Added arXiv links to ten existing records: Cooperative Gradient Coding (2507.05230), Coding-Enforced Robust Secure Aggregation (2507.07565), Computation-Resource-Efficient Task-Oriented Communications (2507.07422), Ten Challenging Problems in Federated Foundation Models (2502.12176), Fairness-Aware Multi-Server Federated Learning (2403.09153), Advances and Open Challenges (2404.15381), Matryoshka Representation Learning (2406.00488), Toward Quantum Federated Learning (2306.09912), Towards Explainable Quantum AI (2512.14181), and RingMoClaw (2609.00814).
+
+Three additional aerospace journal records were checked against IEEE-deposited Crossref metadata, including Chao Ren’s exact ORCID 0000-0001-9096-8792 and Chinese Academy of Sciences affiliation:
+
+- **UniEarth: A Unified Foundation Model for Remote Sensing Image Generation and Understanding**, IEEE TGRS 64, article 4707619 (2026): https://doi.org/10.1109/TGRS.2026.3725838; publisher https://ieeexplore.ieee.org/document/11661769/.
+- **PhysOS-Bench: A Physics-Aware Benchmark for Optical–SAR Translation With Foundation Models**, IEEE JSTARS 19, 37213–37234 (2026): https://doi.org/10.1109/JSTARS.2026.3746285; publisher https://ieeexplore.ieee.org/document/11746002/.
+- **RingMoClaw: An Experience-Inspired Multiagent Framework for Self-Evolving Research in Remote Sensing**, IEEE TGRS 64, article 5646019 (2026): https://doi.org/10.1109/TGRS.2026.3734082; publisher https://ieeexplore.ieee.org/document/11693062/. Updated the existing preprint record instead of adding a duplicate.
+
+The uploaded CV supplies draft titles and historical submission statuses. Submitted manuscripts without a publicly verifiable author/title match were not promoted into published records. In particular, pFedLoRA’s public author list omits Chao Ren; GenMQD and the quantum encoding/SPSA draft titles were not independently attributed to public publications. RSure-Agent’s latest arXiv v2 HTML (23 October 2026) was retrieved directly and confirms Chao Ren as a coauthor; the latest verified author list is used.
 
 Identity disambiguation: Chao Ren, ORCID 0000-0001-9096-8792, DBLP Chao Ren 0006. Do not mix in Sichuan University image-restoration author Chao Ren or University of Science and Technology Beijing author Chao Ren.

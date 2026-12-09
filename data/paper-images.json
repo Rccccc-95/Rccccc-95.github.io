@@ -1,0 +1,72 @@
+{
+  "quantum-computing-for-smart-grid": {
+    "path": "assets/papers/quantum-smart-grid.webp",
+    "altEn": "Hierarchy of a smart grid and power-electronic converters, from the review article.",
+    "altZh": "综述论文中的智能电网分层结构及电力电子变换器。",
+    "sourceUrl": "https://www.nature.com/articles/s44287-026-00295-6/figures/1",
+    "figure": "Fig. 1",
+    "credit": "Fanfan Lin et al., Nature Reviews Electrical Engineering (2026). © Springer Nature."
+  },
+  "advances-and-open-challenges-in-federated-foundation-models": {
+    "path": "assets/papers/fed-foundation-models.webp",
+    "altEn": "Taxonomy of federated foundation models, covering efficiency, trustworthiness and incentivization.",
+    "altZh": "联邦基础模型分类，涵盖效率、可信性和激励机制。",
+    "sourceUrl": "https://arxiv.org/html/2404.15381v3#S2.F2",
+    "figure": "Fig. 2",
+    "credit": "Chao Ren et al., Advances and Open Challenges in Federated Foundation Models. Figure from the author preprint."
+  },
+  "achieving-500x-acceleration-for-adversarial-robustness-verification-of-tree-based-smart-grid-dynamic": {
+    "path": "assets/papers/robustness-500x.webp",
+    "altEn": "Illustration of adversarial examples and certified regions for tree-based assessment models.",
+    "altZh": "树模型评估中的对抗样本与鲁棒性区域示意图。",
+    "sourceUrl": "https://www.ieee-jas.net/article/doi/10.1109/JAS.2023.124053",
+    "figure": "Fig. 1",
+    "credit": "Chao Ren et al., IEEE/CAA Journal of Automatica Sinica (2024). © IEEE/CAA."
+  },
+  "secfedsa-a-secure-differential-privacy-based-federated-learning-approach-for-smart-cyber-physical-gr": {
+    "path": "assets/papers/secfedsa.webp",
+    "altEn": "SecFedSA architecture with local model training, differential privacy and federated aggregation.",
+    "altZh": "SecFedSA框架：本地模型训练、差分隐私保护与联邦聚合。",
+    "sourceUrl": "https://doi.org/10.1109/JIOT.2023.3308170",
+    "figure": "Fig. 1",
+    "credit": "Chao Ren et al., IEEE Internet of Things Journal (2024). © IEEE."
+  },
+  "toward-quantum-federated-learning": {
+    "path": "assets/papers/toward-qfl.webp",
+    "altEn": "Taxonomy connecting federated learning, quantum computing, efficient QFL and secured QFL.",
+    "altZh": "连接联邦学习、量子计算、高效量子联邦学习和安全量子联邦学习的分类框架。",
+    "sourceUrl": "https://arxiv.org/pdf/2306.09912",
+    "figure": "Fig. 4",
+    "caption": "The proposed QFL taxonomy.",
+    "credit": "Chao Ren et al., Towards Quantum Federated Learning, arXiv:2306.09912v4, Fig. 4 (2024).",
+    "note": "Extracted from the author preprint; publication title is Toward Quantum Federated Learning. Figure only, resized to 640 px."
+  },
+  "enhancing-dynamic-security-assessment-in-smart-grids-through-quantum-federated-learning": {
+    "path": "assets/papers/enhancing-qfl.webp",
+    "altEn": "Framework of the quantum federated learning model for dynamic security assessment in smart grids.",
+    "altZh": "面向智能电网动态安全评估的量子联邦学习模型框架。",
+    "sourceUrl": "https://doi.org/10.1109/TASE.2024.3486070",
+    "figure": "Fig. 1",
+    "caption": "Framework of the proposed QFLDSA model.",
+    "credit": "Chao Ren et al., IEEE Transactions on Automation Science and Engineering, Fig. 1. © 2024 The Authors, CC BY 4.0.",
+    "imageSourceUrl": "http://www.researchgate.net/publication/383704472/figure/fig1/AS:11431281289836434@1731395474315/Framework-of-the-proposed-QFLDSA-model.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseSourceUrl": "https://scholars.cityu.edu.hk/ws/portalfiles/portal/523795668/257451401.pdf"
+  },
+  "understanding-discrepancy-of-power-system-dynamic-security-assessment-with-unknown-faults-a-reliable": {
+    "path": "assets/papers/reliable-transfer-learning.webp",
+    "altEn": "Three-stage training process for reliable transfer learning with domain discrepancies.",
+    "altZh": "考虑域差异的可靠迁移学习三阶段训练过程。",
+    "sourceUrl": "https://www.sciopen.com/article/10.17775/CSEEJPES.2023.00230",
+    "figure": "Fig. 2",
+    "credit": "Chao Ren et al., CSEE Journal of Power and Energy Systems (2024). © CSEE, CC BY-NC-ND 4.0."
+  },
+  "qfdsa-a-quantum-secured-federated-learning-system-for-smart-grid-dynamic-security-assessment": {
+    "path": "assets/papers/qfdsa.webp",
+    "altEn": "Original paper schematic of a measurement-device-independent quantum key distribution system.",
+    "altZh": "论文中的测量设备无关量子密钥分发系统示意图。",
+    "sourceUrl": "https://doi.org/10.1109/JIOT.2023.3321793",
+    "figure": "Fig. 1",
+    "credit": "Chao Ren et al., IEEE Internet of Things Journal (2024), Fig. 1. © IEEE. Extracted from the original article in a public document preview."
+  }
+}

@@ -1,5 +1,38 @@
 [
   {
+    "id": "quantum-computing-for-smart-grid",
+    "title": "Quantum computing for smart grid",
+    "authors": "Fanfan Lin, Zeheng Wang, Chao Ren, Xinze Li, Juan José Rodríguez-Andina, Sergio Vazquez, H. Alan Mantooth, Mikael Skoglund, Timothy van der Laan, Muhammad Usman",
+    "venue": "Nature Reviews Electrical Engineering",
+    "shortVenue": "Nat. Rev. Electr. Eng.",
+    "year": 2026,
+    "type": "journal",
+    "topics": [
+      "quantum",
+      "energy"
+    ],
+    "url": "https://www.nature.com/articles/s44287-026-00295-6",
+    "source": "https://www.nature.com/articles/s44287-026-00295-6",
+    "doi": "10.1038/s44287-026-00295-6",
+    "volume": "3",
+    "issue": "7",
+    "pages": "406–420",
+    "publishedOnline": "2026-05-21",
+    "coFirstAuthor": true,
+    "equalContributionAuthors": [
+      "Fanfan Lin",
+      "Zeheng Wang",
+      "Chao Ren",
+      "Xinze Li"
+    ],
+    "note": "Fanfan Lin, Zeheng Wang, Chao Ren and Xinze Li contributed equally.",
+    "noteZh": "Fanfan Lin、Zeheng Wang、Chao Ren 和 Xinze Li 为共同第一作者。",
+    "urlLabel": "Paper",
+    "firstAuthor": false,
+    "selected": true,
+    "selectedOrder": 1
+  },
+  {
     "id": "advances-and-open-challenges-in-federated-foundation-models",
     "title": "Advances and Open Challenges in Federated Foundation Models",
     "authors": "Chao Ren, Han Yu, Hongyi Peng, Xiaoli Tang, Bo Zhao, Liping Yi, Alysa Ziying Tan, Yulan Gao, Anran Li, Xiaoxiao Li, Zengxiang Li, Qiang Yang",
@@ -16,7 +49,11 @@
     "source": "https://doi.org/10.1109/COMST.2025.3552524",
     "doi": "10.1109/COMST.2025.3552524",
     "note": "Online publication: 2025; volume 28 issue year: 2026.",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": true,
+    "selectedOrder": 2,
+    "arxivUrl": "https://arxiv.org/abs/2404.15381",
+    "pdfUrl": "https://arxiv.org/pdf/2404.15381"
   },
   {
     "id": "enhancing-dynamic-security-assessment-in-smart-grids-through-quantum-federated-learning",
@@ -36,24 +73,31 @@
     "source": "https://doi.org/10.1109/TASE.2024.3486070",
     "doi": "10.1109/TASE.2024.3486070",
     "note": "Online publication: 2024; volume 23 issue year: 2026.",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": true,
+    "selectedOrder": 3
   },
   {
-    "id": "towards-explainable-quantum-ai-informing-the-encoder-selection-of-quantum-neural-networks-via-visual",
-    "title": "Towards Explainable Quantum AI: Informing the Encoder Selection of Quantum Neural Networks via Visualization",
-    "authors": "Shaolun Ruan, Feng Liang, Rohan Ramakrishna, Chao Ren, Rudai Yan, Qiang Guan, Jiannan Li, Yong Wang",
-    "venue": "IEEE Transactions on Visualization and Computer Graphics",
-    "shortVenue": "TVCG",
+    "id": "a-generic-scene-dependent-credibility-evaluation-framework-for-machine-learning-based-transient-stab",
+    "title": "A Generic Scene-Dependent Credibility Evaluation Framework for Machine Learning-based Transient Stability Assessment of Power Systems",
+    "authors": "Jiacheng Liu, Jun Liu, Tao Ding, Chao Ren, Rudai Yan",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
     "year": 2026,
     "type": "journal",
     "topics": [
-      "quantum"
+      "energy",
+      "trustworthy"
     ],
-    "url": "https://doi.org/10.1109/TVCG.2026.3694424",
-    "selected": true,
-    "source": "https://doi.org/10.1109/TVCG.2026.3694424",
-    "doi": "10.1109/TVCG.2026.3694424",
-    "urlLabel": "Paper"
+    "url": "https://doi.org/10.1109/TPWRS.2025.3633106",
+    "selected": false,
+    "source": "https://kth.diva-portal.org/smash/person.jsf?pid=authority-person%3A114525",
+    "urlLabel": "Paper",
+    "firstAuthor": false,
+    "doi": "10.1109/TPWRS.2025.3633106",
+    "volume": "41",
+    "issue": "1",
+    "pages": "773–776"
   },
   {
     "id": "admm-based-adversarial-false-data-injection-attacks-against-multi-label-locational-detection",
@@ -64,13 +108,36 @@
     "year": 2026,
     "type": "journal",
     "topics": [
-      "energy"
+      "trustworthy"
     ],
     "url": "https://doi.org/10.1109/TDSC.2025.3605689",
     "selected": false,
     "source": "https://doi.org/10.1109/TDSC.2025.3605689",
     "doi": "10.1109/TDSC.2025.3605689",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": false
+  },
+  {
+    "id": "an-efficient-gpu-based-halpern-accelerating-algorithm-for-large-scale-dc-optimal-power-flow",
+    "title": "An Efficient GPU-Based Halpern Accelerating Algorithm for Large-Scale DC Optimal Power Flow",
+    "authors": "Qi Wang, Guojun Zhang, Yue Yang, Chao Ren, Wenchuan Wu, Xinyuan Zhao, Mikael Skoglund, Defeng Sun",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
+    "year": 2026,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://doi.org/10.1109/TPWRS.2025.3635652",
+    "source": "https://ira.lib.polyu.edu.hk/handle/10397/117738",
+    "doi": "10.1109/TPWRS.2025.3635652",
+    "volume": "41",
+    "issue": "3",
+    "pages": "2187–2204",
+    "preprintUrl": "https://ira.lib.polyu.edu.hk/bitstream/10397/117738/1/Wang_Efficient_Gpu-based_Halpern.pdf",
+    "urlLabel": "Paper",
+    "firstAuthor": false,
+    "selected": false
   },
   {
     "id": "coding-enforced-robust-secure-aggregation-for-federated-learning-under-unreliable-communication",
@@ -82,12 +149,106 @@
     "type": "journal",
     "topics": [
       "federated",
-      "trustworthy"
+      "trustworthy",
+      "communications"
     ],
     "url": "https://arxiv.org/abs/2507.07565",
     "selected": false,
     "source": "https://www.kth.se/profile/mingx/publications/?l=en",
-    "urlLabel": "Preprint"
+    "urlLabel": "Preprint",
+    "firstAuthor": false,
+    "arxivUrl": "https://arxiv.org/abs/2507.07565",
+    "pdfUrl": "https://arxiv.org/pdf/2507.07565"
+  },
+  {
+    "id": "conflict-averse-federated-multi-task-learning-for-power-system-stability-assessment",
+    "title": "Conflict-averse federated multi-task learning for power system stability assessment",
+    "authors": "Renyou Xie, Rui Zhang, Chao Ren",
+    "venue": "Applied Energy",
+    "shortVenue": "Applied Energy",
+    "year": 2026,
+    "type": "journal",
+    "topics": [
+      "federated",
+      "energy"
+    ],
+    "url": "https://doi.org/10.1016/j.apenergy.2026.128363",
+    "source": "https://www.sciencedirect.com/science/article/pii/S0306261926010172",
+    "doi": "10.1016/j.apenergy.2026.128363",
+    "volume": "423",
+    "pages": "128363",
+    "urlLabel": "Paper",
+    "firstAuthor": false,
+    "selected": false
+  },
+  {
+    "id": "disasteragent-an-evidence-driven-agent-for-verifiable-disaster-report-generation-from-remote-sensing-imagery",
+    "title": "DisasterAgent: An Evidence-Driven Agent for Verifiable Disaster Report Generation From Remote Sensing Imagery",
+    "authors": "Zhijian Li, Jiawei Song, Chao Ren, Yidan Zhang, Peijin Wang, Xian Sun, Kun Fu",
+    "year": 2026,
+    "type": "preprint",
+    "venue": "arXiv preprint",
+    "shortVenue": "arXiv",
+    "arxivId": "2611.13776",
+    "url": "https://arxiv.org/abs/2611.13776",
+    "arxivUrl": "https://arxiv.org/abs/2611.13776",
+    "pdfUrl": "https://arxiv.org/pdf/2611.13776",
+    "topics": [
+      "aerospace",
+      "foundation"
+    ],
+    "submitted": "2026-11-10",
+    "source": "https://arxiv.org/abs/2611.13776",
+    "selected": false,
+    "urlLabel": "Preprint",
+    "firstAuthor": false,
+    "doi": "10.48550/arXiv.2611.13776"
+  },
+  {
+    "id": "dual-space-discrepancy-sampling-for-explainable-federated-active-learning",
+    "title": "Dual-Space Discrepancy Sampling for Explainable Federated Active Learning",
+    "authors": "Ying-Peng Tang, Chao Ren, Xiaoli Tang, Zhuang Qi, Zengxiang Li, Han Yu, Xiaoxiao Li",
+    "year": 2026,
+    "type": "preprint",
+    "venue": "arXiv preprint",
+    "shortVenue": "arXiv",
+    "arxivId": "2612.09536",
+    "url": "https://arxiv.org/abs/2612.09536",
+    "arxivUrl": "https://arxiv.org/abs/2612.09536",
+    "pdfUrl": "https://arxiv.org/pdf/2612.09536",
+    "topics": [
+      "federated",
+      "trustworthy"
+    ],
+    "submitted": "2026-12-06",
+    "source": "https://arxiv.org/abs/2612.09536",
+    "selected": false,
+    "urlLabel": "Preprint",
+    "firstAuthor": false,
+    "doi": "10.48550/arXiv.2612.09536",
+    "note": "Accepted to AAAI 2027; preprint posted in December 2026.",
+    "noteZh": "已获 AAAI 2027 接收；预印本于 2026 年 12 月公开。"
+  },
+  {
+    "id": "enhancing-credibility-of-transient-stability-assessment-under-stochastic-operation-modes",
+    "title": "Enhancing credibility of transient stability assessment under stochastic operation modes in power systems: An incremental dataset recognition approach",
+    "authors": "Jiacheng Liu, Jun Liu, Kaiwei Lin, Tao Ding, Chao Ren, Rudai Yan, Yu Zhao",
+    "venue": "Electric Power Systems Research",
+    "shortVenue": "EPSR",
+    "year": 2026,
+    "type": "journal",
+    "topics": [
+      "energy",
+      "trustworthy"
+    ],
+    "url": "https://doi.org/10.1016/j.epsr.2025.112435",
+    "source": "https://www.sciencedirect.com/science/article/pii/S0378779625010223",
+    "doi": "10.1016/j.epsr.2025.112435",
+    "volume": "253",
+    "pages": "112435",
+    "urlLabel": "Paper",
+    "firstAuthor": false,
+    "selected": false
   },
   {
     "id": "fedcld-a-federated-contrastive-learning-approach-for-detecting-stealthy-attacks-on-smart-grid-with-u",
@@ -106,7 +267,8 @@
     "selected": false,
     "source": "https://cs.gzu.edu.cn/_t2870/2026/0331/c16257a266803/page.htm",
     "doi": "10.1109/JIOT.2025.3636270",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": false
   },
   {
     "id": "fluid-antenna-systems-empowered-integrated-communication-and-over-the-air-computation",
@@ -116,12 +278,15 @@
     "shortVenue": "TCOM",
     "year": 2026,
     "type": "journal",
-    "topics": [],
+    "topics": [
+      "communications"
+    ],
     "url": "https://doi.org/10.1109/TCOMM.2026.3698822",
     "selected": false,
     "source": "https://cordis.europa.eu/project/id/101072375/results",
     "doi": "10.1109/TCOMM.2026.3698822",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": false
   },
   {
     "id": "learning-redundancy-aware-representations-for-robust-multi-modal-task-oriented-communications",
@@ -131,29 +296,129 @@
     "shortVenue": "WCNC",
     "year": 2026,
     "type": "conference",
-    "topics": [],
+    "topics": [
+      "communications"
+    ],
     "url": "https://doi.org/10.1109/WCNC65185.2026.11555259",
     "selected": false,
     "source": "https://scholars.hsu.edu.hk/en/publications/learning-redundancy-aware-representations-for-robust-multi-modal-/",
     "doi": "10.1109/WCNC65185.2026.11555259",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": false
+  },
+  {
+    "id": "orbit-planner-towards-latent-world-models-for-on-orbit-obstacle-avoidance-of-satellite-agents",
+    "title": "Orbit-Planner: Towards Latent World Models for On-Orbit Obstacle Avoidance of Satellite Agents",
+    "authors": "Zhijian Li, Chao Ren, Peijin Wang, Xian Sun",
+    "year": 2026,
+    "type": "preprint",
+    "venue": "arXiv preprint",
+    "shortVenue": "arXiv",
+    "arxivId": "2608.16651",
+    "url": "https://arxiv.org/abs/2608.16651",
+    "arxivUrl": "https://arxiv.org/abs/2608.16651",
+    "pdfUrl": "https://arxiv.org/pdf/2608.16651",
+    "topics": [
+      "aerospace",
+      "foundation"
+    ],
+    "submitted": "2026-08-17",
+    "source": "https://arxiv.org/abs/2608.16651",
+    "selected": false,
+    "urlLabel": "Preprint",
+    "firstAuthor": false,
+    "doi": "10.48550/arXiv.2608.16651"
+  },
+  {
+    "id": "pda-field-aligned-planning-and-scene-adaptive-insertion-in-remote-sensing",
+    "title": "PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing",
+    "authors": "Xianchi Dong, Yingyan Hou, Chao Ren, Wanxuan Lu, Zihan Wei, Hongfeng Yu, Yixiao Wang, Chubo Deng, Xian Sun",
+    "year": 2026,
+    "type": "preprint",
+    "venue": "arXiv preprint",
+    "shortVenue": "arXiv",
+    "arxivId": "2609.18329",
+    "url": "https://arxiv.org/abs/2609.18329",
+    "arxivUrl": "https://arxiv.org/abs/2609.18329",
+    "pdfUrl": "https://arxiv.org/pdf/2609.18329",
+    "topics": [
+      "aerospace",
+      "foundation"
+    ],
+    "submitted": "2026-09-16",
+    "source": "https://arxiv.org/abs/2609.18329",
+    "selected": false,
+    "urlLabel": "Preprint",
+    "firstAuthor": false,
+    "doi": "10.48550/arXiv.2609.18329"
+  },
+  {
+    "title": "PhysOS-Bench: A Physics-Aware Benchmark for Optical–SAR Translation With Foundation Models",
+    "authors": "Fangjie Tan, Yingyan Hou, Yixiao Wang, Chao Ren, Wanxuan Lu, Yuhong Huang, Hongfeng Yu, Xian Sun",
+    "year": 2026,
+    "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+    "shortVenue": "JSTARS",
+    "doi": "10.1109/jstars.2026.3746285",
+    "type": "journal",
+    "topics": [
+      "aerospace",
+      "foundation"
+    ],
+    "url": "https://doi.org/10.1109/jstars.2026.3746285",
+    "source": "https://api.crossref.org/works/10.1109/jstars.2026.3746285",
+    "volume": "19",
+    "pages": "37213-37234",
+    "selected": false,
+    "firstAuthor": false,
+    "urlLabel": "Paper",
+    "id": "physos-bench-a-physics-aware-benchmark-for-optical-sar-translation-with-foundation-models"
   },
   {
     "id": "ringmoclaw-an-experience-inspired-multi-agent-framework-for-self-evolving-research-in-remote-sensing",
-    "title": "RingMoClaw: An Experience-Inspired Multi-Agent Framework for Self-Evolving Research in Remote Sensing",
+    "title": "RingMoClaw: An Experience-Inspired Multiagent Framework for Self-Evolving Research in Remote Sensing",
     "authors": "Kaiyue Kang, Qixuan He, Peijin Wang, Yingchao Feng, Chao Ren, Kangxin Wang, Wenhui Diao, Yixiao Wang, Liangjin Zhao, Kaiwen Wei, Nayu Liu, Xian Sun",
-    "venue": "arXiv",
-    "shortVenue": "arXiv",
+    "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+    "shortVenue": "TGRS",
     "year": 2026,
-    "type": "preprint",
+    "type": "journal",
     "topics": [
+      "aerospace",
       "foundation"
     ],
-    "url": "https://arxiv.org/abs/2609.00814",
+    "url": "https://doi.org/10.1109/tgrs.2026.3734082",
     "selected": false,
-    "source": "https://arxiv.org/abs/2609.00814",
-    "doi": "10.48550/arXiv.2609.00814",
-    "urlLabel": "Preprint"
+    "source": "https://api.crossref.org/works/10.1109/tgrs.2026.3734082",
+    "doi": "10.1109/tgrs.2026.3734082",
+    "urlLabel": "Paper",
+    "firstAuthor": false,
+    "arxivUrl": "https://arxiv.org/abs/2609.00814",
+    "pdfUrl": "https://arxiv.org/pdf/2609.00814",
+    "volume": "64",
+    "articleNumber": "5646019"
+  },
+  {
+    "title": "RSure-Agent: Reliable Use of Tool Observations for Remote Sensing Agents",
+    "authors": "Fuyuan Liu, Nayu Liu, Wenhao Yu, Peijin Wang, Yingchao Feng, Fanglong Yao, Yue Zhou, Xue Yang, Chao Ren, Liang Wan, Wei Feng",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.04836",
+    "id": "rsure-agent-reliable-use-of-tool-observations-for-remote-sensing-agents",
+    "type": "preprint",
+    "venue": "arXiv preprint",
+    "shortVenue": "arXiv",
+    "arxivId": "2610.04836",
+    "arxivUrl": "https://arxiv.org/abs/2610.04836",
+    "pdfUrl": "https://arxiv.org/pdf/2610.04836",
+    "topics": [
+      "aerospace",
+      "foundation",
+      "trustworthy"
+    ],
+    "submitted": "2026-10-04",
+    "source": "https://arxiv.org/abs/2610.04836",
+    "selected": false,
+    "urlLabel": "Preprint",
+    "firstAuthor": false,
+    "doi": "10.48550/arXiv.2610.04836"
   },
   {
     "id": "sar-foundation-models-a-comprehensive-review-of-data-models-and-applications",
@@ -164,47 +429,57 @@
     "year": 2026,
     "type": "journal",
     "topics": [
+      "aerospace",
       "foundation"
     ],
     "url": "https://doi.org/10.1007/s11432-026-5040-3",
     "selected": false,
     "source": "https://doi.org/10.1007/s11432-026-5040-3",
     "doi": "10.1007/s11432-026-5040-3",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": false
   },
   {
-    "id": "efficient-heterogeneity-aware-federated-active-data-selection",
-    "title": "Efficient Heterogeneity-Aware Federated Active Data Selection",
-    "authors": "Ying-Peng Tang, Chao Ren, Xiaoli Tang, Sheng-Jun Huang, Lizhen Cui, Han Yu",
-    "venue": "Proceedings of the 42nd International Conference on Machine Learning",
-    "shortVenue": "ICML",
-    "year": 2025,
-    "type": "conference",
-    "topics": [
-      "federated"
-    ],
-    "url": "https://proceedings.mlr.press/v267/tang25i.html",
-    "selected": true,
-    "source": "https://proceedings.mlr.press/v267/tang25i.html",
-    "urlLabel": "Paper"
-  },
-  {
-    "id": "qfeval-quantum-federated-ensembled-variational-adaptive-learning-for-dynamic-security-assessment-in-",
-    "title": "QFEVAL: Quantum Federated Ensembled Variational Adaptive Learning for Dynamic Security Assessment in Cyber-Physical Systems",
-    "authors": "Chao Ren, Ying-Peng Tang, Yulan Gao, Xian Sun, Kun Fu, Mikael Skoglund, Zhao Yang Dong, Han Yu, Anran Li, Ming Xiao",
-    "venue": "IEEE Journal on Selected Areas in Communications",
-    "shortVenue": "JSAC",
-    "year": 2025,
+    "id": "towards-explainable-quantum-ai-informing-the-encoder-selection-of-quantum-neural-networks-via-visual",
+    "title": "Towards Explainable Quantum AI: Informing the Encoder Selection of Quantum Neural Networks via Visualization",
+    "authors": "Shaolun Ruan, Feng Liang, Rohan Ramakrishna, Chao Ren, Rudai Yan, Qiang Guan, Jiannan Li, Yong Wang",
+    "venue": "IEEE Transactions on Visualization and Computer Graphics",
+    "shortVenue": "TVCG",
+    "year": 2026,
     "type": "journal",
     "topics": [
       "quantum",
-      "federated"
+      "trustworthy"
     ],
-    "url": "https://doi.org/10.1109/JSAC.2025.3574588",
-    "selected": true,
-    "source": "https://doi.org/10.1109/JSAC.2025.3574588",
-    "doi": "10.1109/JSAC.2025.3574588",
-    "urlLabel": "Paper"
+    "url": "https://doi.org/10.1109/TVCG.2026.3694424",
+    "selected": false,
+    "source": "https://doi.org/10.1109/TVCG.2026.3694424",
+    "doi": "10.1109/TVCG.2026.3694424",
+    "urlLabel": "Paper",
+    "firstAuthor": false,
+    "arxivUrl": "https://arxiv.org/abs/2512.14181",
+    "pdfUrl": "https://arxiv.org/pdf/2512.14181"
+  },
+  {
+    "title": "UniEarth: A Unified Foundation Model for Remote Sensing Image Generation and Understanding",
+    "authors": "Yingyan Hou, Zihan Wei, Chao Ren, Wanxuan Lu, Xianchi Dong, Xinyi Chen, Hongfeng Yu, Yixiao Wang, Xian Sun",
+    "year": 2026,
+    "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+    "shortVenue": "TGRS",
+    "doi": "10.1109/tgrs.2026.3725838",
+    "type": "journal",
+    "topics": [
+      "aerospace",
+      "foundation"
+    ],
+    "url": "https://doi.org/10.1109/tgrs.2026.3725838",
+    "source": "https://api.crossref.org/works/10.1109/tgrs.2026.3725838",
+    "volume": "64",
+    "selected": false,
+    "firstAuthor": false,
+    "urlLabel": "Paper",
+    "id": "uniearth-a-unified-foundation-model-for-remote-sensing-image-generation-and-understanding",
+    "articleNumber": "4707619"
   },
   {
     "id": "toward-quantum-federated-learning",
@@ -222,23 +497,11 @@
     "selected": true,
     "source": "https://doi.org/10.1109/TNNLS.2025.3552643",
     "doi": "10.1109/TNNLS.2025.3552643",
-    "urlLabel": "Paper"
-  },
-  {
-    "id": "a-generic-scene-dependent-credibility-evaluation-framework-for-machine-learning-based-transient-stab",
-    "title": "A Generic Scene-Dependent Credibility Evaluation Framework for Machine Learning-based Transient Stability Assessment of Power Systems",
-    "authors": "J. Liu, J. Liu, T. Ding, Chao Ren, and R. Yan",
-    "venue": "IEEE Transactions on Power Systems",
-    "shortVenue": "TPWRS",
-    "year": 2025,
-    "type": "journal",
-    "topics": [
-      "energy"
-    ],
-    "url": "https://scholar.google.com/scholar?q=A%20Generic%20Scene-Dependent%20Credibility%20Evaluation%20Framework%20for%20Machine%20Learning-based%20Transient%20Stability%20Assessment%20of%20Power%20Systems",
-    "selected": false,
-    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Paper",
+    "firstAuthor": true,
+    "selectedOrder": 4,
+    "arxivUrl": "https://arxiv.org/abs/2306.09912",
+    "pdfUrl": "https://arxiv.org/pdf/2306.09912"
   },
   {
     "id": "a-multi-task-learning-based-approach-for-power-system-short-term-voltage-stability-assessment-with-m",
@@ -254,7 +517,8 @@
     "url": "https://scholar.google.com/scholar?q=A%20Multi-Task%20Learning-Based%20Approach%20for%20Power%20System%20Short-Term%20Voltage%20Stability%20Assessment%20With%20Missing%20PMU%20Data",
     "selected": false,
     "source": "https://dblp.org/rec/journals/tase/LiRZX25",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "a-robust-physics-informed-data-driven-method-for-li-ion-battery-degradation-estimation",
@@ -264,11 +528,14 @@
     "shortVenue": "ETFG",
     "year": 2025,
     "type": "conference",
-    "topics": [],
+    "topics": [
+      "energy"
+    ],
     "url": "https://scholar.google.com/scholar?q=A%20Robust%20Physics-Informed%20Data-Driven%20Method%20for%20Li-Ion%20Battery%20Degradation%20Estimation",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "batterycde-a-transferable-future-capacity-estimation-method-for-battery-degradation-with-irregular-s",
@@ -284,7 +551,8 @@
     "url": "https://scholar.google.com/scholar?q=BatteryCDE%3A%20A%20Transferable%20Future%20Capacity%20Estimation%20Method%20for%20Battery%20Degradation%20with%20Irregular%20Sampling%20and%20Missing%20Data",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "coded-cooperative-networks-for-semi-decentralized-federated-learning",
@@ -295,12 +563,14 @@
     "year": 2025,
     "type": "journal",
     "topics": [
-      "federated"
+      "federated",
+      "communications"
     ],
     "url": "https://scholar.google.com/scholar?q=Coded%20Cooperative%20Networks%20for%20Semi-Decentralized%20Federated%20Learning",
     "selected": false,
     "source": "https://dblp.org/pid/02/4647-6.html",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "computation-resource-efficient-task-oriented-communications",
@@ -310,11 +580,16 @@
     "shortVenue": "TCOM",
     "year": 2025,
     "type": "journal",
-    "topics": [],
+    "topics": [
+      "communications"
+    ],
     "url": "https://scholar.google.com/scholar?q=Computation-Resource-Efficient%20Task-Oriented%20Communications",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false,
+    "arxivUrl": "https://arxiv.org/abs/2507.07422",
+    "pdfUrl": "https://arxiv.org/pdf/2507.07422"
   },
   {
     "id": "cooperative-gradient-coding",
@@ -325,13 +600,34 @@
     "year": 2025,
     "type": "journal",
     "topics": [
-      "federated"
+      "federated",
+      "communications"
     ],
     "url": "https://doi.org/10.1109/TCOMM.2025.3612589",
     "selected": false,
     "source": "https://doi.org/10.1109/TCOMM.2025.3612589",
     "urlLabel": "Paper",
-    "doi": "10.1109/TCOMM.2025.3612589"
+    "doi": "10.1109/TCOMM.2025.3612589",
+    "firstAuthor": false,
+    "arxivUrl": "https://arxiv.org/abs/2507.05230",
+    "pdfUrl": "https://arxiv.org/pdf/2507.05230"
+  },
+  {
+    "id": "efficient-heterogeneity-aware-federated-active-data-selection",
+    "title": "Efficient Heterogeneity-Aware Federated Active Data Selection",
+    "authors": "Ying-Peng Tang, Chao Ren, Xiaoli Tang, Sheng-Jun Huang, Lizhen Cui, Han Yu",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning",
+    "shortVenue": "ICML",
+    "year": 2025,
+    "type": "conference",
+    "topics": [
+      "federated"
+    ],
+    "url": "https://proceedings.mlr.press/v267/tang25i.html",
+    "selected": false,
+    "source": "https://proceedings.mlr.press/v267/tang25i.html",
+    "urlLabel": "Paper",
+    "firstAuthor": false
   },
   {
     "id": "enhancing-trustworthiness-of-data-driven-power-system-dynamic-security-assessment-via-hybrid-credibi",
@@ -342,12 +638,14 @@
     "year": 2025,
     "type": "journal",
     "topics": [
-      "energy"
+      "energy",
+      "trustworthy"
     ],
     "url": "https://scholar.google.com/scholar?q=Enhancing%20Trustworthiness%20of%20Data-Driven%20Power%20System%20Dynamic%20Security%20Assessment%20via%20Hybrid%20Credibility%20Learning",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "evade-targeted-adversarial-false-data-injection-attacks-for-state-estimation-in-smart-grid",
@@ -358,13 +656,15 @@
     "year": 2025,
     "type": "journal",
     "topics": [
+      "energy",
       "trustworthy"
     ],
     "url": "https://doi.org/10.1109/TSUSC.2024.3492290",
     "selected": false,
     "source": "https://doi.org/10.1109/TSUSC.2024.3492290",
     "doi": "10.1109/TSUSC.2024.3492290",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": false
   },
   {
     "id": "gbs-assisted-quantum-unsupervised-machine-learning-on-a-universal-programmable-integrated-quantum-ch",
@@ -381,7 +681,8 @@
     "selected": false,
     "source": "https://doi.org/10.34133/research.1006",
     "doi": "10.34133/research.1006",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": false
   },
   {
     "id": "gpt-assisted-multi-view-multi-label-learning-for-non-intrusive-load-monitoring-with-incomplete-label",
@@ -392,13 +693,36 @@
     "year": 2025,
     "type": "journal",
     "topics": [
-      "energy",
-      "foundation"
+      "foundation",
+      "energy"
     ],
     "url": "https://scholar.google.com/scholar?q=GPT-Assisted%20Multi-View%20Multi-Label%20Learning%20for%20Non-Intrusive%20Load%20Monitoring%20with%20Incomplete%20Labels%20and%20Data",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
+  },
+  {
+    "id": "heterogeneity-aware-client-sampling-for-optimal-and-efficient-federated-learning",
+    "title": "Heterogeneity-Aware Client Sampling for Optimal and Efficient Federated Learning",
+    "authors": "Shudi Weng, Chao Ren, Ming Xiao, Mikael Skoglund",
+    "year": 2025,
+    "type": "preprint",
+    "venue": "arXiv preprint",
+    "shortVenue": "arXiv",
+    "arxivId": "2505.11304",
+    "url": "https://arxiv.org/abs/2505.11304",
+    "arxivUrl": "https://arxiv.org/abs/2505.11304",
+    "pdfUrl": "https://arxiv.org/pdf/2505.11304",
+    "topics": [
+      "federated"
+    ],
+    "submitted": "2025-05-16",
+    "source": "https://arxiv.org/abs/2505.11304",
+    "selected": false,
+    "urlLabel": "Preprint",
+    "firstAuthor": false,
+    "doi": "10.48550/arXiv.2505.11304"
   },
   {
     "id": "intelligent-enhancement-of-branch-transient-transmission-capacity-index-criterion-for-transient-stab",
@@ -414,7 +738,8 @@
     "url": "https://scholar.google.com/scholar?q=Intelligent%20Enhancement%20of%20Branch%20Transient%20Transmission%20Capacity%20Index%20Criterion%20for%20Transient%20Stability%20Discrimination%3A%20Robustness%20Augmentation%20and%20Critical%20Threshold%20Modification",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "pfedes-generalized-proxy-feature-extractor-sharing-for-model-heterogeneous-personalized-federated-le",
@@ -430,7 +755,28 @@
     "url": "https://github.com/LipingYi/pFedES",
     "selected": false,
     "source": "https://github.com/LipingYi/pFedES",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": false
+  },
+  {
+    "id": "qfeval-quantum-federated-ensembled-variational-adaptive-learning-for-dynamic-security-assessment-in-",
+    "title": "QFEVAL: Quantum Federated Ensembled Variational Adaptive Learning for Dynamic Security Assessment in Cyber-Physical Systems",
+    "authors": "Chao Ren, Ying-Peng Tang, Yulan Gao, Xian Sun, Kun Fu, Mikael Skoglund, Zhao Yang Dong, Han Yu, Anran Li, Ming Xiao",
+    "venue": "IEEE Journal on Selected Areas in Communications",
+    "shortVenue": "JSAC",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "quantum",
+      "federated",
+      "energy"
+    ],
+    "url": "https://doi.org/10.1109/JSAC.2025.3574588",
+    "selected": false,
+    "source": "https://doi.org/10.1109/JSAC.2025.3574588",
+    "doi": "10.1109/JSAC.2025.3574588",
+    "urlLabel": "Paper",
+    "firstAuthor": true
   },
   {
     "id": "ten-challenging-problems-in-federated-foundation-models",
@@ -447,7 +793,10 @@
     "url": "https://scholar.google.com/scholar?q=Ten%20Challenging%20Problems%20in%20Federated%20Foundation%20Models",
     "selected": false,
     "source": "https://dblp.org/pid/02/4647-6.html",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false,
+    "arxivUrl": "https://arxiv.org/abs/2502.12176",
+    "pdfUrl": "https://arxiv.org/pdf/2502.12176"
   },
   {
     "id": "achieving-500x-acceleration-for-adversarial-robustness-verification-of-tree-based-smart-grid-dynamic",
@@ -465,24 +814,75 @@
     "selected": true,
     "source": "https://www.ieee-jas.com/article/doi/10.1109/JAS.2023.124053",
     "doi": "10.1109/JAS.2023.124053",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": true,
+    "selectedOrder": 5
   },
   {
-    "id": "federated-model-heterogeneous-matryoshka-representation-learning",
-    "title": "Federated Model Heterogeneous Matryoshka Representation Learning",
-    "authors": "Liping Yi, Han Yu, Chao Ren, Gang Wang, Xiaoguang Liu, Xiaoxiao Li",
-    "venue": "Advances in Neural Information Processing Systems",
-    "shortVenue": "NeurIPS",
+    "id": "qfdsa-a-quantum-secured-federated-learning-system-for-smart-grid-dynamic-security-assessment",
+    "title": "QFDSA: A Quantum-Secured Federated Learning System for Smart Grid Dynamic Security Assessment",
+    "authors": "Chao Ren, Rudai Yan, Minrui Xu, Han Yu, Yan Xu, Dusit Niyato, Zhao Yang Dong",
+    "venue": "IEEE Internet of Things Journal",
+    "shortVenue": "IoTJ",
     "year": 2024,
-    "type": "conference",
+    "type": "journal",
     "topics": [
-      "federated"
+      "quantum",
+      "federated",
+      "energy",
+      "trustworthy"
     ],
-    "url": "https://doi.org/10.52202/079017-2125",
+    "url": "https://doi.org/10.1109/JIOT.2023.3321793",
     "selected": true,
-    "source": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/7a9ee756fb71d401bcb5230db02c11db-Abstract-Conference.html",
-    "doi": "10.52202/079017-2125",
-    "urlLabel": "Paper"
+    "source": "https://doi.org/10.1109/JIOT.2023.3321793",
+    "doi": "10.1109/JIOT.2023.3321793",
+    "urlLabel": "Paper",
+    "firstAuthor": true,
+    "selectedOrder": 6
+  },
+  {
+    "id": "secfedsa-a-secure-differential-privacy-based-federated-learning-approach-for-smart-cyber-physical-gr",
+    "title": "SecFedSA: A Secure Differential-Privacy-Based Federated Learning Approach for Smart Cyber-Physical Grid Stability Assessment",
+    "authors": "Chao Ren, Han Yu, Rudai Yan, Qiaoqiao Li, Yan Xu, Dusit Niyato, Zhao Yang Dong",
+    "venue": "IEEE Internet of Things Journal",
+    "shortVenue": "IoTJ",
+    "year": 2024,
+    "type": "journal",
+    "topics": [
+      "federated",
+      "energy",
+      "trustworthy"
+    ],
+    "url": "https://doi.org/10.1109/JIOT.2023.3308170",
+    "selected": true,
+    "source": "https://doi.org/10.1109/JIOT.2023.3308170",
+    "doi": "10.1109/JIOT.2023.3308170",
+    "urlLabel": "Paper",
+    "firstAuthor": true,
+    "selectedOrder": 7
+  },
+  {
+    "id": "understanding-discrepancy-of-power-system-dynamic-security-assessment-with-unknown-faults-a-reliable",
+    "title": "Understanding Discrepancy of Power System Dynamic Security Assessment with Unknown Faults: A Reliable Transfer Learning-based Method",
+    "authors": "Chao Ren, Han Yu, Yan Xu, Zhao Yang Dong",
+    "venue": "CSEE Journal of Power and Energy Systems",
+    "shortVenue": "CSEE JPS",
+    "year": 2024,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://www.sciopen.com/article/10.17775/CSEEJPES.2023.00230",
+    "selected": true,
+    "source": "https://www.sciopen.com/article/10.17775/CSEEJPES.2023.00230",
+    "urlLabel": "Paper",
+    "firstAuthor": true,
+    "doi": "10.17775/CSEEJPES.2023.00230",
+    "volume": "10",
+    "issue": "1",
+    "pages": "427–431",
+    "pdfUrl": "https://www.sciopen.com/local/article_pdf/10.17775/CSEEJPES.2023.00230.pdf",
+    "selectedOrder": 8
   },
   {
     "id": "domain-adaptive-clustered-federated-transfer-learning-for-ev-charging-demand-forecasting",
@@ -499,7 +899,8 @@
     "url": "https://scholar.google.com/scholar?q=Domain-Adaptive%20Clustered%20Federated%20Transfer%20Learning%20for%20EV%20Charging%20Demand%20Forecasting",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "dual-calibration-based-personalised-federated-learning",
@@ -516,7 +917,8 @@
     "selected": false,
     "source": "https://ijcai.org/proceedings/2024/551",
     "doi": "10.24963/ijcai.2024/551",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": false
   },
   {
     "id": "esqfl-digital-twin-driven-explainable-and-secured-quantum-federated-learning-for-voltage-stability-a",
@@ -529,13 +931,15 @@
     "topics": [
       "quantum",
       "federated",
-      "energy"
+      "energy",
+      "trustworthy"
     ],
     "url": "https://doi.org/10.1109/JSTSP.2024.3485878",
     "selected": false,
     "source": "https://doi.org/10.1109/JSTSP.2024.3485878",
     "doi": "10.1109/JSTSP.2024.3485878",
-    "urlLabel": "Paper"
+    "urlLabel": "Paper",
+    "firstAuthor": true
   },
   {
     "id": "fairness-aware-multi-server-federated-learning-task-delegation-over-wireless-networks",
@@ -546,12 +950,58 @@
     "year": 2024,
     "type": "journal",
     "topics": [
-      "federated"
+      "federated",
+      "communications"
     ],
     "url": "https://scholar.google.com/scholar?q=Fairness-Aware%20Multi-Server%20Federated%20Learning%20Task%20Delegation%20over%20Wireless%20Networks",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false,
+    "arxivUrl": "https://arxiv.org/abs/2403.09153",
+    "pdfUrl": "https://arxiv.org/pdf/2403.09153"
+  },
+  {
+    "id": "federated-graph-learning-with-adaptive-importance-based-sampling",
+    "title": "Federated Graph Learning with Adaptive Importance-based Sampling",
+    "authors": "Anran Li, Yuanyuan Chen, Chao Ren, Wenhan Wang, Ming Hu, Tianlin Li, Han Yu, Qingyu Chen",
+    "year": 2024,
+    "type": "preprint",
+    "venue": "arXiv preprint",
+    "shortVenue": "arXiv",
+    "arxivId": "2409.14655",
+    "url": "https://arxiv.org/abs/2409.14655",
+    "arxivUrl": "https://arxiv.org/abs/2409.14655",
+    "pdfUrl": "https://arxiv.org/pdf/2409.14655",
+    "topics": [
+      "federated"
+    ],
+    "submitted": "2024-09-23",
+    "source": "https://arxiv.org/abs/2409.14655",
+    "selected": false,
+    "urlLabel": "Preprint",
+    "firstAuthor": false,
+    "doi": "10.48550/arXiv.2409.14655"
+  },
+  {
+    "id": "federated-model-heterogeneous-matryoshka-representation-learning",
+    "title": "Federated Model Heterogeneous Matryoshka Representation Learning",
+    "authors": "Liping Yi, Han Yu, Chao Ren, Gang Wang, Xiaoguang Liu, Xiaoxiao Li",
+    "venue": "Advances in Neural Information Processing Systems",
+    "shortVenue": "NeurIPS",
+    "year": 2024,
+    "type": "conference",
+    "topics": [
+      "federated"
+    ],
+    "url": "https://doi.org/10.52202/079017-2125",
+    "selected": false,
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/7a9ee756fb71d401bcb5230db02c11db-Abstract-Conference.html",
+    "doi": "10.52202/079017-2125",
+    "urlLabel": "Paper",
+    "firstAuthor": false,
+    "arxivUrl": "https://arxiv.org/abs/2406.00488",
+    "pdfUrl": "https://arxiv.org/pdf/2406.00488"
   },
   {
     "id": "forecasting-masked-load-with-invisible-distributed-energy-resources-based-on-transfer-learning-and-b",
@@ -569,7 +1019,32 @@
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Jul. 2024. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
+  },
+  {
+    "id": "generative-ai-enabled-quantum-computing-networks-and-intelligent-resource-allocation",
+    "title": "Generative AI-enabled Quantum Computing Networks and Intelligent Resource Allocation",
+    "authors": "Minrui Xu, Dusit Niyato, Jiawen Kang, Zehui Xiong, Yuan Cao, Yulan Gao, Chao Ren, Han Yu",
+    "year": 2024,
+    "type": "preprint",
+    "venue": "arXiv preprint",
+    "shortVenue": "arXiv",
+    "arxivId": "2401.07120",
+    "url": "https://arxiv.org/abs/2401.07120",
+    "arxivUrl": "https://arxiv.org/abs/2401.07120",
+    "pdfUrl": "https://arxiv.org/pdf/2401.07120",
+    "topics": [
+      "quantum",
+      "foundation",
+      "communications"
+    ],
+    "submitted": "2024-01-13",
+    "source": "https://arxiv.org/abs/2401.07120",
+    "selected": false,
+    "urlLabel": "Preprint",
+    "firstAuthor": false,
+    "doi": "10.48550/arXiv.2401.07120"
   },
   {
     "id": "on-credibility-of-adversarial-examples-against-learning-based-grid-voltage-stability-assessment",
@@ -586,44 +1061,52 @@
     "url": "https://scholar.google.com/scholar?q=On%20Credibility%20of%20Adversarial%20Examples%20Against%20Learning-Based%20Grid%20Voltage%20Stability%20Assessment",
     "selected": false,
     "source": "https://dblp.org/pid/02/4647-6.html",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
-    "id": "qfdsa-a-quantum-secured-federated-learning-system-for-smart-grid-dynamic-security-assessment",
-    "title": "QFDSA: A Quantum-Secured Federated Learning System for Smart Grid Dynamic Security Assessment",
-    "authors": "Chao Ren, Rudai Yan, Minrui Xu, Han Yu, Yan Xu, Dusit Niyato, Zhao Yang Dong",
-    "venue": "IEEE Internet of Things Journal",
-    "shortVenue": "IoTJ",
+    "id": "pfedafm-adaptive-feature-mixture-for-batch-level-personalization-in-heterogeneous-federated-learning",
+    "title": "pFedAFM: Adaptive Feature Mixture for Batch-Level Personalization in Heterogeneous Federated Learning",
+    "authors": "Liping Yi, Han Yu, Chao Ren, Heng Zhang, Gang Wang, Xiaoguang Liu, Xiaoxiao Li",
     "year": 2024,
-    "type": "journal",
+    "type": "preprint",
+    "venue": "arXiv preprint",
+    "shortVenue": "arXiv",
+    "arxivId": "2404.17847",
+    "url": "https://arxiv.org/abs/2404.17847",
+    "arxivUrl": "https://arxiv.org/abs/2404.17847",
+    "pdfUrl": "https://arxiv.org/pdf/2404.17847",
     "topics": [
-      "quantum",
-      "federated",
-      "energy"
+      "federated"
     ],
-    "url": "https://doi.org/10.1109/JIOT.2023.3321793",
+    "submitted": "2024-04-27",
+    "source": "https://arxiv.org/abs/2404.17847",
     "selected": false,
-    "source": "https://doi.org/10.1109/JIOT.2023.3321793",
-    "doi": "10.1109/JIOT.2023.3321793",
-    "urlLabel": "Paper"
+    "urlLabel": "Preprint",
+    "firstAuthor": false,
+    "doi": "10.48550/arXiv.2404.17847"
   },
   {
-    "id": "secfedsa-a-secure-differential-privacy-based-federated-learning-approach-for-smart-cyber-physical-gr",
-    "title": "SecFedSA: A Secure Differential-Privacy-Based Federated Learning Approach for Smart Cyber-Physical Grid Stability Assessment",
-    "authors": "Chao Ren, Han Yu, Rudai Yan, Qiaoqiao Li, Yan Xu, Dusit Niyato, Zhao Yang Dong",
-    "venue": "IEEE Internet of Things Journal",
-    "shortVenue": "IoTJ",
+    "id": "pfedmoe-data-level-personalization-with-mixture-of-experts-for-model-heterogeneous-personalized-federated-learning",
+    "title": "pFedMoE: Data-Level Personalization with Mixture of Experts for Model-Heterogeneous Personalized Federated Learning",
+    "authors": "Liping Yi, Han Yu, Chao Ren, Heng Zhang, Gang Wang, Xiaoguang Liu, Xiaoxiao Li",
     "year": 2024,
-    "type": "journal",
+    "type": "preprint",
+    "venue": "arXiv preprint",
+    "shortVenue": "arXiv",
+    "arxivId": "2402.01350",
+    "url": "https://arxiv.org/abs/2402.01350",
+    "arxivUrl": "https://arxiv.org/abs/2402.01350",
+    "pdfUrl": "https://arxiv.org/pdf/2402.01350",
     "topics": [
-      "federated",
-      "energy"
+      "federated"
     ],
-    "url": "https://doi.org/10.1109/JIOT.2023.3308170",
+    "submitted": "2024-02-02",
+    "source": "https://arxiv.org/abs/2402.01350",
     "selected": false,
-    "source": "https://doi.org/10.1109/JIOT.2023.3308170",
-    "doi": "10.1109/JIOT.2023.3308170",
-    "urlLabel": "Paper"
+    "urlLabel": "Preprint",
+    "firstAuthor": false,
+    "doi": "10.48550/arXiv.2402.01350"
   },
   {
     "id": "transfer-extreme-learning-machine-for-power-system-cross-fault-and-cross-scale-stability-assessment-",
@@ -641,7 +1124,8 @@
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Jan. 2024. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "variational-quantum-circuit-and-quantum-key-distribution-based-quantum-federated-learning-a-case-of-",
@@ -654,12 +1138,14 @@
     "topics": [
       "quantum",
       "federated",
-      "energy"
+      "energy",
+      "trustworthy"
     ],
     "url": "https://scholar.google.com/scholar?q=Variational%20Quantum%20Circuit%20and%20Quantum%20Key%20Distribution-based%20Quantum%20Federated%20Learning%3A%20A%20Case%20of%20Smart%20Grid%20Dynamic%20Security%20Assessment",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "weakly-supervised-battery-soh-evaluation-for-battery-with-error-imprecise-intervals",
@@ -675,7 +1161,8 @@
     "url": "https://scholar.google.com/scholar?q=Weakly%20Supervised%20Battery%20SOH%20Evaluation%20for%20Battery%20with%20Error%20Imprecise%20Intervals",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "data-driven-power-system-dynamic-security-assessment-under-adversarial-attacks-risk-warning-based-in",
@@ -694,7 +1181,8 @@
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Sep. 2023. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "efeddsa-an-efficient-differential-privacy-based-horizontal-federated-learning-approach-for-smart-gri",
@@ -706,32 +1194,16 @@
     "type": "journal",
     "topics": [
       "federated",
-      "energy"
+      "energy",
+      "trustworthy"
     ],
     "url": "https://scholar.google.com/scholar?q=EFedDSA%3A%20An%20Efficient%20Differential%20Privacy-based%20Horizontal%20Federated%20Learning%20Approach%20for%20Smart%20Grid%20Dynamic%20Security%20Assessment",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Jun. 2023. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
-  },
-  {
-    "id": "understanding-discrepancy-of-power-system-dynamic-security-assessment-with-unknown-faults-a-reliable",
-    "title": "Understanding Discrepancy of Power System Dynamic Security Assessment with Unknown Faults: A Reliable Transfer Learning-based Method",
-    "authors": "Chao Ren, H. Yu, Y. Xu and Z.Y. Dong",
-    "venue": "CSEE Journal of Power and Energy Systems",
-    "shortVenue": "CSEE JPS",
-    "year": 2023,
-    "type": "journal",
-    "topics": [
-      "energy"
-    ],
-    "url": "https://scholar.google.com/scholar?q=Understanding%20Discrepancy%20of%20Power%20System%20Dynamic%20Security%20Assessment%20with%20Unknown%20Faults%3A%20A%20Reliable%20Transfer%20Learning-based%20Method",
-    "selected": false,
-    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "note": "Acceptance date reported by the original homepage: Jun. 2023. Final issue year has not been independently verified.",
-    "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "a-gramian-angular-field-transform-based-higher-dimension-data-driven-method-for-post-fault-short-ter",
@@ -747,7 +1219,8 @@
     "url": "https://scholar.google.com/scholar?q=A%20Gramian%20Angular%20Field%20Transform-Based%20Higher-Dimension%20Data-Driven%20Method%20for%20Post-Fault%20Short-Term%20Voltage%20Stability%20Assessment",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "a-missing-data-tolerant-hybrid-learning-method-for-solar-power-forecasting",
@@ -765,7 +1238,8 @@
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Apr. 2022. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "a-probabilistic-data-driven-method-for-response-base-load-shedding-against-fault-induced-delayed-vol",
@@ -783,7 +1257,8 @@
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Aug. 2022. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "a-transfer-learning-based-method-for-masked-load-forecasting-with-behind-the-meter-distributed-energ",
@@ -801,7 +1276,8 @@
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Jul. 2022. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "a-universal-defense-strategy-for-data-driven-power-system-stability-assessment-models-under-adversar",
@@ -820,7 +1296,8 @@
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Aug. 2022. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "an-improved-adaboost-based-ensemble-learning-method-for-data-driven-dynamic-security-assessment-of-p",
@@ -836,7 +1313,8 @@
     "url": "https://scholar.google.com/scholar?q=An%20Improved%20AdaBoost-based%20Ensemble%20Learning%20Method%20for%20Data-Driven%20Dynamic%20Security%20Assessment%20of%20Power%20Systems",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "pre-fault-dynamic-security-assessment-of-power-systems-for-multiple-different-faults-via-multi-label",
@@ -854,7 +1332,8 @@
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Oct. 2022. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "a-super-resolution-perception-based-data-driven-method-for-power-system-voltage-stability-assessment",
@@ -872,7 +1351,8 @@
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Mar. 2021. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "an-integrated-transfer-learning-method-for-power-system-dynamic-security-assessment-for-unlearned-fa",
@@ -890,7 +1370,8 @@
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: May 2021. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "an-interpretable-deep-learning-method-for-power-system-transient-stability-assessment-via-tree-regul",
@@ -901,14 +1382,16 @@
     "year": 2021,
     "type": "journal",
     "topics": [
-      "energy"
+      "energy",
+      "trustworthy"
     ],
     "url": "https://scholar.google.com/scholar?q=An%20Interpretable%20Deep%20Learning%20Method%20for%20Power%20System%20Transient%20Stability%20Assessment%20via%20Tree%20Regularization",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Oct. 2021. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "robustness-verification-for-machine-learning-based-power-system-dynamic-security-assessment",
@@ -927,7 +1410,8 @@
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Dec. 2021. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "understanding-credibility-of-adversarial-examples-against-smart-grid-a-case-study-for-voltage-stabil",
@@ -944,7 +1428,8 @@
     "url": "https://scholar.google.com/scholar?q=Understanding%20Credibility%20of%20Adversarial%20Examples%20against%20Smart%20Grid%3A%20A%20Case%20Study%20for%20Voltage%20Stability%20Assessment",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "vulnerability-analysis-robustness-verification-and-mitigation-strategy-of-machine-learning-based-pow",
@@ -963,7 +1448,8 @@
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "note": "Acceptance date reported by the original homepage: Oct. 2021. Final issue year has not been independently verified.",
     "yearBasis": "acceptance",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "a-hierarchical-data-driven-method-for-event-based-load-shedding-against-fault-induced-delayed-voltag",
@@ -979,7 +1465,8 @@
     "url": "https://scholar.google.com/scholar?q=A%20Hierarchical%20Data-Driven%20Method%20for%20Event-based%20Load%20Shedding%20Against%20Fault-Induced%20Delayed%20Voltage%20Recovery%20in%20Power%20Systems",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "an-incremental-broad-learning-method-for-real-time-updating-of-data-driven-power-system-dynamic-secu",
@@ -995,7 +1482,8 @@
     "url": "https://scholar.google.com/scholar?q=An%20Incremental%20Broad%20Learning%20Method%20for%20Real-Time%20Updating%20of%20Data-Driven%20Power%20System%20Dynamic%20Security%20Assessment",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "probabilistic-and-adaptive-assessment-of-fault-induced-delayed-voltage-recovery-in-power-systems-via",
@@ -1011,7 +1499,8 @@
     "url": "https://scholar.google.com/scholar?q=Probabilistic%20and%20Adaptive%20Assessment%20of%20Fault%20Induced%20Delayed%20Voltage%20Recovery%20in%20Power%20Systems%20via%20Hybrid%20Randomized%20Learning",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "pv-generation-forecasting-with-missing-data-a-super-resolution-perception-approach",
@@ -1027,7 +1516,8 @@
     "url": "https://scholar.google.com/scholar?q=PV%20Generation%20Forecasting%20with%20Missing%20Data%3A%20A%20Super-Resolution%20Perception%20Approach",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "a-fully-data-driven-method-based-on-generative-adversarial-networks-for-power-system-dynamic-securit",
@@ -1038,12 +1528,14 @@
     "year": 2019,
     "type": "journal",
     "topics": [
-      "energy"
+      "energy",
+      "trustworthy"
     ],
     "url": "https://scholar.google.com/scholar?q=A%20Fully%20Data-Driven%20Method%20based%20on%20Generative%20Adversarial%20Networks%20for%20Power%20System%20Dynamic%20Security%20Assessment%20with%20Missing%20Data",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "a-hybrid-data-driven-method-for-online-power-system-dynamic-security-assessment-with-incomplete-pmu-",
@@ -1059,7 +1551,8 @@
     "url": "https://scholar.google.com/scholar?q=A%20Hybrid%20Data-Driven%20Method%20for%20Online%20Power%20System%20Dynamic%20Security%20Assessment%20with%20Incomplete%20PMU%20Measurements",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "a-hybrid-randomized-learning-system-for-temporal-adaptive-voltage-stability-assessment-of-power-syst",
@@ -1075,7 +1568,8 @@
     "url": "https://scholar.google.com/scholar?q=A%20Hybrid%20Randomized%20Learning%20System%20for%20Temporal-Adaptive%20Voltage%20Stability%20Assessment%20of%20Power%20Systems",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "knowledge-acquisition-of-online-static-voltage-stability-margin-assessment-based-on-random-forest-al",
@@ -1091,7 +1585,8 @@
     "url": "https://scholar.google.com/scholar?q=Knowledge%20Acquisition%20of%20Online%20Static%20Voltage%20Stability%20Margin%20Assessment%20Based%20on%20Random%20Forest%20Algorithm",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": false
   },
   {
     "id": "transfer-learning-based-power-system-online-dynamic-security-assessment-using-one-model-to-assess-ma",
@@ -1107,7 +1602,8 @@
     "url": "https://scholar.google.com/scholar?q=Transfer%20Learning-based%20Power%20System%20Online%20Dynamic%20Security%20Assessment%3A%20Using%20One%20Model%20to%20Assess%20Many%20Unlearned%20Faults",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "a-multiple-randomized-learning-based-ensemble-model-for-power-system-dynamic-security-assessment",
@@ -1123,7 +1619,8 @@
     "url": "https://scholar.google.com/scholar?q=A%20multiple%20randomized%20learning%20based%20ensemble%20model%20for%20power%20system%20dynamic%20security%20assessment",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   },
   {
     "id": "post-disturbance-transient-stability-assessment-of-power-systems-towards-optimal-accuracy-speed-trad",
@@ -1139,6 +1636,7 @@
     "url": "https://scholar.google.com/scholar?q=Post-disturbance%20transient%20stability%20assessment%20of%20power%20systems%20towards%20optimal%20accuracy-speed%20tradeoff",
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search"
+    "urlLabel": "Scholar search",
+    "firstAuthor": true
   }
 ]

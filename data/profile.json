@@ -1,33 +1,46 @@
 {
   "en": {
-    "role": "Research Professor · Ph.D. Supervisor",
+    "role": "Professor · Ph.D. Supervisor",
     "affiliation": "Aerospace Information Research Institute, Chinese Academy of Sciences",
     "lab": "National Key Laboratory of Target Cognition and Application Technology (TCAT)",
     "bio": [
-      "I am a Research Professor and Ph.D. Supervisor at the Aerospace Information Research Institute, Chinese Academy of Sciences. My research connects the foundations of information science with intelligent algorithms and applications in aerospace information, remote sensing, and power and energy systems.",
+      "I am a Professor and Ph.D. Supervisor at the Aerospace Information Research Institute, Chinese Academy of Sciences, and have been selected for a national high-level young talent program. My research connects the foundations of information science with intelligent algorithms and applications in aerospace information, remote sensing, and power and energy systems.",
       "I received my Ph.D. from Nanyang Technological University in 2022 and my B.E. from Nanjing University of Aeronautics and Astronautics in 2017. Before joining AIR in 2026, I held research positions at KTH Royal Institute of Technology and Nanyang Technological University, including the Wallenberg–NTU Presidential Postdoctoral Fellowship. My earlier work focused on trustworthy machine learning, federated learning, quantum computing, and smart grid security and stability assessment."
     ],
     "research": [
       {
         "title": "Foundations of information science",
         "description": "Distributed computing, information theory, quantum computing, and their mathematical foundations.",
-        "tags": ["Distributed computing", "Information theory", "Quantum computing"]
+        "tags": [
+          "Distributed computing",
+          "Information theory",
+          "Quantum computing"
+        ]
       },
       {
         "title": "Intelligent learning and reasoning",
         "description": "Machine learning, foundation models, intelligent agents, and AI for Science, informed by experience in federated learning, privacy, robustness, and interpretability.",
-        "tags": ["Foundation models", "Federated learning", "Intelligent agents", "AI for Science"]
+        "tags": [
+          "Foundation models",
+          "Federated learning",
+          "Intelligent agents",
+          "AI for Science"
+        ]
       },
       {
         "title": "AI for aerospace and energy",
         "description": "Intelligent algorithms for aerospace information, remote sensing interpretation, and the security and stability of power and energy systems.",
-        "tags": ["Remote sensing", "Aerospace information", "Smart grids"]
+        "tags": [
+          "Remote sensing",
+          "Aerospace information",
+          "Smart grids"
+        ]
       }
     ],
     "experience": [
       {
         "period": "2026–present",
-        "role": "Research Professor",
+        "role": "Professor",
         "institution": "Aerospace Information Research Institute, Chinese Academy of Sciences",
         "detail": "National Key Laboratory of Target Cognition and Application Technology (TCAT); Ph.D. Supervisor."
       },
@@ -35,13 +48,13 @@
         "period": "2024–2026",
         "role": "Wallenberg–NTU Presidential Researcher",
         "institution": "KTH Royal Institute of Technology, Sweden",
-        "detail": "Independent Principal Investigator, School of Electrical Engineering and Computer Science."
+        "detail": "Independent Principal Investigator in the School of Electrical Engineering and Computer Science. Led research on modern smart grid stability assessment using advanced big-data analytics, supported by the Wallenberg–WASP partnership with KTH."
       },
       {
         "period": "2023–2024",
         "role": "Wallenberg–NTU Presidential Postdoctoral Fellow",
         "institution": "Nanyang Technological University, Singapore",
-        "detail": "Independent Principal Investigator, School of Electrical and Electronic Engineering."
+        "detail": "Independent Principal Investigator in the School of Electrical and Electronic Engineering. Led the NTU-funded project “Modern Smart Grid Stability Assessment Using Advanced Big Data-Analytics Techniques”."
       },
       {
         "period": "2022",
@@ -53,7 +66,7 @@
         "period": "2021–2022",
         "role": "Research Associate",
         "institution": "Nanyang Technological University, Singapore",
-        "detail": "Research in intelligent systems and smart grid applications."
+        "detail": "Research appointments with AI Singapore–TrustFUL, the SP Group–NTU Joint Lab, and the Singtel Cognitive and Artificial Intelligence Lab (SCALE@NTU)."
       }
     ],
     "education": [
@@ -61,13 +74,13 @@
         "period": "2017–2022",
         "degree": "Ph.D., Interdisciplinary Graduate Programme",
         "institution": "Nanyang Technological University, Singapore",
-        "detail": "Interdisciplinary Graduate School. Research on advanced data analytics for smart grid security and stability assessment."
+        "detail": "Thesis: “Advanced Big-Data Analytics for Future Smart Grid Security Assessment”. Supervised by Yan Xu, Arijit Khan, and Teoh Eam Khwang. Recipient of the Graduate College Research Excellence Award."
       },
       {
         "period": "2013–2017",
         "degree": "Bachelor of Engineering",
         "institution": "Nanjing University of Aeronautics and Astronautics, China",
-        "detail": "School of Computer Science and Technology."
+        "detail": "School of Computer Science and Technology. Outstanding Graduate, NUAA. Thesis on robust optimization for microgrid energy dispatching."
       }
     ],
     "awards": [
@@ -92,6 +105,11 @@
         "detail": "Category A."
       },
       {
+        "year": "2020",
+        "title": "Outstanding Visiting Ph.D. Student Scholarship",
+        "detail": "The Hong Kong Polytechnic University."
+      },
+      {
         "year": "2019",
         "title": "Champion, 8th China Software Cup",
         "detail": "Special Prize in the college student software design competition; ranked first among the project contributors."
@@ -104,15 +122,19 @@
       },
       {
         "title": "Conference organization",
-        "description": "Special-session organization for IEEE INDIN 2025, IEEE Metaverse 2024, ICIEA 2024, IPEMC–ECCE Asia 2024, and ISGT Asia 2023."
+        "description": "Special-session organization for IEEE INDIN 2025, IEEE Metaverse 2024, ICIEA 2024, IPEMC–ECCE Asia 2024, and ISGT Asia 2023. Organized Track 2 (Power System Stability Assessment) of the UNiLAB Algorithm Alibaba Cloud Tianchi Competition (2022)."
       },
       {
         "title": "Peer review and program committees",
         "description": "Service for journals and conferences in machine learning, communications, and power systems, including IEEE Transactions on Smart Grid, IEEE Transactions on Power Systems, IEEE Transactions on Neural Networks and Learning Systems, ICML, NeurIPS, AAAI, and IJCAI."
       },
       {
-        "title": "Teaching and research exchange",
-        "description": "Guest lecturer for EQ2461 Information and Network Engineering at KTH (2025). Invited research talks at universities including Southeast University, Nanjing University of Aeronautics and Astronautics, Hunan University, and The Chinese University of Hong Kong, Shenzhen."
+        "title": "Teaching",
+        "description": "Guest lecturer for EQ2461 Information and Network Engineering at KTH (2025). Teaching experience at NTU includes EE4717 Web Application Design, EE2008 Data Structures & Algorithms, EE0002 Navigating the Digital World, and IE2110 Signals and Systems."
+      },
+      {
+        "title": "Invited talks and research exchange",
+        "description": "Invited talks on intelligent power grids and trustworthy AI at KTH (August 2024), the University of Oslo (June 2024), Delft University of Technology (January 2024), Southeast University, Nanjing University of Aeronautics and Astronautics, Hunan University, and The Chinese University of Hong Kong, Shenzhen (2023)."
       }
     ],
     "recruiting": {
@@ -122,43 +144,104 @@
         "Direct-entry Ph.D. applicants with programming competition or publication experience are particularly encouraged to get in touch. Applicants seeking admission through recommendation should contact me directly by email.",
         "Our research benefits from ongoing collaborations with scholars in Singapore, Europe, Australia, Hong Kong, the United States, and leading universities in China."
       ],
-      "programs": ["081002 · Signal and Information Processing", "085400 · Electronic Information"]
+      "programs": [
+        "081002 · Signal and Information Processing",
+        "085400 · Electronic Information"
+      ]
     },
     "news": [
       {
+        "date": "Dec 2026",
+        "text": "Our work on explainable federated active learning, FedMADS, was accepted to AAAI 2027; the preprint is now available.",
+        "url": "https://arxiv.org/abs/2612.09536"
+      },
+      {
+        "date": "Nov 2026",
+        "text": "Released DisasterAgent, an evidence-driven agent for verifiable disaster reporting from remote sensing imagery, as an arXiv preprint.",
+        "url": "https://arxiv.org/abs/2611.13776"
+      },
+      {
         "date": "2026",
-        "text": "Joined the Aerospace Information Research Institute, Chinese Academy of Sciences, as a Research Professor and Ph.D. Supervisor.",
+        "text": "Joined the Aerospace Information Research Institute, Chinese Academy of Sciences, as a Professor and Ph.D. Supervisor.",
         "url": "https://people.ucas.ac.cn/~renchao"
       },
       {
+        "date": "Sep 2026",
+        "text": "Released RingMoClaw, an experience-inspired multi-agent framework for self-evolving research in remote sensing, as an arXiv preprint.",
+        "url": "https://arxiv.org/abs/2609.00814"
+      },
+      {
+        "date": "2026",
+        "text": "Our review “SAR foundation models: a comprehensive review of data, models, and applications” appeared in Science China Information Sciences.",
+        "url": "https://doi.org/10.1007/s11432-026-5040-3"
+      },
+      {
+        "date": "May 2026",
+        "text": "Our co-first-authored review “Quantum computing for smart grid” was published in Nature Reviews Electrical Engineering.",
+        "url": "https://doi.org/10.1038/s44287-026-00295-6"
+      },
+      {
+        "date": "2025",
+        "text": "QFEVAL was published in IEEE Journal on Selected Areas in Communications, connecting quantum federated learning with dynamic security assessment.",
+        "url": "https://doi.org/10.1109/JSAC.2025.3574588"
+      },
+      {
+        "date": "May 2025",
+        "text": "“Efficient Heterogeneity-Aware Federated Active Data Selection” was accepted to ICML 2025.",
+        "url": "https://proceedings.mlr.press/v267/tang25i.html"
+      },
+      {
         "date": "Apr 2025",
-        "text": "Served as a guest lecturer at KTH Royal Institute of Technology."
+        "text": "Served as a guest lecturer for Information and Network Engineering at KTH Royal Institute of Technology."
+      },
+      {
+        "date": "Apr 2025",
+        "text": "Joined the Youth Editorial Committee of Energy Conversion and Economics."
+      },
+      {
+        "date": "Mar 2025",
+        "text": "“Advances and Open Challenges in Federated Foundation Models” was published online in IEEE Communications Surveys & Tutorials.",
+        "url": "https://doi.org/10.1109/COMST.2025.3552524"
       }
-    ]
+    ],
+    "honor": "Selected for a National High-Level Young Talent Program"
   },
   "zh": {
     "role": "研究员 · 博士生导师",
     "affiliation": "中国科学院空天信息创新研究院",
     "lab": "目标认知与应用技术国家级重点实验室（TCAT）",
     "bio": [
-      "我是中国科学院空天信息创新研究院研究员、博士生导师，在目标认知与应用技术国家级重点实验室开展研究。研究涵盖信息科学基础理论、智能算法，以及空天信息、遥感与电力能源系统中的交叉应用。",
+      "我是中国科学院空天信息创新研究院研究员、博士生导师，国家级高层次青年人才项目获得者，在目标认知与应用技术国家级重点实验室开展研究。研究涵盖信息科学基础理论、智能算法，以及空天信息、遥感与电力能源系统中的交叉应用。",
       "2022年获新加坡南洋理工大学博士学位，2017年获南京航空航天大学学士学位。2026年加入空天院前，曾在瑞典皇家理工学院与南洋理工大学开展研究，并获Wallenberg–NTU校长荣誉研究奖学金。此前的研究重点包括可信机器学习、联邦学习、量子计算，以及智能电网安全与稳定评估。"
     ],
     "research": [
       {
         "title": "信息科学基础理论",
         "description": "研究分布式计算、信息论、量子计算及其相关数学基础。",
-        "tags": ["分布式计算", "信息论", "量子计算"]
+        "tags": [
+          "分布式计算",
+          "信息论",
+          "量子计算"
+        ]
       },
       {
         "title": "智能学习与推理",
         "description": "探索机器学习、大模型、智能体与科学智能，并结合联邦学习、隐私保护、鲁棒性与可解释性方面的研究积累。",
-        "tags": ["大模型", "联邦学习", "智能体", "科学智能"]
+        "tags": [
+          "大模型",
+          "联邦学习",
+          "智能体",
+          "科学智能"
+        ]
       },
       {
         "title": "空天与能源智能应用",
         "description": "面向空天信息、遥感解译，以及电力与能源系统的安全和稳定评估，研究智能算法及其应用。",
-        "tags": ["遥感解译", "空天信息", "智能电网"]
+        "tags": [
+          "遥感解译",
+          "空天信息",
+          "智能电网"
+        ]
       }
     ],
     "experience": [
@@ -172,13 +255,13 @@
         "period": "2024–2026",
         "role": "瓦伦堡研究员",
         "institution": "瑞典皇家理工学院",
-        "detail": "电气工程与计算机科学学院，独立PI。"
+        "detail": "电气工程与计算机科学学院，独立PI。主持基于先进大数据分析的现代智能电网稳定评估研究，由瓦伦堡基金会资助，与WASP及瑞典皇家理工学院合作。"
       },
       {
         "period": "2023–2024",
         "role": "校长荣誉研究员",
         "institution": "新加坡南洋理工大学",
-        "detail": "电气与电子工程学院，独立PI。"
+        "detail": "电气与电子工程学院，独立PI。主持南洋理工大学资助的“基于先进大数据分析的现代智能电网稳定评估”项目。"
       },
       {
         "period": "2022",
@@ -190,7 +273,7 @@
         "period": "2021–2022",
         "role": "助理研究员",
         "institution": "新加坡南洋理工大学",
-        "detail": "开展智能系统与智能电网应用研究。"
+        "detail": "先后在新电信认知与人工智能实验室（SCALE@NTU）、新加坡电网–南洋理工大学联合实验室，以及AI Singapore–TrustFUL开展研究。"
       }
     ],
     "education": [
@@ -198,13 +281,13 @@
         "period": "2017–2022",
         "degree": "博士，交叉学科研究项目",
         "institution": "新加坡南洋理工大学",
-        "detail": "交叉学院；研究方向为面向智能电网安全与稳定评估的先进数据分析方法。"
+        "detail": "博士论文：Advanced Big-Data Analytics for Future Smart Grid Security Assessment。导师：Yan Xu、Arijit Khan、Teoh Eam Khwang。获南洋理工大学卓越研究奖。"
       },
       {
         "period": "2013–2017",
         "degree": "工学学士",
         "institution": "南京航空航天大学",
-        "detail": "计算机科学与技术学院。"
+        "detail": "计算机科学与技术学院，获杰出毕业生荣誉。本科毕业论文研究基于鲁棒优化的微电网能量调度策略性能边界分析。"
       }
     ],
     "awards": [
@@ -229,6 +312,11 @@
         "detail": "A类。"
       },
       {
+        "year": "2020",
+        "title": "杰出访问博士生奖学金",
+        "detail": "香港理工大学。"
+      },
+      {
         "year": "2019",
         "title": "第八届“中国软件杯”大学生软件设计大赛特等奖冠军",
         "detail": "项目成员排名第一。"
@@ -241,15 +329,19 @@
       },
       {
         "title": "学术会议组织",
-        "description": "参与组织IEEE INDIN 2025、IEEE Metaverse 2024、ICIEA 2024、IPEMC–ECCE Asia 2024及ISGT Asia 2023等会议专题分会。"
+        "description": "参与组织IEEE INDIN 2025、IEEE Metaverse 2024、ICIEA 2024、IPEMC–ECCE Asia 2024及ISGT Asia 2023等会议专题分会。 组织2022年UNiLAB算法阿里云天池竞赛电力系统稳定性评估赛道。"
       },
       {
         "title": "同行评审与程序委员会",
         "description": "为机器学习、通信与电力系统领域的期刊和会议提供学术服务，包括IEEE Transactions on Smart Grid、IEEE Transactions on Power Systems、IEEE Transactions on Neural Networks and Learning Systems，以及ICML、NeurIPS、AAAI和IJCAI等。"
       },
       {
-        "title": "教学与学术交流",
-        "description": "2025年担任瑞典皇家理工学院EQ2461 Information and Network Engineering课程客座讲师；曾在东南大学、南京航空航天大学、湖南大学及香港中文大学（深圳）等高校作邀请报告。"
+        "title": "教学经历",
+        "description": "2025年担任瑞典皇家理工学院EQ2461 Information and Network Engineering课程客座讲师。在南洋理工大学参与EE4717 Web Application Design、EE2008 Data Structures & Algorithms、EE0002 Navigating the Digital World及IE2110 Signals and Systems等课程教学。"
+      },
+      {
+        "title": "学术报告与交流",
+        "description": "围绕智能电网与可信人工智能，在瑞典皇家理工学院（2024年8月）、奥斯陆大学（2024年6月）、代尔夫特理工大学（2024年1月），以及东南大学、南京航空航天大学、湖南大学、香港中文大学（深圳）（2023年）等高校作邀请报告。"
       }
     ],
     "recruiting": {
@@ -259,18 +351,66 @@
         "优先招收具有编程竞赛或论文经历的直博生。申请推荐免试攻读研究生的同学，请直接通过邮件联系。",
         "团队与新加坡、欧洲、澳大利亚、香港、美国以及国内高校的学者保持长期交流与合作。"
       ],
-      "programs": ["081002 · 信号与信息处理", "085400 · 电子信息"]
+      "programs": [
+        "081002 · 信号与信息处理",
+        "085400 · 电子信息"
+      ]
     },
     "news": [
+      {
+        "date": "2026年12月",
+        "text": "可解释联邦主动学习研究 FedMADS 获 AAAI 2027 接收，预印本已公开。",
+        "url": "https://arxiv.org/abs/2612.09536"
+      },
+      {
+        "date": "2026年11月",
+        "text": "在 arXiv 发布 DisasterAgent 预印本：基于遥感影像生成可验证灾情报告的证据驱动智能体。",
+        "url": "https://arxiv.org/abs/2611.13776"
+      },
       {
         "date": "2026年",
         "text": "加入中国科学院空天信息创新研究院，任研究员、博士生导师。",
         "url": "https://people.ucas.ac.cn/~renchao"
       },
       {
+        "date": "2026年9月",
+        "text": "在arXiv发布RingMoClaw预印本：面向遥感研究自演进的经验驱动多智能体框架。",
+        "url": "https://arxiv.org/abs/2609.00814"
+      },
+      {
+        "date": "2026年",
+        "text": "综述“SAR foundation models: a comprehensive review of data, models, and applications”发表于Science China Information Sciences。",
+        "url": "https://doi.org/10.1007/s11432-026-5040-3"
+      },
+      {
+        "date": "2026年5月",
+        "text": "共同第一作者综述“Quantum computing for smart grid”发表于Nature Reviews Electrical Engineering。",
+        "url": "https://doi.org/10.1038/s44287-026-00295-6"
+      },
+      {
+        "date": "2025年",
+        "text": "QFEVAL发表于IEEE Journal on Selected Areas in Communications，研究量子联邦学习与动态安全评估。",
+        "url": "https://doi.org/10.1109/JSAC.2025.3574588"
+      },
+      {
+        "date": "2025年5月",
+        "text": "论文“Efficient Heterogeneity-Aware Federated Active Data Selection”被ICML 2025录用。",
+        "url": "https://proceedings.mlr.press/v267/tang25i.html"
+      },
+      {
         "date": "2025年4月",
-        "text": "担任瑞典皇家理工学院客座讲师。"
+        "text": "担任瑞典皇家理工学院Information and Network Engineering课程客座讲师。"
+      },
+      {
+        "date": "2025年4月",
+        "text": "担任Energy Conversion and Economics青年编委。"
+      },
+      {
+        "date": "2025年3月",
+        "text": "综述“Advances and Open Challenges in Federated Foundation Models”在IEEE Communications Surveys & Tutorials在线发表。",
+        "url": "https://doi.org/10.1109/COMST.2025.3552524"
       }
-    ]
+    ],
+    "honor": "国家级高层次青年人才项目获得者"
   }
 }
