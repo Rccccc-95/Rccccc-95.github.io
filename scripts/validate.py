@@ -307,7 +307,7 @@ def main():
                                 require(honor['label'] in section_text.get(key, '') and honor['sourceUrl'] in doc.references,
                                         f'{path}: {mentor} Fellowship or its source is missing')
                 for group in language_profile['service']:
-                    target_section = 'teaching' if group.get('id') in {'teaching', 'mentoring'} else 'service'
+                    target_section = 'teaching' if group.get('id') == 'teaching' else 'service'
                     target_text = section_text.get(target_section, '')
                     for item in group.get('items', []):
                         for field in ('title', 'period', 'detail'):

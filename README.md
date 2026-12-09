@@ -54,7 +54,7 @@ The December 2026 revision contains 83 records, including 10 preprints and 20 ar
 
 The bibliography was reconciled in December 2026 with the former homepage, proceedings, publisher records, author repositories, and institutional sources. Google Scholar could not be read directly during this update; this website does **not** automatically scrape or synchronize Scholar. The supplied Scholar profile remains prominently linked. See `data/PUBLICATIONS_NOTES.md` for source corrections and limitations. Unverified submission records are not presented as published papers.
 
-The profile follows the newer UCAS information for the 2026 AIR appointment and career dates. English wording is translated from that Chinese profile. Older source pages remain recoverable from Git history; former URL paths redirect to the corresponding new sections.
+The profile follows the newer UCAS information for the 2026 AIRCAS appointment and career dates. English wording is translated from that Chinese profile. Older source pages remain recoverable from Git history; former URL paths redirect to the corresponding new sections.
 
 ## Representative papers and figures
 

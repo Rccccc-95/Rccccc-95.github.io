@@ -149,3 +149,28 @@ html[lang='zh-CN'] h2{font-size:1.65rem;letter-spacing:0}
   .language{gap:6px}.menu-toggle{padding:5px}
   .timeline li,.project-list>li{grid-template-columns:1fr;gap:4px}
 }
+
+/* Justify English explanatory prose while retaining left-aligned metadata. */
+html[lang='en'] :is(
+  .lead,
+  .opportunity-strip>div,
+  .research-item p,
+  .contribution-list p,
+  .applications p,
+  .project-list p:not(.project-sponsor),
+  .section-description,
+  .timeline .detail,
+  .service-group>p,
+  .service-items p,
+  .recruiting p,
+  .publications-heading p,
+  .metrics-note,
+  .section-intro,
+  .news-list li>div,
+  .award-list p
+){
+  text-align:justify;
+  text-align-last:left;
+  -webkit-hyphens:auto;
+  hyphens:auto;
+}

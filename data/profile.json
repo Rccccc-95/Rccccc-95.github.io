@@ -4,8 +4,8 @@
     "affiliation": "Aerospace Information Research Institute, Chinese Academy of Sciences",
     "lab": "National Key Laboratory of Target Cognition and Application Technology (TCAT)",
     "bio": [
-      "I am a Professor and Ph.D. Supervisor at the Aerospace Information Research Institute, Chinese Academy of Sciences, and have been selected for a national high-level young talent program. My research focuses on space–air–ground remote sensing, distributed collaborative intelligence, and foundation models and agents. I study trustworthy learning, computational and communication efficiency, and model adaptation across heterogeneous data and environments.",
-      "I received my Ph.D. from Nanyang Technological University in 2022 and my B.E. from Nanjing University of Aeronautics and Astronautics in 2017. Before joining AIR in 2026, I conducted research at Nanyang Technological University and KTH Royal Institute of Technology as a Wallenberg–NTU Presidential Postdoctoral Fellow and independent Principal Investigator. My earlier work in power and energy systems included data modelling, federated learning, quantum computing, and model adaptation. These topics continue to inform my research in aerospace information and remote sensing."
+      "I am a Professor and Ph.D. Supervisor at the Aerospace Information Research Institute, Chinese Academy of Sciences (AIRCAS), and have been selected for a national high-level young talent program. My research focuses on space–air–ground remote sensing, distributed collaborative intelligence, and foundation models and agents. I study trustworthy learning, computational and communication efficiency, and model adaptation across heterogeneous data and environments.",
+      "I received my Ph.D. from Nanyang Technological University in 2022 and my B.E. from Nanjing University of Aeronautics and Astronautics in 2017. Before joining AIRCAS in 2026, I conducted research at Nanyang Technological University and KTH Royal Institute of Technology as a Wallenberg–NTU Presidential Postdoctoral Fellow and independent Principal Investigator. My earlier work in power and energy systems included data modelling, federated learning, quantum computing, and model adaptation. These topics continue to inform my research in aerospace information and remote sensing."
     ],
     "research": [
       {
@@ -431,11 +431,6 @@
         ]
       },
       {
-        "id": "mentoring",
-        "title": "Research mentoring",
-        "description": "I have contributed to doctoral research through mentoring and joint publications, with work on distributed learning, trustworthy AI, and intelligent information processing."
-      },
-      {
         "title": "Invited talks and research exchange",
         "description": "Invited talks on intelligent power grids and trustworthy AI at KTH (August 2024), the University of Oslo (June 2024), Delft University of Technology (January 2024), Southeast University, Nanjing University of Aeronautics and Astronautics, Hunan University, and The Chinese University of Hong Kong, Shenzhen (2023).",
         "id": "talks"
@@ -634,7 +629,7 @@
     "lab": "目标认知与应用技术国家级重点实验室（TCAT）",
     "bio": [
       "我是中国科学院空天信息创新研究院研究员、博士生导师，国家级高层次青年人才项目获得者，在目标认知与应用技术国家级重点实验室开展研究。研究主要关注空天地遥感、分布式协同智能、大模型与智能体，具体包括可信学习、计算与通信效率，以及异构数据和复杂环境下的模型泛化与适应。",
-      "2022 年获新加坡南洋理工大学博士学位，2017 年获南京航空航天大学学士学位。2026 年加入空天院前，曾在南洋理工大学和瑞典皇家理工学院开展研究，担任 Wallenberg–NTU 校长荣誉研究员，并作为独立 PI 主持科研项目。此前围绕电力与能源系统研究数据建模、联邦学习、量子计算和模型适应，这些研究经验也为目前的空天信息与遥感研究提供参考。"
+      "2022 年获新加坡南洋理工大学博士学位，2017 年获南京航空航天大学学士学位。2026 年加入中科院空天院前，曾在南洋理工大学和瑞典皇家理工学院开展研究，担任 Wallenberg–NTU 校长荣誉研究员，并作为独立 PI 主持科研项目。此前围绕电力与能源系统研究数据建模、联邦学习、量子计算和模型适应，这些研究经验也为目前的空天信息与遥感研究提供参考。"
     ],
     "research": [
       {
@@ -1058,11 +1053,6 @@
             "detail": "助教，新加坡南洋理工大学。"
           }
         ]
-      },
-      {
-        "id": "mentoring",
-        "title": "研究指导与人才培养",
-        "description": "参与博士生研究指导及合作论文工作，研究内容包括分布式学习、可信人工智能与智能信息处理。"
       },
       {
         "title": "学术报告与交流",
