@@ -72,3 +72,11 @@ JCR quartiles for CSEE Journal of Power and Energy Systems, Energy Conversion an
 `data/mentor-fellows.json` stores confirmed professional Fellow honors and official source links. Missing entries are not an assertion that a mentor has no such honor. Do not confuse Senior Member, postdoctoral or research-fellow employment with society Fellowship.
 
 The blue visual theme is defined in `assets/site.css`. Chinese typography remains sans serif, and public descriptions emphasize specific research topics and experience while avoiding unnecessary promotional counts or claims.
+
+## Visitor map
+
+All four content pages share one Flag Counter map (`T9mk`), configured in `data/visitor-map.json`. The map and country/region breakdown aggregate visits across both languages. Counting began on 9 December 2026, including initial setup and verification visits; earlier traffic cannot be reconstructed. Redirect aliases do not load a second counter.
+
+The embedded map is a remote image, not a third-party JavaScript bundle. It loads on each page visit even when the footer is off screen; do not add a second counter image to the same page, which would inflate view counts. An origin-only referrer policy keeps publication search terms out of the image request. If loading fails, the footer keeps a link to the statistics page and displays an availability message rather than a fabricated count.
+
+Flag Counter estimates country/region from IP addresses. Its [privacy policy](https://flagcounter.com/privacy.html) describes IP hashing for duplicate filtering and states that the embedded image does not set cookies or log full visitor IP addresses. The website displays aggregate geography only. VPNs, shared networks, blocked images and service availability affect the result; it is not an exact count of individual people. The [FAQ](https://flagcounter.com/faq.html) notes that free maps may update about every five minutes and counters without a new visitor for over 30 days may be removed. No paid plan or email account was configured.

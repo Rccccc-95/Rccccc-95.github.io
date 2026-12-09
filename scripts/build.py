@@ -19,6 +19,7 @@ METRICS_FILE = ROOT / 'data/journal-metrics.json'
 JOURNAL_METRICS = json.loads(METRICS_FILE.read_text()) if METRICS_FILE.exists() else {}
 FELLOWS_FILE = ROOT / 'data/mentor-fellows.json'
 MENTOR_FELLOWS = json.loads(FELLOWS_FILE.read_text()) if FELLOWS_FILE.exists() else {}
+VISITOR_MAP = json.loads((ROOT / 'data/visitor-map.json').read_text())
 E = lambda value: html.escape(str(value), quote=True)
 
 TEXT = {
@@ -228,6 +229,18 @@ def publications(lang):
         content+=f'<section class="year-group" id="year-{year}"><h2 class="year-heading">{year}</h2><ul class="publication-list">'+''.join(paper_html(p,lang,True) for p in PAPERS if p['year']==year)+'</ul></section>'
     return content
 
+def visitor_map_html(lang):
+    zh = lang == 'zh'
+    title = '访客地图' if zh else 'Visitors around the world'
+    description = '根据访问 IP 估算访客所在国家或地区，不展示完整 IP 地址。' if zh else 'Visitor countries and regions, estimated from IP addresses. Full IP addresses are not displayed.'
+    details = '国家或地区明细' if zh else 'Country / region details'
+    privacy = '隐私说明' if zh else 'Privacy'
+    note = '自 2026 年 12 月起累计，中英文页面共享统计。' if zh else 'Since December 2026 · Shared across both languages.'
+    fallback = '地图暂时无法加载，可通过上方链接查看访问统计。' if zh else 'The map is currently unavailable. View visitor statistics using the link above.'
+    alt = '访客国家或地区分布地图，由 Flag Counter 提供' if zh else 'Map of visitor countries and regions, provided by Flag Counter'
+    return f'''<section class="visitor-stats" id="visitor-map" aria-labelledby="visitor-heading"><div class="visitor-copy"><h2 id="visitor-heading">{title}</h2><p>{description}</p><p class="visitor-links"><a href="{E(VISITOR_MAP['countriesUrl'])}" target="_blank" rel="noopener noreferrer">{details}</a><a href="{E(VISITOR_MAP['privacyUrl'])}" target="_blank" rel="noopener noreferrer">{privacy}</a></p><p class="visitor-note">{note}</p></div><a class="visitor-map-link" href="{E(VISITOR_MAP['statisticsUrl'])}" target="_blank" rel="noopener noreferrer"><img class="visitor-map" src="{E(VISITOR_MAP['imageUrl'])}" alt="{alt}" width="{VISITOR_MAP['width']}" height="{VISITOR_MAP['height']}" loading="eager" decoding="async" referrerpolicy="origin"></a><p class="visitor-unavailable" role="status" hidden>{fallback}</p></section>'''
+
+
 def page(lang, is_pubs=False):
     t, p = TEXT[lang], PROFILE[lang]
     prefix='../' if lang=='zh' else ''
@@ -247,7 +260,7 @@ def page(lang, is_pubs=False):
 <html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#17385c"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css"><script src="{prefix}assets/site.js" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
 <body id="top"><noscript><style>.menu-toggle,.publication-tools{{display:none}}@media(max-width:640px){{.site-header{{height:auto;position:static}}.header-inner{{flex-wrap:wrap;padding-top:16px;padding-bottom:16px}}.header-nav{{position:static;display:flex;order:4;width:100%;border:0;padding:8px 0 0}}.header-nav .secondary-nav{{display:block}}}}</style></noscript><a class="skip-link" href="#main">{t['skip']}</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img class="brand-mark" src="{prefix}assets/brand-mark.png" alt="" width="46" height="46"><span>Chao Ren</span></a><nav class="header-nav" id="main-navigation" aria-label="{'主导航' if lang=='zh' else 'Main navigation'}">{nav}</nav><div class="language" aria-label="Language"><a href="{alt_en}" lang="en" hreflang="en"{' aria-current="true"' if lang=='en' else ''}>EN</a><span aria-hidden="true">/</span><a href="{alt_zh}" lang="zh-CN" hreflang="zh-CN"{' aria-current="true"' if lang=='zh' else ''}>中文</a></div><button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation">{t['menu']}</button></div></header>
 <div class="shell">{sidebar(lang,prefix)}<main id="main">{publications(lang) if is_pubs else home(lang)}</main></div>
-<footer class="page-footer"><div>© 2026 Chao Ren · 任超 &nbsp; <span>{t['updated']}</span></div><a class="back-top" href="#top">{t['top']}</a></footer></body></html>'''
+<footer class="page-footer"><div class="footer-meta"><div>© 2026 Chao Ren · 任超 &nbsp; <span>{t['updated']}</span></div><a class="back-top" href="#top">{t['top']}</a></div>{visitor_map_html(lang)}</footer></body></html>'''
 
 def build():
     if OUT.exists(): shutil.rmtree(OUT)

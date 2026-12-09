@@ -1,4 +1,17 @@
 'use strict';
+const visitorMap = document.querySelector('.visitor-map');
+if (visitorMap) {
+  const mapLink = visitorMap.closest('.visitor-map-link');
+  const unavailable = document.querySelector('.visitor-unavailable');
+  function updateMapAvailability() {
+    const failed = visitorMap.complete && visitorMap.naturalWidth === 0;
+    mapLink.hidden = failed;
+    unavailable.hidden = !failed;
+  }
+  visitorMap.addEventListener('load', updateMapAvailability);
+  visitorMap.addEventListener('error', updateMapAvailability);
+  if (visitorMap.complete) updateMapAvailability();
+}
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.header-nav');
 menuButton?.addEventListener('click', () => {
