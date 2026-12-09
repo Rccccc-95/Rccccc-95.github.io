@@ -1,0 +1,580 @@
+{
+  "Applied Energy": {
+    "jif": 12.2,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "sources": [
+      {
+        "url": "https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/energy-and-power",
+        "label": "Elsevier journal catalogue: current Journal Impact Factor"
+      },
+      {
+        "url": "https://www.iit.comillas.edu/publicacion/info_revista/en/226/Applied_Energy",
+        "label": "Comillas University IIT JCR-JIF record: 2025"
+      }
+    ],
+    "status": "verified",
+    "quartileSummary": "Q1",
+    "quartileBasis": "institution-reported"
+  },
+  "CSEE Journal of Power and Energy Systems": {
+    "jif": 5.6,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "sources": [
+      {
+        "url": "https://www.sciopen.com/journal/2096-0042",
+        "label": "SciOpen official journal metrics: 2025 JIF"
+      }
+    ],
+    "status": "partial"
+  },
+  "Electric Power Systems Research": {
+    "jif": 4.3,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "sources": [
+      {
+        "url": "https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/energy-and-power",
+        "label": "Elsevier journal catalogue: current Journal Impact Factor"
+      },
+      {
+        "url": "https://www.iit.comillas.edu/publicacion/info_revista/en/52/electric-power-systems-research",
+        "label": "Comillas University IIT JCR-JIF record: 2025"
+      }
+    ],
+    "status": "verified",
+    "quartileSummary": "Q2",
+    "quartileBasis": "institution-reported"
+  },
+  "Energy Conversion and Economics": {
+    "jif": 4.8,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "sources": [
+      {
+        "url": "https://ietresearch.onlinelibrary.wiley.com/journal/26341581/journal-metrics",
+        "label": "Wiley official Journal Metrics: 2025 JIF"
+      }
+    ],
+    "status": "partial"
+  },
+  "IEEE Communications Surveys & Tutorials": {
+    "jif": 50.6,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=1",
+        "label": "IEEE Title List, December 2026, p. 1",
+        "page": 1
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Internet of Things Journal": {
+    "jif": 8.7,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=1",
+        "label": "IEEE Title List, December 2026, p. 1",
+        "page": 1
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing": {
+    "jif": 6.3,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=1",
+        "label": "IEEE Title List, December 2026, p. 1",
+        "page": 1
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Journal of Selected Topics in Signal Processing": {
+    "jif": 8.5,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=1",
+        "label": "IEEE Title List, December 2026, p. 1",
+        "page": 1
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Journal on Emerging and Selected Topics in Circuits and Systems": {
+    "jif": 3.8,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q2",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=1",
+        "label": "IEEE Title List, December 2026, p. 1",
+        "page": 1
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Journal on Selected Areas in Communications": {
+    "jif": 16.8,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=1",
+        "label": "IEEE Title List, December 2026, p. 1",
+        "page": 1
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Automation Science and Engineering": {
+    "jif": 7.9,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=2",
+        "label": "IEEE Title List, December 2026, p. 2",
+        "page": 2
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Communications": {
+    "jif": 8.4,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=2",
+        "label": "IEEE Title List, December 2026, p. 2",
+        "page": 2
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Consumer Electronics": {
+    "jif": 9.9,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=2",
+        "label": "IEEE Title List, December 2026, p. 2",
+        "page": 2
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Control of Network Systems": {
+    "jif": 5.3,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=2",
+        "label": "IEEE Title List, December 2026, p. 2",
+        "page": 2
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Dependable and Secure Computing": {
+    "jif": 6.8,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=2",
+        "label": "IEEE Title List, December 2026, p. 2",
+        "page": 2
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Energy Conversion": {
+    "jif": 6.1,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q2",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=2",
+        "label": "IEEE Title List, December 2026, p. 2",
+        "page": 2
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Geoscience and Remote Sensing": {
+    "jif": 9.4,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=2",
+        "label": "IEEE Title List, December 2026, p. 2",
+        "page": 2
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Industrial Informatics": {
+    "jif": 9.8,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=2",
+        "label": "IEEE Title List, December 2026, p. 2",
+        "page": 2
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Knowledge and Data Engineering": {
+    "jif": 11.6,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=2",
+        "label": "IEEE Title List, December 2026, p. 2",
+        "page": 2
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Network Science and Engineering": {
+    "jif": 7.3,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=3",
+        "label": "IEEE Title List, December 2026, p. 3",
+        "page": 3
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Neural Networks and Learning Systems": {
+    "jif": 9.7,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=3",
+        "label": "IEEE Title List, December 2026, p. 3",
+        "page": 3
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Power Systems": {
+    "jif": 8.7,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=3",
+        "label": "IEEE Title List, December 2026, p. 3",
+        "page": 3
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Smart Grid": {
+    "jif": 10.1,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=3",
+        "label": "IEEE Title List, December 2026, p. 3",
+        "page": 3
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Sustainable Computing": {
+    "jif": 5.3,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=3",
+        "label": "IEEE Title List, December 2026, p. 3",
+        "page": 3
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Sustainable Energy": {
+    "jif": 10.3,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=3",
+        "label": "IEEE Title List, December 2026, p. 3",
+        "page": 3
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Transportation Electrification": {
+    "jif": 8.5,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=3",
+        "label": "IEEE Title List, December 2026, p. 3",
+        "page": 3
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Transactions on Visualization and Computer Graphics": {
+    "jif": 6.8,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=3",
+        "label": "IEEE Title List, December 2026, p. 3",
+        "page": 3
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE Wireless Communications Letters": {
+    "jif": 5.1,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "quartileSummary": "Q2",
+    "quartileBasis": "publisher-reported",
+    "sources": [
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf#page=3",
+        "label": "IEEE Title List, December 2026, p. 3",
+        "page": 3
+      }
+    ],
+    "status": "verified"
+  },
+  "IEEE/CAA Journal of Automatica Sinica": {
+    "jif": 18.3,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [
+      {
+        "category": "Automation & Control Systems",
+        "quartile": "Q1"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ieee-jas.net/news/news_en/f236a2b4-bb2f-4645-b9ec-2e6b4170b83c_en.htm",
+        "label": "IEEE/CAA JAS official 2026 JCR announcement"
+      },
+      {
+        "url": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026.pdf",
+        "label": "IEEE official December 2026 title list, page 3"
+      }
+    ],
+    "status": "verified",
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported"
+  },
+  "IET Energy Systems Integration": {
+    "jif": 2.5,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "sources": [
+      {
+        "url": "https://ietresearch.onlinelibrary.wiley.com/journal/25168401/journal-metrics",
+        "label": "Wiley official Journal Metrics: 2025 JIF"
+      }
+    ],
+    "status": "partial"
+  },
+  "IET Generation, Transmission & Distribution": {
+    "jif": 2.8,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "sources": [
+      {
+        "url": "https://ietresearch.onlinelibrary.wiley.com/journal/17518695/journal-metrics",
+        "label": "Wiley official Journal Metrics: 2025 JIF"
+      },
+      {
+        "url": "https://www.iit.comillas.edu/publicacion/info_revista/en/173/IET_Generation%2C_Transmission_%26_Distribution",
+        "label": "Comillas University IIT JCR-JIF record: 2025"
+      }
+    ],
+    "status": "verified",
+    "quartileSummary": "Q2",
+    "quartileBasis": "institution-reported"
+  },
+  "Nature Reviews Electrical Engineering": {
+    "jif": 34.8,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "sources": [
+      {
+        "url": "https://www.nature.com/natrevelectreng/journal-impact",
+        "label": "Nature official journal metrics: 2025 JIF"
+      },
+      {
+        "url": "https://weber.niic.nsc.ru/phocadownload/publications/2025/JCR_JournalImpactFactor_2026.pdf#page=3",
+        "label": "Nikolaev Institute of Inorganic Chemistry institutional JCR table, 2026 release, page 3"
+      }
+    ],
+    "status": "verified",
+    "quartileSummary": "Q1",
+    "quartileBasis": "institution-reported"
+  },
+  "Protection and Control of Modern Power Systems": {
+    "jif": 13.8,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "sources": [
+      {
+        "url": "https://weber.niic.nsc.ru/phocadownload/publications/2025/JCR_JournalImpactFactor_2026.pdf#page=13",
+        "label": "Nikolaev Institute of Inorganic Chemistry institutional JCR table, 2026 release, page 13"
+      }
+    ],
+    "status": "partial",
+    "quartileSummary": "Q1",
+    "quartileBasis": "institution-reported",
+    "yearBasis": "release-year-inference"
+  },
+  "Research": {
+    "jif": 12.9,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [
+      {
+        "category": "Multidisciplinary Sciences",
+        "quartile": "Q1"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://spj.science.org/page/research/abstracting-indexing",
+        "label": "Science Partner Journals official abstracting/indexing and metrics page"
+      }
+    ],
+    "status": "verified",
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported"
+  },
+  "Science China Information Sciences": {
+    "jif": 8.1,
+    "metricYear": 2025,
+    "jcrReleaseYear": 2026,
+    "quartiles": [],
+    "sources": [
+      {
+        "url": "https://cdn.sciengine.com/SCIS/aboutus?scroll=section_1",
+        "label": "Science China Information Sciences official SciEngine page: 2025 JIF"
+      },
+      {
+        "url": "https://scis.scichina.com/index.html",
+        "label": "Science China Information Sciences official journal homepage: JCR Q1"
+      }
+    ],
+    "status": "verified",
+    "quartileSummary": "Q1",
+    "quartileBasis": "publisher-reported"
+  }
+}

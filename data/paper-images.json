@@ -108,5 +108,14 @@
     "sourceUrl": "https://doi.org/10.1109/JSAC.2025.3574588",
     "figure": "Fig. 1",
     "credit": "Chao Ren et al., QFEVAL, IEEE Journal on Selected Areas in Communications (2025), Fig. 1. Figure extracted from the author-provided manuscript."
+  },
+  "an-interpretable-deep-learning-method-for-power-system-transient-stability-assessment-via-tree-regul": {
+    "path": "assets/papers/tree-regularization.webp",
+    "altEn": "Interpretable deep learning framework combining a GRU stability assessment model, a decision-tree interpreter and a surrogate model.",
+    "altZh": "结合GRU稳定评估模型、决策树解释模型与代理模型的可解释深度学习框架。",
+    "sourceUrl": "https://doi.org/10.1109/TPWRS.2021.3133611",
+    "figure": "Fig. 2",
+    "credit": "Chao Ren, Yan Xu and Rui Zhang, IEEE Transactions on Power Systems, 37(5), 3359–3369 (2022). Figure extracted from the author-provided manuscript, page 4.",
+    "caption": "The framework of proposed interpretable DL-based TSA method."
   }
 }

@@ -1,0 +1,53 @@
+{
+  "Dusit Niyato": {
+    "honors": [
+      {
+        "label": "IEEE Fellow",
+        "sourceUrl": "https://personal.ntu.edu.sg/dniyato/",
+        "year": 2017
+      },
+      {
+        "label": "IET Fellow",
+        "sourceUrl": "https://personal.ntu.edu.sg/dniyato/",
+        "year": 2022
+      },
+      {
+        "label": "CIC Fellow",
+        "sourceUrl": "https://personal.ntu.edu.sg/dniyato/",
+        "year": 2025
+      }
+    ],
+    "checkedOn": "2026-12-09"
+  },
+  "Mikael Skoglund": {
+    "honors": [
+      {
+        "label": "IEEE Fellow",
+        "sourceUrl": "https://www.kth.se/profile/skoglund"
+      }
+    ],
+    "checkedOn": "2026-12-09"
+  },
+  "Zhao Yang Dong": {
+    "honors": [
+      {
+        "label": "IEEE Fellow",
+        "sourceUrl": "https://scholars.cityu.edu.hk/en/persons/zydong/"
+      },
+      {
+        "label": "HKIE Fellow",
+        "sourceUrl": "https://hkae.hk/en/fellows/252"
+      },
+      {
+        "label": "AAIA Fellow",
+        "sourceUrl": "https://scholars.cityu.edu.hk/en/persons/zydong/"
+      },
+      {
+        "label": "HKAE Fellow",
+        "sourceUrl": "https://hkae.hk/en/fellows/252",
+        "year": 2026
+      }
+    ],
+    "checkedOn": "2026-12-09"
+  }
+}

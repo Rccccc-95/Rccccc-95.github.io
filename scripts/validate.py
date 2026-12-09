@@ -200,6 +200,28 @@ def main():
     require(any('aerospace' in p['topics'] for p in publications), 'Aerospace/remote-sensing topic has no records.')
     preprint_count = sum(p['type'] == 'preprint' for p in publications)
     require(preprint_count > 0, 'Bibliography must include explicitly identified preprints.')
+    metrics = json.loads((ROOT / 'data/journal-metrics.json').read_text())
+    journal_venues = {p['venue'] for p in publications if p['type'] == 'journal'}
+    require(journal_venues == set(metrics), 'Journal metrics must cover every journal venue exactly once.')
+    for venue, metric in metrics.items():
+        values = metric.get('quartiles', [])
+        jif = metric.get('jif')
+        if jif is not None:
+            require(isinstance(jif, (int, float)) and 0 <= jif < 200, f'{venue}: invalid JIF')
+        if jif is not None or values or metric.get('quartileSummary'):
+            require(isinstance(metric.get('metricYear'), int) and 2020 <= metric['metricYear'] <= 2025,
+                    f'{venue}: journal metrics need an explicit, non-future data year')
+            require(bool(metric.get('sources')), f'{venue}: metrics need a source')
+        require(all(q.get('quartile') in {'Q1', 'Q2', 'Q3', 'Q4'} and q.get('category') for q in values),
+                f'{venue}: invalid category/quartile attribution')
+        require(all(urlsplit(s.get('url', '')).scheme == 'https' and s.get('label') for s in metric.get('sources', [])),
+                f'{venue}: invalid metric source')
+    fellows = json.loads((ROOT / 'data/mentor-fellows.json').read_text())
+    for name, entry in fellows.items():
+        require(bool(entry.get('honors')), f'{name}: empty Fellowship record')
+        for honor in entry.get('honors', []):
+            require(honor.get('label', '').endswith(' Fellow') and urlsplit(honor.get('sourceUrl', '')).scheme == 'https',
+                    f'{name}: Fellow honor needs an official source')
     profile = json.loads((ROOT / 'data/profile.json').read_text())
     for lang in ('en', 'zh'):
         groups = {group.get('id'): group for group in profile[lang]['service']}
@@ -225,9 +247,7 @@ def main():
         for paper in selected:
             name = paper['id']
             if name not in paper_images:
-                require(name == 'an-interpretable-deep-learning-method-for-power-system-transient-stability-assessment-via-tree-regul'
-                        and paper.get('thumbnailStatus') == 'awaiting-author-pdf',
-                        f'{name}: homepage thumbnail metadata missing')
+                require(False, f'{name}: homepage thumbnail metadata missing')
                 continue
             image = paper_images[name]
             require((OUT / image.get('path', '')).is_file(), f'{name}: thumbnail asset missing')
@@ -260,6 +280,11 @@ def main():
             rows = [a for t, a in doc.tags if t == 'li' and 'publication' in a.get('class', '').split()]
             expected = len(publications) if filename == 'publications.html' else selected_count
             require(len(rows) == expected, f'{path}: expected {expected} publication rows, found {len(rows)}')
+            require(sum('pub-metrics' in a.get('class', '').split() for _, a in doc.tags) == expected,
+                    f'{path}: every publication needs journal metrics or an explicit not-applicable label')
+            expected_na = sum(p['type'] != 'journal' for p in (publications if filename == 'publications.html' else selected))
+            require(sum('metrics-na' in a.get('class', '').split() for _, a in doc.tags) == expected_na,
+                    f'{path}: conference papers and preprints must not inherit journal metrics')
             require(all('hidden' not in row for row in rows), f'{path}: papers must remain visible without JS')
             if filename == 'publications.html':
                 require(all('data-search' in row for row in rows), f'{path}: paper missing search text')
@@ -278,6 +303,9 @@ def main():
                         for mentor in entry.get('mentors', []):
                             require(mentor in section_text.get(key, ''),
                                     f'{path}: {mentor} is missing from the {key} section')
+                            for honor in fellows.get(mentor, {}).get('honors', []):
+                                require(honor['label'] in section_text.get(key, '') and honor['sourceUrl'] in doc.references,
+                                        f'{path}: {mentor} Fellowship or its source is missing')
                 for group in language_profile['service']:
                     target_section = 'teaching' if group.get('id') in {'teaching', 'mentoring'} else 'service'
                     target_text = section_text.get(target_section, '')

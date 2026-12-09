@@ -4,13 +4,13 @@
     "affiliation": "Aerospace Information Research Institute, Chinese Academy of Sciences",
     "lab": "National Key Laboratory of Target Cognition and Application Technology (TCAT)",
     "bio": [
-      "I am a Professor and Ph.D. Supervisor at the Aerospace Information Research Institute, Chinese Academy of Sciences, and have been selected for a national high-level young talent program. My research focuses on space–air–ground remote sensing, distributed collaborative intelligence, and foundation models and agents. I work on trustworthy learning, efficient computation and communication, and model adaptation across heterogeneous data and environments.",
-      "I received my Ph.D. from Nanyang Technological University in 2022 and my B.E. from Nanjing University of Aeronautics and Astronautics in 2017. Before joining AIR in 2026, I conducted research at Nanyang Technological University and KTH Royal Institute of Technology as a Wallenberg–NTU Presidential Postdoctoral Fellow and independent Principal Investigator. My earlier work in intelligent power and energy systems established a foundation in reliable data modelling, federated learning, quantum computing, and spatiotemporal generalization that now informs my work in aerospace information."
+      "I am a Professor and Ph.D. Supervisor at the Aerospace Information Research Institute, Chinese Academy of Sciences, and have been selected for a national high-level young talent program. My research focuses on space–air–ground remote sensing, distributed collaborative intelligence, and foundation models and agents. I study trustworthy learning, computational and communication efficiency, and model adaptation across heterogeneous data and environments.",
+      "I received my Ph.D. from Nanyang Technological University in 2022 and my B.E. from Nanjing University of Aeronautics and Astronautics in 2017. Before joining AIR in 2026, I conducted research at Nanyang Technological University and KTH Royal Institute of Technology as a Wallenberg–NTU Presidential Postdoctoral Fellow and independent Principal Investigator. My earlier work in power and energy systems included data modelling, federated learning, quantum computing, and model adaptation. These topics continue to inform my research in aerospace information and remote sensing."
     ],
     "research": [
       {
         "title": "Space–air–ground remote sensing",
-        "description": "Learning and reasoning from heterogeneous Earth-observation data, with an emphasis on SAR and optical imagery, cross-sensor adaptation, and reliable remote-sensing analysis. Current work connects perception, planning, and evidence-based decision support.",
+        "description": "I study learning from SAR and optical Earth-observation imagery, including adaptation across sensors and tasks. My interests also include perception, planning, and the use of evidence in remote-sensing analysis.",
         "tags": [
           "Earth observation",
           "Optical–SAR learning",
@@ -19,7 +19,7 @@
       },
       {
         "title": "Distributed collaborative intelligence",
-        "description": "Federated and distributed learning across heterogeneous data, models, and computing resources. I study privacy, robustness, communication and computation efficiency, and the integration of quantum methods into collaborative learning.",
+        "description": "I study federated and distributed learning with heterogeneous data, models, and computing resources. Research questions include privacy, robustness, computational and communication efficiency, and the use of quantum methods in collaborative learning.",
         "tags": [
           "Federated learning",
           "Distributed computing",
@@ -29,7 +29,7 @@
       },
       {
         "title": "Foundation models and agents",
-        "description": "Federated foundation models, multimodal representation learning, and agents that use tools and collaborate. A central goal is to make large-model capabilities more adaptable, trustworthy, and useful for remote sensing and other complex information systems.",
+        "description": "My research includes federated foundation models, multimodal representation learning, and agents that use tools and collaborate. I am interested in their adaptation, reliability, and coordination in remote sensing and other complex information systems.",
         "tags": [
           "Foundation models",
           "Multimodal learning",
@@ -49,7 +49,7 @@
         "period": "2024–2026",
         "role": "Wallenberg–NTU Presidential Researcher",
         "institution": "KTH Royal Institute of Technology, Sweden",
-        "detail": "Independent Principal Investigator in the School of Electrical Engineering and Computer Science. Led research on modern smart grid stability assessment using advanced big-data analytics, supported by the Wallenberg–WASP partnership with KTH.",
+        "detail": "Independent Principal Investigator in the School of Electrical Engineering and Computer Science. Led a research project on smart grid stability assessment using data analytics, supported by the Knut and Alice Wallenberg Foundation in collaboration with KTH and WASP.",
         "mentors": [
           "Mikael Skoglund"
         ],
@@ -165,7 +165,7 @@
       {
         "year": "2021",
         "title": "Gold Award, China International College Students’ “Internet+” Innovation and Entrepreneurship Competition",
-        "detail": "National finals; ranked first among the project contributors."
+        "detail": "National finals."
       },
       {
         "year": "2021",
@@ -185,14 +185,14 @@
       {
         "year": "2019",
         "title": "Champion, 8th China Software Cup",
-        "detail": "Special Prize in the college student software design competition; ranked first among the project contributors."
+        "detail": "College student software design competition."
       }
     ],
     "service": [
       {
         "id": "editorial",
         "title": "Journal editorial service",
-        "description": "Editorial-board and guest-editor appointments in AI and energy systems; six guest-editor appointments in total.",
+        "description": "Editorial-board and guest-editor appointments in AI and energy systems.",
         "items": [
           {
             "title": "Energy Conversion and Economics",
@@ -219,7 +219,7 @@
       {
         "id": "reviewing",
         "title": "Journal reviewer",
-        "description": "Peer review across machine learning, distributed systems, communications, information security, and energy systems.",
+        "description": "Peer review for journals in machine learning, distributed systems, communications, information security, and energy systems.",
         "items": [
           {
             "title": "IEEE Transactions on Smart Grid"
@@ -313,7 +313,7 @@
       {
         "id": "conference-organization",
         "title": "Conference and competition organization",
-        "description": "Session-chair and special-session organization service across international conferences, including eight session-chair appointments.",
+        "description": "Service as a session chair, special-session organizer, and academic competition organizer.",
         "items": [
           {
             "title": "IEEE International Conference on Industrial Informatics (INDIN)",
@@ -350,7 +350,7 @@
       {
         "id": "program-committees",
         "title": "Conference program committees",
-        "description": "Program committee service spanning machine learning, multimedia, multiagent systems, and intelligent energy systems.",
+        "description": "Program committee service in machine learning, multimedia, multiagent systems, and intelligent energy systems.",
         "items": [
           {
             "title": "International Conference on Machine Learning (ICML)",
@@ -433,7 +433,7 @@
       {
         "id": "mentoring",
         "title": "Research mentoring",
-        "description": "Contributed to doctoral-student research and mentoring, including 12 IEEE Transactions papers as second or third author. I bring research experience in distributed learning, trustworthy AI, and intelligent information processing into teaching and collaboration."
+        "description": "I have contributed to doctoral research through mentoring and joint publications, with work on distributed learning, trustworthy AI, and intelligent information processing."
       },
       {
         "title": "Invited talks and research exchange",
@@ -444,9 +444,9 @@
     "recruiting": {
       "title": "Join the research group",
       "paragraphs": [
-        "I welcome motivated students interested in space–air–ground remote sensing, distributed intelligence, and foundation models and agents. Strong programming and mathematical foundations, curiosity, initiative, and clear communication are particularly valuable.",
-        "Direct-entry Ph.D. applicants with programming competition or publication experience are particularly encouraged to get in touch. Applicants seeking admission through recommendation should contact me directly by email.",
-        "Our research benefits from ongoing collaborations with scholars in Singapore, Europe, Australia, Hong Kong, the United States, and leading universities in China."
+        "If you are interested in space–air–ground remote sensing, distributed intelligence, or foundation models and agents, you are welcome to get in touch. A background in mathematics and programming is helpful, along with curiosity, a willingness to learn, and open discussion of research questions.",
+        "I welcome inquiries from prospective direct-entry Ph.D. students, including those with programming competition or research experience. Students considering admission through a recommendation-based route are also welcome to contact me by email.",
+        "I maintain academic exchanges and research collaborations with colleagues in Singapore, Europe, Australia, Hong Kong, the United States, and universities in China."
       ],
       "programs": [
         "081002 · Signal and Information Processing",
@@ -456,22 +456,22 @@
     "news": [
       {
         "date": "Dec 2026",
-        "text": "Our work on explainable federated active learning, FedMADS, was accepted to AAAI 2027; the preprint is now available.",
+        "text": "Our paper on explainable federated active learning, FedMADS, was accepted to AAAI 2027. The preprint is available on arXiv.",
         "url": "https://arxiv.org/abs/2612.09536"
       },
       {
         "date": "Nov 2026",
-        "text": "Released DisasterAgent, an evidence-driven agent for verifiable disaster reporting from remote sensing imagery, as an arXiv preprint.",
+        "text": "Our DisasterAgent preprint, on evidence-based disaster reporting from remote sensing imagery, is available on arXiv.",
         "url": "https://arxiv.org/abs/2611.13776"
       },
       {
         "date": "2026",
-        "text": "Joined the Aerospace Information Research Institute, Chinese Academy of Sciences, as a Professor and Ph.D. Supervisor.",
+        "text": "I joined the Aerospace Information Research Institute, Chinese Academy of Sciences, as a Professor and Ph.D. Supervisor.",
         "url": "https://people.ucas.ac.cn/~renchao"
       },
       {
         "date": "Sep 2026",
-        "text": "Released RingMoClaw, an experience-inspired multi-agent framework for self-evolving research in remote sensing, as an arXiv preprint.",
+        "text": "Our RingMoClaw preprint, on multiagent methods for remote-sensing research, is available on arXiv.",
         "url": "https://arxiv.org/abs/2609.00814"
       },
       {
@@ -481,11 +481,11 @@
       },
       {
         "date": "Jul 2026",
-        "text": "Received research-resource support from the China Science and Technology Cloud “AI Star” Young Scientist Innovation Fund."
+        "text": "Received research resources from the China Science and Technology Cloud “AI Star” Young Scientist Innovation Fund."
       },
       {
         "date": "May 2026",
-        "text": "Our co-first-authored review “Quantum computing for smart grid” was published in Nature Reviews Electrical Engineering.",
+        "text": "Our review “Quantum computing for smart grid” was published in Nature Reviews Electrical Engineering.",
         "url": "https://doi.org/10.1038/s44287-026-00295-6"
       },
       {
@@ -494,7 +494,7 @@
       },
       {
         "date": "2025",
-        "text": "QFEVAL was published in IEEE Journal on Selected Areas in Communications, connecting quantum federated learning with dynamic security assessment.",
+        "text": "QFEVAL was published in IEEE Journal on Selected Areas in Communications. The paper studies quantum federated learning for dynamic security assessment.",
         "url": "https://doi.org/10.1109/JSAC.2025.3574588"
       },
       {
@@ -520,7 +520,7 @@
     "contributions": [
       {
         "title": "Trustworthy data modelling",
-        "description": "Methods for learning with missing data, interpreting predictive models, and analysing and mitigating adversarial vulnerabilities. These studies address the reliability of machine-learning-based decisions in complex physical systems.",
+        "description": "I study learning with missing data, model interpretability, and the analysis and mitigation of adversarial vulnerabilities, with applications to power-system assessment.",
         "links": [
           {
             "label": "Generative modelling with missing data",
@@ -534,7 +534,7 @@
       },
       {
         "title": "Federated and quantum learning",
-        "description": "Research on federated foundation models and quantum federated learning connects collaborative modelling with privacy, resource efficiency, and intelligent system assessment.",
+        "description": "My work on federated foundation models and quantum federated learning examines collaborative modelling, privacy, resource efficiency, and assessment methods for intelligent systems.",
         "links": [
           {
             "label": "Federated foundation models",
@@ -552,7 +552,7 @@
       },
       {
         "title": "Generalization across tasks and time",
-        "description": "Transfer learning and temporal adaptation enable assessment beyond the faults and operating conditions represented in training data. This experience motivates current work on adaptation across remote-sensing domains, sensors, and tasks.",
+        "description": "I study transfer learning and temporal adaptation for assessment under faults and operating conditions not represented in training data. I also explore related questions of adaptation across remote-sensing domains, sensors, and tasks.",
         "links": [
           {
             "label": "Cross-fault transfer learning",
@@ -578,14 +578,14 @@
         "title": "China Science and Technology Cloud “AI Star” Young Scientist Innovation Fund",
         "sponsor": "Computer Network Information Center, Chinese Academy of Sciences",
         "role": "Principal Investigator",
-        "description": "Research-resource support for work involving foundation models."
+        "description": "Research resources for work on foundation models."
       },
       {
         "period": "2024–2025",
-        "title": "Wallenberg AI, Autonomous Systems and Software Program (WASP)",
+        "title": "WASP-supported research project",
         "sponsor": "Knut and Alice Wallenberg Foundation, Sweden",
         "role": "Principal Investigator",
-        "description": "Modern smart grid stability assessment using advanced big-data analytics, in collaboration with KTH."
+        "description": "Research on smart-grid stability assessment using big-data analysis, supported by the Wallenberg AI, Autonomous Systems and Software Program (WASP) in collaboration with KTH Royal Institute of Technology."
       },
       {
         "period": "2023–2024",
@@ -616,10 +616,10 @@
         "description": "Collaborative research in intelligent power and energy systems."
       }
     ],
-    "projectsNote": "Dates indicate project periods; individual research appointments are listed separately.",
+    "projectsNote": "Dates refer to project periods. My appointment dates are listed under Academic appointments.",
     "applications": {
-      "title": "From research to applications",
-      "description": "My research and engineering experience spans communication infrastructure, wireless electromagnetic monitoring, intelligent energy systems, and target cognition and recognition. This work includes translating algorithms into software, integrating prototypes, and evaluating systems in practical settings.",
+      "title": "Research and engineering experience",
+      "description": "I have contributed to research and engineering projects involving communication infrastructure, wireless electromagnetic monitoring, intelligent energy systems, and target cognition and recognition. The work has included algorithm implementation, prototype integration, and system evaluation.",
       "areas": [
         "Communication infrastructure",
         "Wireless monitoring",
@@ -633,13 +633,13 @@
     "affiliation": "中国科学院空天信息创新研究院",
     "lab": "目标认知与应用技术国家级重点实验室（TCAT）",
     "bio": [
-      "我是中国科学院空天信息创新研究院研究员、博士生导师，国家级高层次青年人才项目获得者，在目标认知与应用技术国家级重点实验室开展研究。研究聚焦空天地遥感、分布式协同智能、大模型与智能体，关注可信学习、计算与通信资源效率，以及异构数据和复杂环境下的模型泛化与适应。",
-      "2022年获新加坡南洋理工大学博士学位，2017年获南京航空航天大学学士学位。2026年加入空天院前，曾在南洋理工大学和瑞典皇家理工学院开展研究，担任Wallenberg–NTU校长荣誉研究员并作为独立PI主持科研项目。此前以人工智能与电力能源系统为主要研究载体，形成了可信数据建模、联邦学习、量子计算与时空域泛化的研究积累，现进一步面向空天信息与遥感任务深化研究。"
+      "我是中国科学院空天信息创新研究院研究员、博士生导师，国家级高层次青年人才项目获得者，在目标认知与应用技术国家级重点实验室开展研究。研究主要关注空天地遥感、分布式协同智能、大模型与智能体，具体包括可信学习、计算与通信效率，以及异构数据和复杂环境下的模型泛化与适应。",
+      "2022 年获新加坡南洋理工大学博士学位，2017 年获南京航空航天大学学士学位。2026 年加入空天院前，曾在南洋理工大学和瑞典皇家理工学院开展研究，担任 Wallenberg–NTU 校长荣誉研究员，并作为独立 PI 主持科研项目。此前围绕电力与能源系统研究数据建模、联邦学习、量子计算和模型适应，这些研究经验也为目前的空天信息与遥感研究提供参考。"
     ],
     "research": [
       {
         "title": "空天地遥感",
-        "description": "面向异构对地观测数据的学习与推理，重点关注SAR与光学影像、跨传感器适应和可靠遥感分析，探索感知、规划与证据驱动决策的协同。",
+        "description": "研究 SAR 与光学对地观测影像的学习方法，关注跨传感器、跨任务的模型适应，以及感知、规划和证据利用在遥感分析中的作用。",
         "tags": [
           "对地观测",
           "光学–SAR学习",
@@ -648,7 +648,7 @@
       },
       {
         "title": "分布式协同智能",
-        "description": "研究异构数据、模型与计算资源条件下的联邦与分布式学习，关注隐私保护、鲁棒性、计算通信效率，以及量子方法与协同学习的结合。",
+        "description": "研究异构数据、模型与计算资源条件下的联邦与分布式学习，关注隐私保护、鲁棒性、计算与通信效率，以及量子方法在协同学习中的应用。",
         "tags": [
           "联邦学习",
           "分布式计算",
@@ -658,7 +658,7 @@
       },
       {
         "title": "大模型与智能体",
-        "description": "研究联邦大模型、多模态表征学习、工具使用和多智能体协作，提升大模型在遥感与复杂信息系统中的适应性、可信性和任务能力。",
+        "description": "研究联邦大模型、多模态表征学习，以及智能体的工具使用与协作，关注这些方法在遥感和复杂信息系统中的适应性、可靠性与协同机制。",
         "tags": [
           "基础模型",
           "多模态学习",
@@ -678,7 +678,7 @@
         "period": "2024–2026",
         "role": "瓦伦堡研究员",
         "institution": "瑞典皇家理工学院",
-        "detail": "电气工程与计算机科学学院，独立PI。主持基于先进大数据分析的现代智能电网稳定评估研究，由瓦伦堡基金会资助，与WASP及瑞典皇家理工学院合作。",
+        "detail": "电气工程与计算机科学学院，独立 PI。主持基于数据分析的智能电网稳定评估研究项目，由克努特和爱丽丝·瓦伦堡基金会资助，与 WASP 及瑞典皇家理工学院合作。",
         "mentors": [
           "Mikael Skoglund"
         ],
@@ -688,7 +688,7 @@
         "period": "2023.01–2024.01",
         "role": "校长荣誉研究员",
         "institution": "新加坡南洋理工大学",
-        "detail": "电气与电子工程学院，独立PI。主持南洋理工大学资助的“基于先进大数据分析的现代智能电网稳定评估”项目。",
+        "detail": "电气与电子工程学院，独立 PI。主持南洋理工大学资助的“基于先进大数据分析的现代智能电网稳定评估”项目。",
         "mentors": [
           "Zhao Yang Dong",
           "Dusit Niyato"
@@ -794,7 +794,7 @@
       {
         "year": "2021",
         "title": "中国国际“互联网+”大学生创新创业大赛金奖",
-        "detail": "全国总决赛，项目成员排名第一。"
+        "detail": "全国总决赛。"
       },
       {
         "year": "2021",
@@ -814,14 +814,14 @@
       {
         "year": "2019",
         "title": "第八届“中国软件杯”大学生软件设计大赛特等奖冠军",
-        "detail": "项目成员排名第一。"
+        "detail": "大学生软件设计竞赛。"
       }
     ],
     "service": [
       {
         "id": "editorial",
         "title": "学术期刊编辑",
-        "description": "围绕人工智能与能源系统开展编委和专题客座编辑服务，累计获邀担任专题客座编辑 6 次。",
+        "description": "在人工智能与能源系统领域担任编委和专题客座编辑。",
         "items": [
           {
             "title": "Energy Conversion and Economics",
@@ -848,7 +848,7 @@
       {
         "id": "reviewing",
         "title": "学术期刊审稿人",
-        "description": "长期为机器学习、分布式系统、通信、信息安全及能源系统领域的期刊提供同行评审服务。",
+        "description": "为机器学习、分布式系统、通信、信息安全及能源系统领域的期刊提供同行评审服务。",
         "items": [
           {
             "title": "IEEE Transactions on Smart Grid"
@@ -942,7 +942,7 @@
       {
         "id": "conference-organization",
         "title": "国际学术会议与竞赛组织",
-        "description": "参与国际学术会议分会组织及主持，累计担任分会主席 8 次，并组织学术竞赛赛道。",
+        "description": "参与国际学术会议分会组织与主持，以及学术竞赛赛道组织。",
         "items": [
           {
             "title": "IEEE International Conference on Industrial Informatics (INDIN)",
@@ -979,7 +979,7 @@
       {
         "id": "program-committees",
         "title": "国际学术会议程序委员会",
-        "description": "担任机器学习、多媒体、多智能体系统及智能能源系统领域国际会议程序委员会成员。",
+        "description": "担任机器学习、多媒体、多智能体系统及智能能源系统领域的会议程序委员会成员。",
         "items": [
           {
             "title": "International Conference on Machine Learning (ICML)",
@@ -1062,7 +1062,7 @@
       {
         "id": "mentoring",
         "title": "研究指导与人才培养",
-        "description": "参与博士生研究指导，以第二或第三作者身份合作发表 IEEE Transactions 系列论文 12 篇，将分布式学习、可信人工智能与智能信息处理的研究积累融入教学与协作。"
+        "description": "参与博士生研究指导及合作论文工作，研究内容包括分布式学习、可信人工智能与智能信息处理。"
       },
       {
         "title": "学术报告与交流",
@@ -1073,9 +1073,9 @@
     "recruiting": {
       "title": "欢迎加入课题组",
       "paragraphs": [
-        "欢迎对空天地遥感、分布式智能、大模型与智能体感兴趣、乐于探索开放问题的同学加入。期待你具备扎实的编程能力与数学基础，主动学习、积极探索，并保持及时、充分的沟通。",
-        "优先招收具有编程竞赛或论文经历的直博生。申请推荐免试攻读研究生的同学，请直接通过邮件联系。",
-        "团队与新加坡、欧洲、澳大利亚、香港、美国以及国内高校的学者保持长期交流与合作。"
+        "欢迎对空天地遥感、分布式智能、大模型与智能体感兴趣的同学交流。数学与编程基础有助于开展相关研究，也期待大家保持好奇心、主动学习，并一起讨论研究问题。",
+        "欢迎有编程竞赛或科研经历的同学申请直博，也欢迎计划通过推荐免试攻读研究生的同学邮件联系，交流研究兴趣与申请安排。",
+        "与新加坡、欧洲、澳大利亚、香港、美国及国内高校的学者开展学术交流与研究合作。"
       ],
       "programs": [
         "081002 · 信号与信息处理",
@@ -1085,12 +1085,12 @@
     "news": [
       {
         "date": "2026年12月",
-        "text": "可解释联邦主动学习研究 FedMADS 获 AAAI 2027 接收，预印本已公开。",
+        "text": "可解释联邦主动学习研究 FedMADS 获 AAAI 2027 录用，预印本已在 arXiv 公开。",
         "url": "https://arxiv.org/abs/2612.09536"
       },
       {
         "date": "2026年11月",
-        "text": "在 arXiv 发布 DisasterAgent 预印本：基于遥感影像生成可验证灾情报告的证据驱动智能体。",
+        "text": "在 arXiv 公开 DisasterAgent 预印本，研究基于遥感影像与证据的灾情报告生成方法。",
         "url": "https://arxiv.org/abs/2611.13776"
       },
       {
@@ -1100,12 +1100,12 @@
       },
       {
         "date": "2026年9月",
-        "text": "在arXiv发布RingMoClaw预印本：面向遥感研究自演进的经验驱动多智能体框架。",
+        "text": "在 arXiv 公开 RingMoClaw 预印本，研究面向遥感研究任务的多智能体方法。",
         "url": "https://arxiv.org/abs/2609.00814"
       },
       {
         "date": "2026年",
-        "text": "综述“SAR foundation models: a comprehensive review of data, models, and applications”发表于Science China Information Sciences。",
+        "text": "综述“SAR foundation models: a comprehensive review of data, models, and applications”发表于 Science China Information Sciences。",
         "url": "https://doi.org/10.1007/s11432-026-5040-3"
       },
       {
@@ -1114,7 +1114,7 @@
       },
       {
         "date": "2026年5月",
-        "text": "共同第一作者综述“Quantum computing for smart grid”发表于Nature Reviews Electrical Engineering。",
+        "text": "合作综述“Quantum computing for smart grid”发表于 Nature Reviews Electrical Engineering。",
         "url": "https://doi.org/10.1038/s44287-026-00295-6"
       },
       {
@@ -1123,25 +1123,25 @@
       },
       {
         "date": "2025年",
-        "text": "QFEVAL发表于IEEE Journal on Selected Areas in Communications，研究量子联邦学习与动态安全评估。",
+        "text": "QFEVAL 发表于 IEEE Journal on Selected Areas in Communications，研究量子联邦学习在动态安全评估中的应用。",
         "url": "https://doi.org/10.1109/JSAC.2025.3574588"
       },
       {
         "date": "2025年5月",
-        "text": "论文“Efficient Heterogeneity-Aware Federated Active Data Selection”被ICML 2025录用。",
+        "text": "论文“Efficient Heterogeneity-Aware Federated Active Data Selection”获 ICML 2025 录用。",
         "url": "https://proceedings.mlr.press/v267/tang25i.html"
       },
       {
         "date": "2025年4月",
-        "text": "担任瑞典皇家理工学院Information and Network Engineering课程客座讲师。"
+        "text": "担任瑞典皇家理工学院 Information and Network Engineering 课程客座讲师。"
       },
       {
         "date": "2025年4月",
-        "text": "担任Energy Conversion and Economics青年编委。"
+        "text": "担任 Energy Conversion and Economics 青年编委。"
       },
       {
         "date": "2025年3月",
-        "text": "综述“Advances and Open Challenges in Federated Foundation Models”在IEEE Communications Surveys & Tutorials在线发表。",
+        "text": "综述“Advances and Open Challenges in Federated Foundation Models”在 IEEE Communications Surveys & Tutorials 在线发表。",
         "url": "https://doi.org/10.1109/COMST.2025.3552524"
       }
     ],
@@ -1149,7 +1149,7 @@
     "contributions": [
       {
         "title": "可信数据建模",
-        "description": "围绕数据缺失、模型可解释性与对抗脆弱性，研究数据建模、鲁棒性验证和防护方法，提升复杂物理系统中机器学习决策的可靠性。",
+        "description": "围绕数据缺失、模型可解释性与对抗脆弱性，研究数据建模、鲁棒性验证和防护方法，并在电力系统评估任务中开展分析。",
         "links": [
           {
             "label": "缺失数据下的生成建模",
@@ -1163,7 +1163,7 @@
       },
       {
         "title": "联邦与量子协同学习",
-        "description": "围绕联邦大模型与量子联邦学习，研究兼顾隐私保护、资源效率与智能系统评估的协同建模方法。",
+        "description": "围绕联邦大模型与量子联邦学习，研究协同建模、隐私保护、资源效率及智能系统评估方法。",
         "links": [
           {
             "label": "联邦基础模型",
@@ -1181,7 +1181,7 @@
       },
       {
         "title": "跨任务与跨时间泛化",
-        "description": "通过迁移学习和时序适应，面向训练数据未覆盖的故障与运行条件开展评估，并将相关研究经验延伸至遥感领域、传感器和任务之间的模型适应。",
+        "description": "研究迁移学习和时序适应方法，面向训练数据未覆盖的故障与运行条件开展评估，也探索遥感领域、传感器和任务之间的模型适应问题。",
         "links": [
           {
             "label": "跨故障迁移学习",
@@ -1211,10 +1211,10 @@
       },
       {
         "period": "2024–2025",
-        "title": "瓦伦堡人工智能、自主系统与软件计划（WASP）",
+        "title": "WASP 资助研究项目",
         "sponsor": "瑞典克努特和爱丽丝·瓦伦堡基金会",
         "role": "主持",
-        "description": "与瑞典皇家理工学院合作，研究基于先进大数据分析的现代智能电网稳定评估。"
+        "description": "获瓦伦堡人工智能、自主系统与软件计划（WASP）支持，与瑞典皇家理工学院合作开展基于大数据分析的智能电网稳定评估研究。"
       },
       {
         "period": "2023–2024",
@@ -1245,10 +1245,10 @@
         "description": "开展智能电力与能源系统合作研究。"
       }
     ],
-    "projectsNote": "所列时间为项目周期，个人任职时间见工作经历。",
+    "projectsNote": "所列时间为项目周期；个人任职时间见工作经历。",
     "applications": {
       "title": "研究与工程应用",
-      "description": "研究与工程经验涵盖通信基础设施、无线电磁监测、智慧能源以及目标认知与识别，涉及算法软件化、原型系统集成与实际场景验证，形成从方法研究到系统应用的实践积累。",
+      "description": "参与通信基础设施、无线电磁监测、智慧能源、目标认知与识别相关的研究与工程工作，包括算法实现、原型系统集成与系统评估。",
       "areas": [
         "通信基础设施",
         "无线电磁监测",

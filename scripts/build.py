@@ -15,6 +15,10 @@ PROFILE = json.loads((ROOT / 'data/profile.json').read_text())
 PAPERS = sorted(json.loads((ROOT / 'data/publications.json').read_text()), key=lambda p: -p['year'])
 IMAGE_FILE = ROOT / 'data/paper-images.json'
 PAPER_IMAGES = json.loads(IMAGE_FILE.read_text()) if IMAGE_FILE.exists() else {}
+METRICS_FILE = ROOT / 'data/journal-metrics.json'
+JOURNAL_METRICS = json.loads(METRICS_FILE.read_text()) if METRICS_FILE.exists() else {}
+FELLOWS_FILE = ROOT / 'data/mentor-fellows.json'
+MENTOR_FELLOWS = json.loads(FELLOWS_FILE.read_text()) if FELLOWS_FILE.exists() else {}
 E = lambda value: html.escape(str(value), quote=True)
 
 TEXT = {
@@ -31,10 +35,55 @@ for lang in TEXT:
     TEXT[lang]['figure'] = '原文配图' if lang == 'zh' else 'Article figure'
     TEXT[lang]['eyebrow'] = '空天地 · 分布式智能 · 大模型' if lang == 'zh' else 'Space–air–ground · Distributed intelligence · Foundation models'
     TEXT[lang]['projects'] = '科研项目' if lang == 'zh' else 'Research projects'
-    TEXT[lang]['contributions'] = '研究积累与方法贡献' if lang == 'zh' else 'Research contributions'
+    TEXT[lang]['contributions'] = '相关研究工作' if lang == 'zh' else 'Selected research themes'
     TEXT[lang]['teaching'] = '教学与人才培养' if lang == 'zh' else 'Teaching & mentoring'
-    TEXT[lang]['viewlist'] = '查看完整清单' if lang == 'zh' else 'View the full list'
-    TEXT[lang]['invitation'] = '欢迎关注空天地遥感、分布式智能、大模型与智能体的同学加入。' if lang == 'zh' else 'I welcome students interested in remote sensing, distributed intelligence, and foundation models.'
+    TEXT[lang]['viewlist'] = '查看条目' if lang == 'zh' else 'View entries'
+    TEXT[lang]['invitation'] = '欢迎就相关研究与申请事宜邮件交流。' if lang == 'zh' else 'Please feel free to email me about research interests and study opportunities.'
+    TEXT[lang]['scholarnote'] = '更多论文与更新请参阅 Google Scholar。' if lang == 'zh' else 'Further records and updates are available on Google Scholar.'
+
+def metrics_note(lang):
+    text = ('JIF 与 JCR 分区为所列年份的期刊指标，并非单篇论文的评价。展开各条指标可查看统计口径和来源；会议论文与预印本不适用。'
+            if lang == 'zh' else
+            'JIF and JCR quartiles describe the journal in the stated year, rather than the individual paper. Expand each entry for the reporting basis and sources. These metrics do not apply to conference papers or preprints.')
+    return f'<p class="metrics-note">{text}</p>'
+
+def journal_metrics_html(paper, lang):
+    zh = lang == 'zh'
+    if paper['type'] != 'journal':
+        kind = ('会议论文' if paper['type'] == 'conference' else '预印本') if zh else ('conference paper' if paper['type'] == 'conference' else 'preprint')
+        text = f'JIF / JCR：不适用（{kind}）' if zh else f'JIF / JCR: not applicable ({kind})'
+        return f'<p class="pub-metrics metrics-na">{text}</p>'
+    metric = JOURNAL_METRICS.get(paper['venue'], {})
+    year = metric.get('metricYear')
+    jif = metric.get('jif')
+    quartiles = metric.get('quartiles', [])
+    quartile = metric.get('quartileSummary') or ' / '.join(sorted({q['quartile'] for q in quartiles}))
+    unavailable = '未核实' if zh else 'not verified'
+    jif_label = f'JIF ({year}): {jif:.1f}' if jif is not None and year else f'JIF: {unavailable}'
+    jcr_year = metric.get('quartileYear', year)
+    jcr_label = f'JCR: {quartile}' if quartile and jcr_year else f'JCR: {unavailable}'
+    detail = []
+    if metric.get('jcrReleaseYear'):
+        detail.append(f'<p>{metric["jcrReleaseYear"]} 年发布的 Journal Citation Reports。</p>' if zh else f'<p>Journal Citation Reports, {metric["jcrReleaseYear"]} release.</p>')
+    if metric.get('yearBasis') == 'release-year-inference':
+        detail.append('<p>该机构表按发布年命名；2025 统计年份依据其 2026 版 JCR 口径及与出版社记录的对照确定。</p>' if zh else '<p>The table is labelled by release year. The 2025 data year is inferred from its 2026 JCR release and cross-checks with publisher records.</p>')
+    if quartiles:
+        detail.append('<ul>' + ''.join(f'<li>{E(q["category"])}: {E(q["quartile"])}</li>' for q in quartiles) + '</ul>')
+    elif quartile:
+        detail.append('<p>分区按所链接来源中的 JCR 指标记录列出；该来源未逐一列出学科类别。</p>' if zh else '<p>The JCR quartile follows the linked metric record; the source does not list individual subject categories.</p>')
+    if jif is None or not quartile:
+        detail.append('<p>未列出的指标尚无可公开核实的数据。</p>' if zh else '<p>Metrics left unlisted have not been verified from a publicly accessible source.</p>')
+    sources = metric.get('sources', [])
+    if sources:
+        detail.append('<ul class="metric-sources">' + ''.join(f'<li><a href="{E(s["url"])}">{E(s["label"])}</a></li>' for s in sources) + '</ul>')
+    return f'<details class="pub-metrics metric-details" data-metric-year="{E(year or "")}"><summary>{E(jif_label)} <span aria-hidden="true">·</span> {E(jcr_label)}</summary><div>{"".join(detail)}</div></details>'
+
+def mentor_html(name):
+    honors = MENTOR_FELLOWS.get(name, {}).get('honors', [])
+    if not honors:
+        return E(name)
+    labels = ', '.join(f'<a href="{E(honor["sourceUrl"])}">{E(honor["label"])}</a>' for honor in honors)
+    return f'{E(name)} <span class="mentor-honor">({labels})</span>'
 
 def bibtex(p):
     kind = 'inproceedings' if p['type'] == 'conference' else 'article'
@@ -55,7 +104,7 @@ def sidebar(lang, prefix):
     emails = ''.join(f'<a class="email" href="mailto:{E(address)}">{icon("mail")}{E(address)}</a>' for address in EMAILS)
     return f'''<aside class="profile" aria-label="{'个人信息' if lang=='zh' else 'Profile'}">
 <img class="portrait" src="{prefix}assets/portrait.jpg" alt="Chao Ren / 任超" width="180" height="224" fetchpriority="high">
-<div class="profile-name">{'任超' if lang=='zh' else 'Chao Ren'}</div><div class="profile-chinese">{'Chao Ren' if lang=='zh' else '任 超'}</div>
+<div class="profile-name">{'任超' if lang=='zh' else 'Chao Ren'}</div><div class="profile-chinese">{'Chao Ren' if lang=='zh' else '任超'}</div>
 <p class="profile-role">{E(p['role'])}</p><div class="profile-institution"><p class="profile-affiliation">{E(p['affiliation'])}</p><p class="profile-lab">{E(p['lab'])}</p></div>
 <div class="profile-links">{emails}<a href="{E(SCHOLAR)}">{icon('scholar')}Google Scholar</a><a href="https://people.ucas.ac.cn/~renchao">{icon('globe')}{t['ucas']}</a><a href="https://github.com/Rccccc-95">{icon('code')}GitHub</a></div>
 </aside>'''
@@ -96,14 +145,14 @@ def paper_html(p, lang, searchable=False):
         author_note = f'<span class="author-role preprint-label">{t["preprint"]}</span>'
     topic_tags = '<div class="pub-topics">'+''.join(f'<span>{E(t["topics"][topic])}</span>' for topic in p['topics'])+'</div>'
     cls = 'publication' if searchable else 'publication featured-publication'
-    return f'''<li class="{cls}"{attrs}><div class="pub-visual">{thumb}{meta}</div><div class="pub-content"><a class="pub-title" href="{E(p['url'])}" lang="en">{E(p['title'])}</a><p class="pub-authors" lang="en">{authors}</p><p class="pub-venue" lang="en"><em>{E(p['venue'])}</em></p>{author_note}{note}{topic_tags}<div class="pub-links">{links}</div>{citation}</div></li>'''
+    return f'''<li class="{cls}"{attrs}><div class="pub-visual">{thumb}{meta}</div><div class="pub-content"><a class="pub-title" href="{E(p['url'])}" lang="en">{E(p['title'])}</a><p class="pub-authors" lang="en">{authors}</p><p class="pub-venue" lang="en"><em>{E(p['venue'])}</em></p>{author_note}{note}{journal_metrics_html(p, lang)}{topic_tags}<div class="pub-links">{links}</div>{citation}</div></li>'''
 
 def timeline(items):
     rows = []
     for item in items:
         mentors = ''
         if item.get('mentors'):
-            mentors = f'<p class="mentors"><span>{E(item["mentorLabel"])}:</span> {E(", ".join(item["mentors"]))}</p>'
+            mentors = f'<p class="mentors"><span>{E(item["mentorLabel"])}:</span> {"; ".join(mentor_html(name) for name in item["mentors"])}</p>'
         rows.append(f'<li><time>{E(item["period"])}</time><div><h3>{E(item.get("role", item.get("degree")))}</h3><p>{E(item["institution"])}</p><p class="detail">{E(item["detail"])}</p>{mentors}</div></li>')
     return '<ol class="timeline">' + ''.join(rows) + '</ol>'
 
@@ -135,7 +184,8 @@ def section(id, title, content, extra=''):
 def home(lang):
     p, t = PROFILE[lang], TEXT[lang]
     name = '任超 <span>Chao Ren</span>' if lang=='zh' else 'Chao Ren <span>任超</span>'
-    content = f'<section class="intro" id="about"><div class="eyebrow">{t["eyebrow"]}</div><h1>{name}</h1><p class="intro-honor">{E(p["honor"])}</p>' + ''.join(f'<p class="lead">{E(b)}</p>' for b in p['bio']) + f'<div class="opportunity-strip"><div><strong>{t["opportunity"]}.</strong> {t["invitation"]} <a href="#contact">{t["learn"]}</a></div></div></section>'
+    opportunity_label = t['opportunity'] + ('：' if lang == 'zh' else '.')
+    content = f'<section class="intro" id="about"><div class="eyebrow">{t["eyebrow"]}</div><h1>{name}</h1><p class="intro-honor">{E(p["honor"])}</p>' + ''.join(f'<p class="lead">{E(b)}</p>' for b in p['bio']) + f'<div class="opportunity-strip"><div><strong>{opportunity_label}</strong> {t["invitation"]} <a href="#contact">{t["learn"]}</a></div></div></section>'
     content += '<nav class="section-links" aria-label="'+('页面目录' if lang == 'zh' else 'Page sections')+'">'+''.join(f'<a href="#{key}">{t[label]}</a>' for key,label in [('publications','selected'),('projects','projects'),('teaching','teaching'),('service','service')])+'</nav>'
     content += section('experience',t['work'],timeline(p['experience']))
     content += section('education',t['education'],timeline(p['education']))
@@ -152,7 +202,7 @@ def home(lang):
         application = p['applications']
         research += f'<div class="applications"><h3>{E(application["title"])}</h3><p>{E(application["description"])}</p><div class="tags">'+''.join(f'<span class="tag">{E(area)}</span>' for area in application['areas'])+'</div></div>'
     content += section('research',t['research'],research)
-    content += section('publications',t['selected'],'<ul class="publication-list">'+''.join(paper_html(p,lang) for p in sorted((p for p in PAPERS if p['selected']), key=lambda p: p.get('selectedOrder', 99)))+'</ul>',f'<a href="publications.html">{t["all"]}</a>')
+    content += section('publications',t['selected'],metrics_note(lang)+'<ul class="publication-list">'+''.join(paper_html(p,lang) for p in sorted((p for p in PAPERS if p['selected']), key=lambda p: p.get('selectedOrder', 99)))+'</ul>',f'<a href="publications.html">{t["all"]}</a>')
     if p.get('projects'):
         content += section('projects',t['projects'],projects_html(p))
     awards = '<ul class="award-list">'+''.join(f'<li><time>{E(a["year"])}</time><div><strong>{E(a["title"])}</strong><p>{E(a["detail"])}</p></div></li>' for a in p['awards'])+'</ul>'
@@ -173,6 +223,7 @@ def publications(lang):
     for key, options in [('year',[(str(y),str(y)) for y in sorted(set(p['year'] for p in PAPERS),reverse=True)]),('topic',list(t['topics'].items())),('type',list(t['types'].items()))]:
         content+=f'<label>{t[key]}<select id="{key}-filter"><option value="">{t["any"]}</option>'+''.join(f'<option value="{v}">{label}</option>' for v,label in options)+'</select></label>'
     content+=f'<button type="button" id="reset-filters">{t["reset"]}</button></div></div><noscript><p class="no-js-note">{t["nojs"]}</p></noscript><p class="results-status" id="results-status" aria-live="polite">{len(PAPERS)} {t["filtercount"]}</p><p class="section-intro">{t["yearnote"]}</p><p class="empty-state" id="no-results" hidden>{t["none"]}</p>'
+    content += metrics_note(lang)
     for year in sorted(set(p['year'] for p in PAPERS),reverse=True):
         content+=f'<section class="year-group" id="year-{year}"><h2 class="year-heading">{year}</h2><ul class="publication-list">'+''.join(paper_html(p,lang,True) for p in PAPERS if p['year']==year)+'</ul></section>'
     return content
@@ -193,7 +244,7 @@ def page(lang, is_pubs=False):
     alt_zh=filename if lang=='zh' else 'zh/'+filename
     schema={'@context':'https://schema.org','@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Chao Ren','alternateName':'任超','jobTitle':p['role'],'affiliation':{'@type':'Organization','name':p['affiliation']},'email':EMAILS,'image':BASE+'assets/portrait.jpg','url':BASE,'sameAs':[SCHOLAR,'https://people.ucas.ac.cn/~renchao','https://github.com/Rccccc-95']}}
     return f'''<!doctype html>
-<html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#182d42"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css"><script src="{prefix}assets/site.js" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
+<html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#17385c"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css"><script src="{prefix}assets/site.js" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
 <body id="top"><noscript><style>.menu-toggle,.publication-tools{{display:none}}@media(max-width:640px){{.site-header{{height:auto;position:static}}.header-inner{{flex-wrap:wrap;padding-top:16px;padding-bottom:16px}}.header-nav{{position:static;display:flex;order:4;width:100%;border:0;padding:8px 0 0}}.header-nav .secondary-nav{{display:block}}}}</style></noscript><a class="skip-link" href="#main">{t['skip']}</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img class="brand-mark" src="{prefix}assets/brand-mark.png" alt="" width="46" height="46"><span>Chao Ren</span></a><nav class="header-nav" id="main-navigation" aria-label="{'主导航' if lang=='zh' else 'Main navigation'}">{nav}</nav><div class="language" aria-label="Language"><a href="{alt_en}" lang="en" hreflang="en"{' aria-current="true"' if lang=='en' else ''}>EN</a><span aria-hidden="true">/</span><a href="{alt_zh}" lang="zh-CN" hreflang="zh-CN"{' aria-current="true"' if lang=='zh' else ''}>中文</a></div><button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation">{t['menu']}</button></div></header>
 <div class="shell">{sidebar(lang,prefix)}<main id="main">{publications(lang) if is_pubs else home(lang)}</main></div>
 <footer class="page-footer"><div>© 2026 Chao Ren · 任超 &nbsp; <span>{t['updated']}</span></div><a class="back-top" href="#top">{t['top']}</a></footer></body></html>'''

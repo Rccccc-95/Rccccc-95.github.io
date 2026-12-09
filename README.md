@@ -58,6 +58,17 @@ The profile follows the newer UCAS information for the 2026 AIR appointment and 
 
 ## Representative papers and figures
 
-The ten representative papers follow the author’s updated ranking. The tree-regularized interpretable deep-learning paper occupies the former ESQFL position. The original GAN-based missing-data assessment paper remains in the selection, and ESQFL remains in the full bibliography. Nine selected papers have attributed figures from papers or explicitly identified author presentations. The tree-regularization paper is included without a thumbnail until its original figure or an author-supplied PDF is available. Presentation images are not labelled as verified journal figure numbers. QFEVAL’s overview figure was extracted from the author-supplied article PDF; only the small figure is published, not the uploaded document.
+The ten representative papers follow the author’s updated ranking. The tree-regularized interpretable deep-learning paper occupies the former ESQFL position. The original GAN-based missing-data assessment paper remains in the selection, and ESQFL remains in the full bibliography. All ten selected papers have attributed figures from papers or explicitly identified author presentations. The tree-regularization thumbnail is Fig. 2 from the author-supplied manuscript. Presentation images are not labelled as verified journal figure numbers. QFEVAL’s overview figure was extracted from the author-supplied article PDF; only the small figure is published, not the uploaded document.
 
 The public profile excludes private referee contacts, financial amounts, research-resource quotas, sensitive strategic-project details, commercial customer or deployment details, and original uploaded documents. The two public contact emails are configured in `scripts/build.py`.
+
+
+## Journal metrics and mentor honors
+
+`data/journal-metrics.json` maps journal venues to year-labelled Journal Impact Factors, JCR quartiles, and linked sources. Values use the 2025 statistical year and 2026 JCR release. These are journal-level metrics applied consistently to all articles in the same venue, not historical metrics from each paper’s publication year. Conference papers and preprints are marked not applicable. Where a source provides only a summary quartile, the disclosure states that it does not list subject categories.
+
+JCR quartiles for CSEE Journal of Power and Energy Systems, Energy Conversion and Economics, and IET Energy Systems Integration remain explicitly unverified. Do not replace them with SJR/CiteScore quartiles or infer a category from an unlabeled table. The Protection and Control of Modern Power Systems data year is transparently mapped from an institutional table labelled by its 2026 release year.
+
+`data/mentor-fellows.json` stores confirmed professional Fellow honors and official source links. Missing entries are not an assertion that a mentor has no such honor. Do not confuse Senior Member, postdoctoral or research-fellow employment with society Fellowship.
+
+The blue visual theme is defined in `assets/site.css`. Chinese typography remains sans serif, and public descriptions emphasize specific research topics and experience while avoiding unnecessary promotional counts or claims.
