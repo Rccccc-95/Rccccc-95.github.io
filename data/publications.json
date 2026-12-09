@@ -1,0 +1,1144 @@
+[
+  {
+    "id": "advances-and-open-challenges-in-federated-foundation-models",
+    "title": "Advances and Open Challenges in Federated Foundation Models",
+    "authors": "Chao Ren, Han Yu, Hongyi Peng, Xiaoli Tang, Bo Zhao, Liping Yi, Alysa Ziying Tan, Yulan Gao, Anran Li, Xiaoxiao Li, Zengxiang Li, Qiang Yang",
+    "venue": "IEEE Communications Surveys & Tutorials",
+    "shortVenue": "COMST",
+    "year": 2026,
+    "type": "journal",
+    "topics": [
+      "federated",
+      "foundation"
+    ],
+    "url": "https://doi.org/10.1109/COMST.2025.3552524",
+    "selected": true,
+    "source": "https://doi.org/10.1109/COMST.2025.3552524",
+    "doi": "10.1109/COMST.2025.3552524",
+    "note": "Online publication: 2025; volume 28 issue year: 2026.",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "enhancing-dynamic-security-assessment-in-smart-grids-through-quantum-federated-learning",
+    "title": "Enhancing Dynamic Security Assessment in Smart Grids through Quantum Federated Learning",
+    "authors": "Chao Ren, Zhao Yang Dong, Mikael Skoglund, Yulan Gao, Tianjing Wang, Rui Zhang",
+    "venue": "IEEE Transactions on Automation Science and Engineering",
+    "shortVenue": "TASE",
+    "year": 2026,
+    "type": "journal",
+    "topics": [
+      "quantum",
+      "federated",
+      "energy"
+    ],
+    "url": "https://doi.org/10.1109/TASE.2024.3486070",
+    "selected": true,
+    "source": "https://doi.org/10.1109/TASE.2024.3486070",
+    "doi": "10.1109/TASE.2024.3486070",
+    "note": "Online publication: 2024; volume 23 issue year: 2026.",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "towards-explainable-quantum-ai-informing-the-encoder-selection-of-quantum-neural-networks-via-visual",
+    "title": "Towards Explainable Quantum AI: Informing the Encoder Selection of Quantum Neural Networks via Visualization",
+    "authors": "Shaolun Ruan, Feng Liang, Rohan Ramakrishna, Chao Ren, Rudai Yan, Qiang Guan, Jiannan Li, Yong Wang",
+    "venue": "IEEE Transactions on Visualization and Computer Graphics",
+    "shortVenue": "TVCG",
+    "year": 2026,
+    "type": "journal",
+    "topics": [
+      "quantum"
+    ],
+    "url": "https://doi.org/10.1109/TVCG.2026.3694424",
+    "selected": true,
+    "source": "https://doi.org/10.1109/TVCG.2026.3694424",
+    "doi": "10.1109/TVCG.2026.3694424",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "admm-based-adversarial-false-data-injection-attacks-against-multi-label-locational-detection",
+    "title": "ADMM-Based Adversarial False Data Injection Attacks Against Multi-Label Locational Detection",
+    "authors": "Jiwei Tian, Chao Shen, Chenhao Lin, Meng Zhang, Xiaofang Xia, Chao Ren, Peican Zhu, Chunming Wu, Xiang Chen",
+    "venue": "IEEE Transactions on Dependable and Secure Computing",
+    "shortVenue": "TDSC",
+    "year": 2026,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://doi.org/10.1109/TDSC.2025.3605689",
+    "selected": false,
+    "source": "https://doi.org/10.1109/TDSC.2025.3605689",
+    "doi": "10.1109/TDSC.2025.3605689",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "coding-enforced-robust-secure-aggregation-for-federated-learning-under-unreliable-communication",
+    "title": "Coding-Enforced Robust Secure Aggregation for Federated Learning Under Unreliable Communication",
+    "authors": "Shudi Weng, Chao Ren, Yizhou Zhao, Ming Xiao, Mikael Skoglund",
+    "venue": "IEEE Journal on Selected Areas in Communications",
+    "shortVenue": "JSAC",
+    "year": 2026,
+    "type": "journal",
+    "topics": [
+      "federated",
+      "trustworthy"
+    ],
+    "url": "https://arxiv.org/abs/2507.07565",
+    "selected": false,
+    "source": "https://www.kth.se/profile/mingx/publications/?l=en",
+    "urlLabel": "Preprint"
+  },
+  {
+    "id": "fedcld-a-federated-contrastive-learning-approach-for-detecting-stealthy-attacks-on-smart-grid-with-u",
+    "title": "FedCLD: A Federated Contrastive Learning Approach for Detecting Stealthy Attacks on Smart Grid With Unlabeled Data",
+    "authors": "Xiaohan Huang, Zhenyong Zhang, Zhibo Yang, Chao Ren, David K. Y. Yau, Ruilong Deng",
+    "venue": "IEEE Internet of Things Journal",
+    "shortVenue": "IoTJ",
+    "year": 2026,
+    "type": "journal",
+    "topics": [
+      "federated",
+      "energy",
+      "trustworthy"
+    ],
+    "url": "https://doi.org/10.1109/JIOT.2025.3636270",
+    "selected": false,
+    "source": "https://cs.gzu.edu.cn/_t2870/2026/0331/c16257a266803/page.htm",
+    "doi": "10.1109/JIOT.2025.3636270",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "fluid-antenna-systems-empowered-integrated-communication-and-over-the-air-computation",
+    "title": "Fluid Antenna Systems Empowered Integrated Communication and Over-the-Air Computation",
+    "authors": "Sicong Ye, Ming Xiao, Deyou Zhang, Chao Ren, Mikael Skoglund, Marco Di Renzo, Chau Yuen",
+    "venue": "IEEE Transactions on Communications",
+    "shortVenue": "TCOM",
+    "year": 2026,
+    "type": "journal",
+    "topics": [],
+    "url": "https://doi.org/10.1109/TCOMM.2026.3698822",
+    "selected": false,
+    "source": "https://cordis.europa.eu/project/id/101072375/results",
+    "doi": "10.1109/TCOMM.2026.3698822",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "learning-redundancy-aware-representations-for-robust-multi-modal-task-oriented-communications",
+    "title": "Learning Redundancy-Aware Representations for Robust Multi-Modal Task-Oriented Communications",
+    "authors": "Jingwen Fu, Ming Xiao, Chao Ren, Zhonghao Lyu",
+    "venue": "IEEE Wireless Communications and Networking Conference",
+    "shortVenue": "WCNC",
+    "year": 2026,
+    "type": "conference",
+    "topics": [],
+    "url": "https://doi.org/10.1109/WCNC65185.2026.11555259",
+    "selected": false,
+    "source": "https://scholars.hsu.edu.hk/en/publications/learning-redundancy-aware-representations-for-robust-multi-modal-/",
+    "doi": "10.1109/WCNC65185.2026.11555259",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "ringmoclaw-an-experience-inspired-multi-agent-framework-for-self-evolving-research-in-remote-sensing",
+    "title": "RingMoClaw: An Experience-Inspired Multi-Agent Framework for Self-Evolving Research in Remote Sensing",
+    "authors": "Kaiyue Kang, Qixuan He, Peijin Wang, Yingchao Feng, Chao Ren, Kangxin Wang, Wenhui Diao, Yixiao Wang, Liangjin Zhao, Kaiwen Wei, Nayu Liu, Xian Sun",
+    "venue": "arXiv",
+    "shortVenue": "arXiv",
+    "year": 2026,
+    "type": "preprint",
+    "topics": [
+      "foundation"
+    ],
+    "url": "https://arxiv.org/abs/2609.00814",
+    "selected": false,
+    "source": "https://arxiv.org/abs/2609.00814",
+    "doi": "10.48550/arXiv.2609.00814",
+    "urlLabel": "Preprint"
+  },
+  {
+    "id": "sar-foundation-models-a-comprehensive-review-of-data-models-and-applications",
+    "title": "SAR foundation models: a comprehensive review of data, models, and applications",
+    "authors": "Yingyan Hou, Haoran Wu, Yilong Zhang, Xiangyu Liu, Chao Ren, Wanxuan Lu, Hongfeng Yu, Yuhong Huang, Wenhui Diao, Yixiao Wang, Ya Li, Bing Han, Xian Sun",
+    "venue": "Science China Information Sciences",
+    "shortVenue": "SCIS",
+    "year": 2026,
+    "type": "journal",
+    "topics": [
+      "foundation"
+    ],
+    "url": "https://doi.org/10.1007/s11432-026-5040-3",
+    "selected": false,
+    "source": "https://doi.org/10.1007/s11432-026-5040-3",
+    "doi": "10.1007/s11432-026-5040-3",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "efficient-heterogeneity-aware-federated-active-data-selection",
+    "title": "Efficient Heterogeneity-Aware Federated Active Data Selection",
+    "authors": "Ying-Peng Tang, Chao Ren, Xiaoli Tang, Sheng-Jun Huang, Lizhen Cui, Han Yu",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning",
+    "shortVenue": "ICML",
+    "year": 2025,
+    "type": "conference",
+    "topics": [
+      "federated"
+    ],
+    "url": "https://proceedings.mlr.press/v267/tang25i.html",
+    "selected": true,
+    "source": "https://proceedings.mlr.press/v267/tang25i.html",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "qfeval-quantum-federated-ensembled-variational-adaptive-learning-for-dynamic-security-assessment-in-",
+    "title": "QFEVAL: Quantum Federated Ensembled Variational Adaptive Learning for Dynamic Security Assessment in Cyber-Physical Systems",
+    "authors": "Chao Ren, Ying-Peng Tang, Yulan Gao, Xian Sun, Kun Fu, Mikael Skoglund, Zhao Yang Dong, Han Yu, Anran Li, Ming Xiao",
+    "venue": "IEEE Journal on Selected Areas in Communications",
+    "shortVenue": "JSAC",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "quantum",
+      "federated"
+    ],
+    "url": "https://doi.org/10.1109/JSAC.2025.3574588",
+    "selected": true,
+    "source": "https://doi.org/10.1109/JSAC.2025.3574588",
+    "doi": "10.1109/JSAC.2025.3574588",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "toward-quantum-federated-learning",
+    "title": "Toward Quantum Federated Learning",
+    "authors": "Chao Ren, Rudai Yan, Huihui Zhu, Han Yu, Minrui Xu, Yuan Shen, Yan Xu, Ming Xiao, Zhao Yang Dong, Mikael Skoglund, Dusit Niyato, Leong Chuan Kwek",
+    "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+    "shortVenue": "TNNLS",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "quantum",
+      "federated"
+    ],
+    "url": "https://doi.org/10.1109/TNNLS.2025.3552643",
+    "selected": true,
+    "source": "https://doi.org/10.1109/TNNLS.2025.3552643",
+    "doi": "10.1109/TNNLS.2025.3552643",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "a-generic-scene-dependent-credibility-evaluation-framework-for-machine-learning-based-transient-stab",
+    "title": "A Generic Scene-Dependent Credibility Evaluation Framework for Machine Learning-based Transient Stability Assessment of Power Systems",
+    "authors": "J. Liu, J. Liu, T. Ding, Chao Ren, and R. Yan",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20Generic%20Scene-Dependent%20Credibility%20Evaluation%20Framework%20for%20Machine%20Learning-based%20Transient%20Stability%20Assessment%20of%20Power%20Systems",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-multi-task-learning-based-approach-for-power-system-short-term-voltage-stability-assessment-with-m",
+    "title": "A Multi-Task Learning-Based Approach for Power System Short-Term Voltage Stability Assessment With Missing PMU Data",
+    "authors": "Qiaoqiao Li, Chao Ren, Rui Zhang, Yan Xu",
+    "venue": "IEEE Transactions on Automation Science and Engineering",
+    "shortVenue": "TASE",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20Multi-Task%20Learning-Based%20Approach%20for%20Power%20System%20Short-Term%20Voltage%20Stability%20Assessment%20With%20Missing%20PMU%20Data",
+    "selected": false,
+    "source": "https://dblp.org/rec/journals/tase/LiRZX25",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-robust-physics-informed-data-driven-method-for-li-ion-battery-degradation-estimation",
+    "title": "A Robust Physics-Informed Data-Driven Method for Li-Ion Battery Degradation Estimation",
+    "authors": "T. Wang, Chao Ren, Z. Huang, and Z.Y. Dong",
+    "venue": "IEEE International Conference on Energy Technologies for Future Grids",
+    "shortVenue": "ETFG",
+    "year": 2025,
+    "type": "conference",
+    "topics": [],
+    "url": "https://scholar.google.com/scholar?q=A%20Robust%20Physics-Informed%20Data-Driven%20Method%20for%20Li-Ion%20Battery%20Degradation%20Estimation",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "batterycde-a-transferable-future-capacity-estimation-method-for-battery-degradation-with-irregular-s",
+    "title": "BatteryCDE: A Transferable Future Capacity Estimation Method for Battery Degradation with Irregular Sampling and Missing Data",
+    "authors": "T. Wang, Chao Ren, Q. Song, and Z.Y. Dong",
+    "venue": "IEEE Transactions on Transportation Electrification",
+    "shortVenue": "TTE",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=BatteryCDE%3A%20A%20Transferable%20Future%20Capacity%20Estimation%20Method%20for%20Battery%20Degradation%20with%20Irregular%20Sampling%20and%20Missing%20Data",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "coded-cooperative-networks-for-semi-decentralized-federated-learning",
+    "title": "Coded Cooperative Networks for Semi-Decentralized Federated Learning",
+    "authors": "Shudi Weng, Ming Xiao, Chao Ren, Mikael Skoglund",
+    "venue": "IEEE Wireless Communications Letters",
+    "shortVenue": "WCL",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "federated"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Coded%20Cooperative%20Networks%20for%20Semi-Decentralized%20Federated%20Learning",
+    "selected": false,
+    "source": "https://dblp.org/pid/02/4647-6.html",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "computation-resource-efficient-task-oriented-communications",
+    "title": "Computation-Resource-Efficient Task-Oriented Communications",
+    "authors": "J. Fu, M. Xiao, Chao Ren, and M. Skoglund",
+    "venue": "IEEE Transactions on Communications",
+    "shortVenue": "TCOM",
+    "year": 2025,
+    "type": "journal",
+    "topics": [],
+    "url": "https://scholar.google.com/scholar?q=Computation-Resource-Efficient%20Task-Oriented%20Communications",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "cooperative-gradient-coding",
+    "title": "Cooperative Gradient Coding",
+    "authors": "Shudi Weng, Chao Ren, Ming Xiao, Mikael Skoglund",
+    "venue": "IEEE Transactions on Communications",
+    "shortVenue": "TCOM",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "federated"
+    ],
+    "url": "https://doi.org/10.1109/TCOMM.2025.3612589",
+    "selected": false,
+    "source": "https://doi.org/10.1109/TCOMM.2025.3612589",
+    "urlLabel": "Paper",
+    "doi": "10.1109/TCOMM.2025.3612589"
+  },
+  {
+    "id": "enhancing-trustworthiness-of-data-driven-power-system-dynamic-security-assessment-via-hybrid-credibi",
+    "title": "Enhancing Trustworthiness of Data-Driven Power System Dynamic Security Assessment via Hybrid Credibility Learning",
+    "authors": "Q. Li, Y. Xu, Chao Ren, and R. Zhang",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Enhancing%20Trustworthiness%20of%20Data-Driven%20Power%20System%20Dynamic%20Security%20Assessment%20via%20Hybrid%20Credibility%20Learning",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "evade-targeted-adversarial-false-data-injection-attacks-for-state-estimation-in-smart-grid",
+    "title": "EVADE: Targeted Adversarial False Data Injection Attacks for State Estimation in Smart Grid",
+    "authors": "Jiwei Tian, Chao Shen, Buhong Wang, Chao Ren, Xiaofang Xia, Runze Dong, Tianhao Cheng",
+    "venue": "IEEE Transactions on Sustainable Computing",
+    "shortVenue": "TSUTC",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "trustworthy"
+    ],
+    "url": "https://doi.org/10.1109/TSUSC.2024.3492290",
+    "selected": false,
+    "source": "https://doi.org/10.1109/TSUSC.2024.3492290",
+    "doi": "10.1109/TSUSC.2024.3492290",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "gbs-assisted-quantum-unsupervised-machine-learning-on-a-universal-programmable-integrated-quantum-ch",
+    "title": "GBS-Assisted Quantum Unsupervised Machine Learning on a Universal Programmable Integrated Quantum Chip",
+    "authors": "Huihui Zhu, Wei Luo, Rudai Yan, Chao Ren, Jia Guo, Zichao Zhao, Haoran Ma, Tian Chen, Feng Gao, Leong Chuan Kwek, Hong Cai, Yuehai Wang, Jianyi Yang, Ai-Qun Liu",
+    "venue": "Research",
+    "shortVenue": "Research",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "quantum"
+    ],
+    "url": "https://doi.org/10.34133/research.1006",
+    "selected": false,
+    "source": "https://doi.org/10.34133/research.1006",
+    "doi": "10.34133/research.1006",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "gpt-assisted-multi-view-multi-label-learning-for-non-intrusive-load-monitoring-with-incomplete-label",
+    "title": "GPT-Assisted Multi-View Multi-Label Learning for Non-Intrusive Load Monitoring with Incomplete Labels and Data",
+    "authors": "T. Wang, Chao Ren, Z. Zhang, and Z.Y. Dong",
+    "venue": "IEEE Transactions on Consumer Electronics",
+    "shortVenue": "TCE",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "energy",
+      "foundation"
+    ],
+    "url": "https://scholar.google.com/scholar?q=GPT-Assisted%20Multi-View%20Multi-Label%20Learning%20for%20Non-Intrusive%20Load%20Monitoring%20with%20Incomplete%20Labels%20and%20Data",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "intelligent-enhancement-of-branch-transient-transmission-capacity-index-criterion-for-transient-stab",
+    "title": "Intelligent Enhancement of Branch Transient Transmission Capacity Index Criterion for Transient Stability Discrimination: Robustness Augmentation and Critical Threshold Modification",
+    "authors": "J. Liu, J. Liu, T. Ding, R. Yan, and Chao Ren",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Intelligent%20Enhancement%20of%20Branch%20Transient%20Transmission%20Capacity%20Index%20Criterion%20for%20Transient%20Stability%20Discrimination%3A%20Robustness%20Augmentation%20and%20Critical%20Threshold%20Modification",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "pfedes-generalized-proxy-feature-extractor-sharing-for-model-heterogeneous-personalized-federated-le",
+    "title": "pFedES: Generalized Proxy Feature Extractor Sharing for Model Heterogeneous Personalized Federated Learning",
+    "authors": "Liping Yi, Han Yu, Chao Ren, Gang Wang, Xiaoguang Liu, Xiaoxiao Li",
+    "venue": "The 39th Annual AAAI Conference on Artificial Intelligence",
+    "shortVenue": "AAAI",
+    "year": 2025,
+    "type": "conference",
+    "topics": [
+      "federated"
+    ],
+    "url": "https://github.com/LipingYi/pFedES",
+    "selected": false,
+    "source": "https://github.com/LipingYi/pFedES",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "ten-challenging-problems-in-federated-foundation-models",
+    "title": "Ten Challenging Problems in Federated Foundation Models",
+    "authors": "Tao Fan, Hanlin Gu, Xuemei Cao, Chee Seng Chan, Qian Chen, Yiqiang Chen, Yihui Feng, Yang Gu, Jiaxiang Geng, Bing Luo, Shuoling Liu, WinKent Ong, Chao Ren, Jiaqi Shao, Chuan Sun, Xiaoli Tang, Hong Xi Tae, Yongxin Tong, Shuyue Wei, Fan Wu, Wei Xi, Mingcong Xu, He Yang, Xin Yang, Jiangpeng Yan, Hao Yu, Han Yu, Teng Zhang, Yifei Zhang, Xiaojin Zhang, Zhenzhe Zheng, Lixin Fan, Qiang Yang",
+    "venue": "IEEE Transactions on Knowledge and Data Engineering",
+    "shortVenue": "TKDE",
+    "year": 2025,
+    "type": "journal",
+    "topics": [
+      "federated",
+      "foundation"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Ten%20Challenging%20Problems%20in%20Federated%20Foundation%20Models",
+    "selected": false,
+    "source": "https://dblp.org/pid/02/4647-6.html",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "achieving-500x-acceleration-for-adversarial-robustness-verification-of-tree-based-smart-grid-dynamic",
+    "title": "Achieving 500X Acceleration for Adversarial Robustness Verification of Tree-based Smart Grid Dynamic Security Assessment",
+    "authors": "Chao Ren, Chunran Zou, Zehui Xiong, Han Yu, Zhao Yang Dong, Dusit Niyato",
+    "venue": "IEEE/CAA Journal of Automatica Sinica",
+    "shortVenue": "IEEE JAS",
+    "year": 2024,
+    "type": "journal",
+    "topics": [
+      "energy",
+      "trustworthy"
+    ],
+    "url": "https://doi.org/10.1109/JAS.2023.124053",
+    "selected": true,
+    "source": "https://www.ieee-jas.com/article/doi/10.1109/JAS.2023.124053",
+    "doi": "10.1109/JAS.2023.124053",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "federated-model-heterogeneous-matryoshka-representation-learning",
+    "title": "Federated Model Heterogeneous Matryoshka Representation Learning",
+    "authors": "Liping Yi, Han Yu, Chao Ren, Gang Wang, Xiaoguang Liu, Xiaoxiao Li",
+    "venue": "Advances in Neural Information Processing Systems",
+    "shortVenue": "NeurIPS",
+    "year": 2024,
+    "type": "conference",
+    "topics": [
+      "federated"
+    ],
+    "url": "https://doi.org/10.52202/079017-2125",
+    "selected": true,
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/7a9ee756fb71d401bcb5230db02c11db-Abstract-Conference.html",
+    "doi": "10.52202/079017-2125",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "domain-adaptive-clustered-federated-transfer-learning-for-ev-charging-demand-forecasting",
+    "title": "Domain-Adaptive Clustered Federated Transfer Learning for EV Charging Demand Forecasting",
+    "authors": "T. Wang, Chao Ren, and Z.Y. Dong",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
+    "year": 2024,
+    "type": "journal",
+    "topics": [
+      "federated",
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Domain-Adaptive%20Clustered%20Federated%20Transfer%20Learning%20for%20EV%20Charging%20Demand%20Forecasting",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "dual-calibration-based-personalised-federated-learning",
+    "title": "Dual Calibration-based Personalised Federated Learning",
+    "authors": "Xiaoli Tang, Han Yu, Run Tang, Chao Ren, Anran Li, Xiaoxiao Li",
+    "venue": "International Joint Conference on Artificial Intelligence",
+    "shortVenue": "IJCAI",
+    "year": 2024,
+    "type": "conference",
+    "topics": [
+      "federated"
+    ],
+    "url": "https://doi.org/10.24963/ijcai.2024/551",
+    "selected": false,
+    "source": "https://ijcai.org/proceedings/2024/551",
+    "doi": "10.24963/ijcai.2024/551",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "esqfl-digital-twin-driven-explainable-and-secured-quantum-federated-learning-for-voltage-stability-a",
+    "title": "ESQFL: Digital Twin-Driven Explainable and Secured Quantum Federated Learning for Voltage Stability Assessment in Smart Grids",
+    "authors": "Chao Ren, Zhao Yang Dong, Han Yu, Minrui Xu, Zehui Xiong, Dusit Niyato",
+    "venue": "IEEE Journal of Selected Topics in Signal Processing",
+    "shortVenue": "JSTSP",
+    "year": 2024,
+    "type": "journal",
+    "topics": [
+      "quantum",
+      "federated",
+      "energy"
+    ],
+    "url": "https://doi.org/10.1109/JSTSP.2024.3485878",
+    "selected": false,
+    "source": "https://doi.org/10.1109/JSTSP.2024.3485878",
+    "doi": "10.1109/JSTSP.2024.3485878",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "fairness-aware-multi-server-federated-learning-task-delegation-over-wireless-networks",
+    "title": "Fairness-Aware Multi-Server Federated Learning Task Delegation over Wireless Networks",
+    "authors": "Y. Gao, Chao Ren, and H. Yu",
+    "venue": "IEEE Transactions on Network Science and Engineering",
+    "shortVenue": "TNSE",
+    "year": 2024,
+    "type": "journal",
+    "topics": [
+      "federated"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Fairness-Aware%20Multi-Server%20Federated%20Learning%20Task%20Delegation%20over%20Wireless%20Networks",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "forecasting-masked-load-with-invisible-distributed-energy-resources-based-on-transfer-learning-and-b",
+    "title": "Forecasting Masked-Load with Invisible Distributed Energy Resources based on Transfer Learning and Bayesian Tuning",
+    "authors": "Z. Zhou, Chao Ren, and Y. Xu",
+    "venue": "Energy Conversion and Economics",
+    "shortVenue": "ECE",
+    "year": 2024,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Forecasting%20Masked-Load%20with%20Invisible%20Distributed%20Energy%20Resources%20based%20on%20Transfer%20Learning%20and%20Bayesian%20Tuning",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Jul. 2024. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "on-credibility-of-adversarial-examples-against-learning-based-grid-voltage-stability-assessment",
+    "title": "On Credibility of Adversarial Examples Against Learning-Based Grid Voltage Stability Assessment",
+    "authors": "Qun Song, Rui Tan, Chao Ren, Yan Xu, Yang Lou, Jianping Wang, Hoay Beng Gooi",
+    "venue": "IEEE Transactions on Dependable and Secure Computing",
+    "shortVenue": "TDSC",
+    "year": 2024,
+    "type": "journal",
+    "topics": [
+      "energy",
+      "trustworthy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=On%20Credibility%20of%20Adversarial%20Examples%20Against%20Learning-Based%20Grid%20Voltage%20Stability%20Assessment",
+    "selected": false,
+    "source": "https://dblp.org/pid/02/4647-6.html",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "qfdsa-a-quantum-secured-federated-learning-system-for-smart-grid-dynamic-security-assessment",
+    "title": "QFDSA: A Quantum-Secured Federated Learning System for Smart Grid Dynamic Security Assessment",
+    "authors": "Chao Ren, Rudai Yan, Minrui Xu, Han Yu, Yan Xu, Dusit Niyato, Zhao Yang Dong",
+    "venue": "IEEE Internet of Things Journal",
+    "shortVenue": "IoTJ",
+    "year": 2024,
+    "type": "journal",
+    "topics": [
+      "quantum",
+      "federated",
+      "energy"
+    ],
+    "url": "https://doi.org/10.1109/JIOT.2023.3321793",
+    "selected": false,
+    "source": "https://doi.org/10.1109/JIOT.2023.3321793",
+    "doi": "10.1109/JIOT.2023.3321793",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "secfedsa-a-secure-differential-privacy-based-federated-learning-approach-for-smart-cyber-physical-gr",
+    "title": "SecFedSA: A Secure Differential-Privacy-Based Federated Learning Approach for Smart Cyber-Physical Grid Stability Assessment",
+    "authors": "Chao Ren, Han Yu, Rudai Yan, Qiaoqiao Li, Yan Xu, Dusit Niyato, Zhao Yang Dong",
+    "venue": "IEEE Internet of Things Journal",
+    "shortVenue": "IoTJ",
+    "year": 2024,
+    "type": "journal",
+    "topics": [
+      "federated",
+      "energy"
+    ],
+    "url": "https://doi.org/10.1109/JIOT.2023.3308170",
+    "selected": false,
+    "source": "https://doi.org/10.1109/JIOT.2023.3308170",
+    "doi": "10.1109/JIOT.2023.3308170",
+    "urlLabel": "Paper"
+  },
+  {
+    "id": "transfer-extreme-learning-machine-for-power-system-cross-fault-and-cross-scale-stability-assessment-",
+    "title": "Transfer Extreme Learning Machine for Power System Cross-Fault and Cross-Scale Stability Assessment with Limited Guide Instances",
+    "authors": "Chao Ren, T. Wang, Z.Y. Dong, and R. Zhang",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
+    "year": 2024,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Transfer%20Extreme%20Learning%20Machine%20for%20Power%20System%20Cross-Fault%20and%20Cross-Scale%20Stability%20Assessment%20with%20Limited%20Guide%20Instances",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Jan. 2024. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "variational-quantum-circuit-and-quantum-key-distribution-based-quantum-federated-learning-a-case-of-",
+    "title": "Variational Quantum Circuit and Quantum Key Distribution-based Quantum Federated Learning: A Case of Smart Grid Dynamic Security Assessment",
+    "authors": "Chao Ren, M. Xu, H. Yu, Z. Xiong, Z. Zhang, and D. Niyato",
+    "venue": "IEEE International Conference on Communications",
+    "shortVenue": "ICC",
+    "year": 2024,
+    "type": "conference",
+    "topics": [
+      "quantum",
+      "federated",
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Variational%20Quantum%20Circuit%20and%20Quantum%20Key%20Distribution-based%20Quantum%20Federated%20Learning%3A%20A%20Case%20of%20Smart%20Grid%20Dynamic%20Security%20Assessment",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "weakly-supervised-battery-soh-evaluation-for-battery-with-error-imprecise-intervals",
+    "title": "Weakly Supervised Battery SOH Evaluation for Battery with Error Imprecise Intervals",
+    "authors": "T. Wang, Chao Ren, L. Feng, and Z.Y. Dong",
+    "venue": "IEEE Transactions on Energy Conversion",
+    "shortVenue": "TEC",
+    "year": 2024,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Weakly%20Supervised%20Battery%20SOH%20Evaluation%20for%20Battery%20with%20Error%20Imprecise%20Intervals",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "data-driven-power-system-dynamic-security-assessment-under-adversarial-attacks-risk-warning-based-in",
+    "title": "Data-Driven Power System Dynamic Security Assessment under Adversarial Attacks: Risk Warning based Interpretation Analysis and Mitigation",
+    "authors": "Z. Chen, Chao Ren, Q. Li, Y. Xu, Z.Y. Dong",
+    "venue": "IET Energy Systems Integration",
+    "shortVenue": "IETESI",
+    "year": 2023,
+    "type": "journal",
+    "topics": [
+      "energy",
+      "trustworthy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Data-Driven%20Power%20System%20Dynamic%20Security%20Assessment%20under%20Adversarial%20Attacks%3A%20Risk%20Warning%20based%20Interpretation%20Analysis%20and%20Mitigation",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Sep. 2023. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "efeddsa-an-efficient-differential-privacy-based-horizontal-federated-learning-approach-for-smart-gri",
+    "title": "EFedDSA: An Efficient Differential Privacy-based Horizontal Federated Learning Approach for Smart Grid Dynamic Security Assessment",
+    "authors": "Chao Ren, T. Wang, H. Yu, Y. Xu and Z.Y. Dong",
+    "venue": "IEEE Journal on Emerging and Selected Topics in Circuits and Systems",
+    "shortVenue": "JETCAS",
+    "year": 2023,
+    "type": "journal",
+    "topics": [
+      "federated",
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=EFedDSA%3A%20An%20Efficient%20Differential%20Privacy-based%20Horizontal%20Federated%20Learning%20Approach%20for%20Smart%20Grid%20Dynamic%20Security%20Assessment",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Jun. 2023. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "understanding-discrepancy-of-power-system-dynamic-security-assessment-with-unknown-faults-a-reliable",
+    "title": "Understanding Discrepancy of Power System Dynamic Security Assessment with Unknown Faults: A Reliable Transfer Learning-based Method",
+    "authors": "Chao Ren, H. Yu, Y. Xu and Z.Y. Dong",
+    "venue": "CSEE Journal of Power and Energy Systems",
+    "shortVenue": "CSEE JPS",
+    "year": 2023,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Understanding%20Discrepancy%20of%20Power%20System%20Dynamic%20Security%20Assessment%20with%20Unknown%20Faults%3A%20A%20Reliable%20Transfer%20Learning-based%20Method",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Jun. 2023. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-gramian-angular-field-transform-based-higher-dimension-data-driven-method-for-post-fault-short-ter",
+    "title": "A Gramian Angular Field Transform-Based Higher-Dimension Data-Driven Method for Post-Fault Short-Term Voltage Stability Assessment",
+    "authors": "Y. Tang, Chao Ren, R. Zhang, and S. Ren",
+    "venue": "11th International Conference on Innovative Smart Grid Technologies (Asia)",
+    "shortVenue": "ISGT-ASIA",
+    "year": 2022,
+    "type": "conference",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20Gramian%20Angular%20Field%20Transform-Based%20Higher-Dimension%20Data-Driven%20Method%20for%20Post-Fault%20Short-Term%20Voltage%20Stability%20Assessment",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-missing-data-tolerant-hybrid-learning-method-for-solar-power-forecasting",
+    "title": "A Missing-Data Tolerant Hybrid Learning Method for Solar Power Forecasting",
+    "authors": "W. Liu, Chao Ren, and Y. Xu",
+    "venue": "IEEE Transactions on Sustainable Energy",
+    "shortVenue": "TSTE",
+    "year": 2022,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20Missing-Data%20Tolerant%20Hybrid%20Learning%20Method%20for%20Solar%20Power%20Forecasting",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Apr. 2022. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-probabilistic-data-driven-method-for-response-base-load-shedding-against-fault-induced-delayed-vol",
+    "title": "A Probabilistic Data-Driven Method for Response-base Load Shedding Against Fault-Induced Delayed Voltage Recovery in Power Systems",
+    "authors": "Q. Li, Y. Xu, and Chao Ren",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
+    "year": 2022,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20Probabilistic%20Data-Driven%20Method%20for%20Response-base%20Load%20Shedding%20Against%20Fault-Induced%20Delayed%20Voltage%20Recovery%20in%20Power%20Systems",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Aug. 2022. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-transfer-learning-based-method-for-masked-load-forecasting-with-behind-the-meter-distributed-energ",
+    "title": "A Transfer Learning-based Method for Masked Load Forecasting with Behind-the-meter Distributed Energy Resources",
+    "authors": "Z. Zhou, Y. Xu, and Chao Ren",
+    "venue": "IEEE Transactions on Smart Grid",
+    "shortVenue": "TSG",
+    "year": 2022,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20Transfer%20Learning-based%20Method%20for%20Masked%20Load%20Forecasting%20with%20Behind-the-meter%20Distributed%20Energy%20Resources",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Jul. 2022. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-universal-defense-strategy-for-data-driven-power-system-stability-assessment-models-under-adversar",
+    "title": "A Universal Defense Strategy for Data-Driven Power System Stability Assessment Models under Adversarial Examples",
+    "authors": "Chao Ren and Y. Xu",
+    "venue": "IEEE Internet of Things Journal",
+    "shortVenue": "IoTJ",
+    "year": 2022,
+    "type": "journal",
+    "topics": [
+      "energy",
+      "trustworthy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20Universal%20Defense%20Strategy%20for%20Data-Driven%20Power%20System%20Stability%20Assessment%20Models%20under%20Adversarial%20Examples",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Aug. 2022. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "an-improved-adaboost-based-ensemble-learning-method-for-data-driven-dynamic-security-assessment-of-p",
+    "title": "An Improved AdaBoost-based Ensemble Learning Method for Data-Driven Dynamic Security Assessment of Power Systems",
+    "authors": "Z. Chen, Chao Ren, and Y. Xu",
+    "venue": "Proc. 2022 IEEE Power & Energy Society General Meeting",
+    "shortVenue": "PESGM",
+    "year": 2022,
+    "type": "conference",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=An%20Improved%20AdaBoost-based%20Ensemble%20Learning%20Method%20for%20Data-Driven%20Dynamic%20Security%20Assessment%20of%20Power%20Systems",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "pre-fault-dynamic-security-assessment-of-power-systems-for-multiple-different-faults-via-multi-label",
+    "title": "Pre-Fault Dynamic Security Assessment of Power Systems for Multiple Different Faults via Multi-Label Learning",
+    "authors": "Chao Ren, H. Yuan, Q. Li, Y. Xu, and R. Zhang",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
+    "year": 2022,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Pre-Fault%20Dynamic%20Security%20Assessment%20of%20Power%20Systems%20for%20Multiple%20Different%20Faults%20via%20Multi-Label%20Learning",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Oct. 2022. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-super-resolution-perception-based-data-driven-method-for-power-system-voltage-stability-assessment",
+    "title": "A Super-Resolution Perception based Data-driven Method for Power System Voltage Stability Assessment with Missing PMU Measurements",
+    "authors": "Chao Ren, Y. Xu, J. Zhao, R. Zhang",
+    "venue": "CSEE Journal of Power and Energy Systems",
+    "shortVenue": "CSEE JPS",
+    "year": 2021,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20Super-Resolution%20Perception%20based%20Data-driven%20Method%20for%20Power%20System%20Voltage%20Stability%20Assessment%20with%20Missing%20PMU%20Measurements",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Mar. 2021. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "an-integrated-transfer-learning-method-for-power-system-dynamic-security-assessment-for-unlearned-fa",
+    "title": "An Integrated Transfer Learning Method for Power System Dynamic Security Assessment for Unlearned Faults with Missing Data",
+    "authors": "Chao Ren, Y. Xu, B. Dai, and R. Zhang",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
+    "year": 2021,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=An%20Integrated%20Transfer%20Learning%20Method%20for%20Power%20System%20Dynamic%20Security%20Assessment%20for%20Unlearned%20Faults%20with%20Missing%20Data",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: May 2021. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "an-interpretable-deep-learning-method-for-power-system-transient-stability-assessment-via-tree-regul",
+    "title": "An Interpretable Deep Learning Method for Power System Transient Stability Assessment via Tree Regularization",
+    "authors": "Chao Ren, Y. Xu, and R. Zhang",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
+    "year": 2021,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=An%20Interpretable%20Deep%20Learning%20Method%20for%20Power%20System%20Transient%20Stability%20Assessment%20via%20Tree%20Regularization",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Oct. 2021. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "robustness-verification-for-machine-learning-based-power-system-dynamic-security-assessment",
+    "title": "Robustness Verification for Machine Learning-based Power System Dynamic Security Assessment",
+    "authors": "Chao Ren, and Y. Xu",
+    "venue": "IEEE Transactions on Control of Network Systems",
+    "shortVenue": "TCNS",
+    "year": 2021,
+    "type": "journal",
+    "topics": [
+      "energy",
+      "trustworthy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Robustness%20Verification%20for%20Machine%20Learning-based%20Power%20System%20Dynamic%20Security%20Assessment",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Dec. 2021. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "understanding-credibility-of-adversarial-examples-against-smart-grid-a-case-study-for-voltage-stabil",
+    "title": "Understanding Credibility of Adversarial Examples against Smart Grid: A Case Study for Voltage Stability Assessment",
+    "authors": "Q. Song, R. Tan, Chao Ren and Y. Xu",
+    "venue": "The 12th ACM International Conference on Future Energy Systems",
+    "shortVenue": "ACM e-Energy",
+    "year": 2021,
+    "type": "conference",
+    "topics": [
+      "energy",
+      "trustworthy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Understanding%20Credibility%20of%20Adversarial%20Examples%20against%20Smart%20Grid%3A%20A%20Case%20Study%20for%20Voltage%20Stability%20Assessment",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "vulnerability-analysis-robustness-verification-and-mitigation-strategy-of-machine-learning-based-pow",
+    "title": "Vulnerability Analysis, Robustness Verification and Mitigation Strategy of Machine Learning-based Power Systems Stability Assessment Models under Adversarial Examples",
+    "authors": "Chao Ren, X. Du, Y. Xu, Q. Song, Y. Liu and R. Tan",
+    "venue": "IEEE Transactions on Smart Grid",
+    "shortVenue": "TSG",
+    "year": 2021,
+    "type": "journal",
+    "topics": [
+      "energy",
+      "trustworthy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Vulnerability%20Analysis%2C%20Robustness%20Verification%20and%20Mitigation%20Strategy%20of%20Machine%20Learning-based%20Power%20Systems%20Stability%20Assessment%20Models%20under%20Adversarial%20Examples",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "note": "Acceptance date reported by the original homepage: Oct. 2021. Final issue year has not been independently verified.",
+    "yearBasis": "acceptance",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-hierarchical-data-driven-method-for-event-based-load-shedding-against-fault-induced-delayed-voltag",
+    "title": "A Hierarchical Data-Driven Method for Event-based Load Shedding Against Fault-Induced Delayed Voltage Recovery in Power Systems",
+    "authors": "Q. Li, Y. Xu, and Chao Ren",
+    "venue": "IEEE Transactions on Industrial Informatics",
+    "shortVenue": "TII",
+    "year": 2020,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20Hierarchical%20Data-Driven%20Method%20for%20Event-based%20Load%20Shedding%20Against%20Fault-Induced%20Delayed%20Voltage%20Recovery%20in%20Power%20Systems",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "an-incremental-broad-learning-method-for-real-time-updating-of-data-driven-power-system-dynamic-secu",
+    "title": "An Incremental Broad Learning Method for Real-Time Updating of Data-Driven Power System Dynamic Security Assessment",
+    "authors": "Chao Ren, and Y. Xu",
+    "venue": "IET Generation, Transmission & Distribution",
+    "shortVenue": "IETGTD",
+    "year": 2020,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=An%20Incremental%20Broad%20Learning%20Method%20for%20Real-Time%20Updating%20of%20Data-Driven%20Power%20System%20Dynamic%20Security%20Assessment",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "probabilistic-and-adaptive-assessment-of-fault-induced-delayed-voltage-recovery-in-power-systems-via",
+    "title": "Probabilistic and Adaptive Assessment of Fault Induced Delayed Voltage Recovery in Power Systems via Hybrid Randomized Learning",
+    "authors": "Chao Ren, R. Zhang, and Z.Y. Dong",
+    "venue": "IET Generation, Transmission & Distribution",
+    "shortVenue": "IETGTD",
+    "year": 2020,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Probabilistic%20and%20Adaptive%20Assessment%20of%20Fault%20Induced%20Delayed%20Voltage%20Recovery%20in%20Power%20Systems%20via%20Hybrid%20Randomized%20Learning",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "pv-generation-forecasting-with-missing-data-a-super-resolution-perception-approach",
+    "title": "PV Generation Forecasting with Missing Data: A Super-Resolution Perception Approach",
+    "authors": "W. Liu, Chao Ren, and Y. Xu",
+    "venue": "IEEE Transactions on Sustainable Energy",
+    "shortVenue": "TSTE",
+    "year": 2020,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=PV%20Generation%20Forecasting%20with%20Missing%20Data%3A%20A%20Super-Resolution%20Perception%20Approach",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-fully-data-driven-method-based-on-generative-adversarial-networks-for-power-system-dynamic-securit",
+    "title": "A Fully Data-Driven Method based on Generative Adversarial Networks for Power System Dynamic Security Assessment with Missing Data",
+    "authors": "Chao Ren, Y. Xu",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
+    "year": 2019,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20Fully%20Data-Driven%20Method%20based%20on%20Generative%20Adversarial%20Networks%20for%20Power%20System%20Dynamic%20Security%20Assessment%20with%20Missing%20Data",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-hybrid-data-driven-method-for-online-power-system-dynamic-security-assessment-with-incomplete-pmu-",
+    "title": "A Hybrid Data-Driven Method for Online Power System Dynamic Security Assessment with Incomplete PMU Measurements",
+    "authors": "Q. Li, Y. Xu, Chao Ren, and J. Zhao",
+    "venue": "IEEE Power & Energy Society General Meeting",
+    "shortVenue": "PESGM",
+    "year": 2019,
+    "type": "conference",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20Hybrid%20Data-Driven%20Method%20for%20Online%20Power%20System%20Dynamic%20Security%20Assessment%20with%20Incomplete%20PMU%20Measurements",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-hybrid-randomized-learning-system-for-temporal-adaptive-voltage-stability-assessment-of-power-syst",
+    "title": "A Hybrid Randomized Learning System for Temporal-Adaptive Voltage Stability Assessment of Power Systems",
+    "authors": "Chao Ren, Y. Xu, Y. Zhang, and R. Zhang",
+    "venue": "IEEE Transactions on Industrial Informatics",
+    "shortVenue": "TII",
+    "year": 2019,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20Hybrid%20Randomized%20Learning%20System%20for%20Temporal-Adaptive%20Voltage%20Stability%20Assessment%20of%20Power%20Systems",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "knowledge-acquisition-of-online-static-voltage-stability-margin-assessment-based-on-random-forest-al",
+    "title": "Knowledge Acquisition of Online Static Voltage Stability Margin Assessment Based on Random Forest Algorithm",
+    "authors": "F. Hui, K. Zhao, P. Zhang, Chao Ren, and Y. Xu",
+    "venue": "2019 IEEE 3rd International Electrical and Energy Conference",
+    "shortVenue": "CIEEC",
+    "year": 2019,
+    "type": "conference",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Knowledge%20Acquisition%20of%20Online%20Static%20Voltage%20Stability%20Margin%20Assessment%20Based%20on%20Random%20Forest%20Algorithm",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "transfer-learning-based-power-system-online-dynamic-security-assessment-using-one-model-to-assess-ma",
+    "title": "Transfer Learning-based Power System Online Dynamic Security Assessment: Using One Model to Assess Many Unlearned Faults",
+    "authors": "Chao Ren, and Y. Xu",
+    "venue": "IEEE Transactions on Power Systems",
+    "shortVenue": "TPWRS",
+    "year": 2019,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Transfer%20Learning-based%20Power%20System%20Online%20Dynamic%20Security%20Assessment%3A%20Using%20One%20Model%20to%20Assess%20Many%20Unlearned%20Faults",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "a-multiple-randomized-learning-based-ensemble-model-for-power-system-dynamic-security-assessment",
+    "title": "A multiple randomized learning based ensemble model for power system dynamic security assessment",
+    "authors": "Chao Ren, Y. Xu, Y. Zhang, C. Hu",
+    "venue": "IEEE PES General Meeting",
+    "shortVenue": "PESGM",
+    "year": 2018,
+    "type": "conference",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=A%20multiple%20randomized%20learning%20based%20ensemble%20model%20for%20power%20system%20dynamic%20security%20assessment",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  },
+  {
+    "id": "post-disturbance-transient-stability-assessment-of-power-systems-towards-optimal-accuracy-speed-trad",
+    "title": "Post-disturbance transient stability assessment of power systems towards optimal accuracy-speed tradeoff",
+    "authors": "Chao Ren, Y. Xu, and Y. Zhang",
+    "venue": "Protection and Control of Modern Power Systems",
+    "shortVenue": "PCMP",
+    "year": 2018,
+    "type": "journal",
+    "topics": [
+      "energy"
+    ],
+    "url": "https://scholar.google.com/scholar?q=Post-disturbance%20transient%20stability%20assessment%20of%20power%20systems%20towards%20optimal%20accuracy-speed%20tradeoff",
+    "selected": false,
+    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
+    "urlLabel": "Scholar search"
+  }
+]

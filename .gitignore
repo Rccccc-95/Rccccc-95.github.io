@@ -1,0 +1,5 @@
+_site/
+original/
+data/unverified-submissions.json
+__pycache__/
+.DS_Store

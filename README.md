@@ -1,1 +1,50 @@
-# Rccccc-95.github.io
+# Chao Ren · 任超 — Academic homepage
+
+A bilingual, accessible static academic website. English is the default; Chinese is under `/zh/`. The site includes a searchable bibliography, topic/year/type filters, individual and complete BibTeX downloads, responsive navigation, and printable pages. Content is rendered as HTML and remains readable without JavaScript. There are no runtime dependencies, third-party trackers, remotely hosted fonts, or client-side data requests.
+
+## Publish on GitHub Pages
+
+The workflow in `.github/workflows/pages.yml` builds, validates, and deploys on a push to `main`.
+
+1. In **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source.
+2. Open **Actions → Build and deploy academic homepage** and run the workflow if it has not already run.
+3. The English homepage will be `https://rccccc-95.github.io/`; Chinese is `https://rccccc-95.github.io/zh/`.
+
+Private repositories require a GitHub plan that supports private-repository Pages. Changing repository visibility is not necessary if that feature is available. Never expose a private repository simply to enable hosting without reviewing its history and contents.
+
+Generated pages are also committed at the repository root, so an existing branch-based Pages configuration (`main` / root) continues to work. For ongoing content maintenance, use the Actions workflow: it builds from the JSON data and publishes only `_site/`. The `_site/` deployment excludes source files and migration notes.
+
+## Local build
+
+Requires Python 3.10+ only; no package installation is needed.
+
+```sh
+python3 scripts/build.py
+python3 scripts/validate.py
+python3 -m http.server 8000 --directory _site
+```
+
+## Update content / 内容维护
+
+- `data/profile.json`: English and Chinese biography, research, career, education, awards, academic service, recruitment, and news.
+- `data/publications.json`: One shared bibliography for both languages. Edit titles, authors, venue, year, DOI, URL, and topic tags here. `selected: true` includes a paper on the homepage.
+- `assets/portrait.jpg`: Portrait from the current UCAS profile.
+- `assets/site.css`: Layout and typography.
+- `assets/site.js`: Optional progressive enhancement for navigation and publication filters.
+- `scripts/build.py`: HTML, BibTeX, metadata, sitemap, and legacy URL generation.
+
+中文内容在 `data/profile.json` 的 `zh` 部分，英文内容在 `en` 部分。论文只需维护一份 `data/publications.json`，两种语言同步生成。更新后提交到 `main`，Actions 将重新构建并发布。
+
+To refresh the committed root HTML for branch-based deployment, run `python3 scripts/sync_root.py` after building. Actions-based deployment does not require that step.
+
+## Bibliography conventions
+
+- `type`: `journal`, `conference`, or `preprint`.
+- `topics`: any of `quantum`, `federated`, `energy`, `trustworthy`, `foundation`.
+- `yearBasis: "acceptance"`: clearly marks an acceptance year where the final journal issue year was not verified.
+- `urlLabel: "Scholar search"`: denotes a title search rather than a verified publisher link.
+- `note`: records early-access/issue-year differences.
+
+The bibliography was reconciled in December 2026 with the former homepage, proceedings, publisher records, author repositories, and institutional sources. Google Scholar could not be read directly during this update; this website does **not** automatically scrape or synchronize Scholar. The supplied Scholar profile remains prominently linked. See `data/PUBLICATIONS_NOTES.md` for source corrections and limitations. Unverified submission records are not presented as published papers.
+
+The profile follows the newer UCAS information for the 2026 AIR appointment and career dates. English wording is translated from that Chinese profile. Older source pages remain recoverable from Git history; former URL paths redirect to the corresponding new sections.
