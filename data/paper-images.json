@@ -100,5 +100,13 @@
     "figure": "Method framework, author research presentation, slide 14",
     "credit": "Research figure for Chao Ren et al.’s TII paper, reproduced from Yan Xu’s publicly available presentation, slide 14. Original watermarks retained.",
     "path": "assets/papers/hybrid-temporal-adaptive.webp"
+  },
+  "qfeval-quantum-federated-ensembled-variational-adaptive-learning-for-dynamic-security-assessment-in-": {
+    "path": "assets/papers/qfeval.webp",
+    "altEn": "Hierarchical QFEVAL architecture linking distributed DSA clients through quantum data encoding and federated aggregation.",
+    "altZh": "QFEVAL分层架构：通过量子数据编码和联邦聚合连接分布式动态安全评估客户端。",
+    "sourceUrl": "https://doi.org/10.1109/JSAC.2025.3574588",
+    "figure": "Fig. 1",
+    "credit": "Chao Ren et al., QFEVAL, IEEE Journal on Selected Areas in Communications (2025), Fig. 1. Figure extracted from the author-provided manuscript."
   }
 }

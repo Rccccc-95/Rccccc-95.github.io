@@ -789,8 +789,7 @@
     "selectedOrder": 2,
     "volume": "43",
     "issue": "9",
-    "pages": "3200–3213",
-    "thumbnailStatus": "awaiting-author-figure"
+    "pages": "3200–3213"
   },
   {
     "id": "ten-challenging-problems-in-federated-foundation-models",
@@ -945,16 +944,14 @@
       "trustworthy"
     ],
     "url": "https://doi.org/10.1109/JSTSP.2024.3485878",
-    "selected": true,
+    "selected": false,
     "source": "https://api.crossref.org/works/10.1109/JSTSP.2024.3485878",
     "doi": "10.1109/JSTSP.2024.3485878",
     "urlLabel": "Paper",
     "firstAuthor": true,
-    "selectedOrder": 4,
     "volume": "18",
     "issue": "5",
-    "pages": "964–978",
-    "thumbnailStatus": "awaiting-author-figure"
+    "pages": "964–978"
   },
   {
     "id": "fairness-aware-multi-server-federated-learning-task-delegation-over-wireless-networks",
@@ -1391,22 +1388,29 @@
   {
     "id": "an-interpretable-deep-learning-method-for-power-system-transient-stability-assessment-via-tree-regul",
     "title": "An Interpretable Deep Learning Method for Power System Transient Stability Assessment via Tree Regularization",
-    "authors": "Chao Ren, Y. Xu, and R. Zhang",
+    "authors": "Chao Ren, Yan Xu, Rui Zhang",
     "venue": "IEEE Transactions on Power Systems",
     "shortVenue": "TPWRS",
-    "year": 2021,
+    "year": 2022,
     "type": "journal",
     "topics": [
       "energy",
       "trustworthy"
     ],
-    "url": "https://scholar.google.com/scholar?q=An%20Interpretable%20Deep%20Learning%20Method%20for%20Power%20System%20Transient%20Stability%20Assessment%20via%20Tree%20Regularization",
-    "selected": false,
-    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "note": "Acceptance date reported by the original homepage: Oct. 2021. Final issue year has not been independently verified.",
-    "yearBasis": "acceptance",
-    "urlLabel": "Scholar search",
-    "firstAuthor": true
+    "url": "https://doi.org/10.1109/TPWRS.2021.3133611",
+    "selected": true,
+    "source": "https://api.crossref.org/works/10.1109/TPWRS.2021.3133611",
+    "note": "Online publication: 2021; volume 37 issue year: 2022.",
+    "urlLabel": "Paper",
+    "firstAuthor": true,
+    "selectedOrder": 4,
+    "volume": "37",
+    "issue": "5",
+    "pages": "3359–3369",
+    "doi": "10.1109/TPWRS.2021.3133611",
+    "publishedOnline": "2021-12-10",
+    "noteZh": "在线发表：2021；第 37 卷正式出版年份：2022。",
+    "thumbnailStatus": "awaiting-author-pdf"
   },
   {
     "id": "robustness-verification-for-machine-learning-based-power-system-dynamic-security-assessment",

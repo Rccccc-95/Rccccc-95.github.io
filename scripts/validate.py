@@ -17,12 +17,12 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / '_site'
 ERRORS = []
 CONTACT_EMAILS = {'renchao@aircas.ac.cn', 'renc0003@e.ntu.edu.sg'}
-# The user's ten-paper selection is independent of image availability.
+# The author's current representative-paper selection.
 REPRESENTATIVE_IDS = [
     'advances-and-open-challenges-in-federated-foundation-models',
     'qfeval-quantum-federated-ensembled-variational-adaptive-learning-for-dynamic-security-assessment-in-',
     'quantum-computing-for-smart-grid',
-    'esqfl-digital-twin-driven-explainable-and-secured-quantum-federated-learning-for-voltage-stability-a',
+    'an-interpretable-deep-learning-method-for-power-system-transient-stability-assessment-via-tree-regul',
     'a-fully-data-driven-method-based-on-generative-adversarial-networks-for-power-system-dynamic-securit',
     'toward-quantum-federated-learning',
     'transfer-learning-based-power-system-online-dynamic-security-assessment-using-one-model-to-assess-ma',
@@ -30,7 +30,6 @@ REPRESENTATIVE_IDS = [
     'enhancing-dynamic-security-assessment-in-smart-grids-through-quantum-federated-learning',
     'a-hybrid-randomized-learning-system-for-temporal-adaptive-voltage-stability-assessment-of-power-syst',
 ]
-PENDING_FIGURE_IDS = {REPRESENTATIVE_IDS[1], REPRESENTATIVE_IDS[3]}
 
 
 def normalized(value):
@@ -186,7 +185,7 @@ def main():
     selected_count = len(selected)
     require([p['id'] for p in selected] == REPRESENTATIVE_IDS,
             'Homepage must retain all ten requested representative papers in their specified order.')
-    require([p.get('selectedOrder') for p in selected] == list(range(1, 11)),
+    require([p.get('selectedOrder') for p in selected] == list(range(1, len(REPRESENTATIVE_IDS) + 1)),
             'Representative paper ordering must be numbered 1–10 without gaps or duplicates.')
     require(any(p['venue'] == 'Nature Reviews Electrical Engineering' for p in selected),
             'Nature Reviews Electrical Engineering paper is missing from the homepage selection.')
@@ -226,8 +225,9 @@ def main():
         for paper in selected:
             name = paper['id']
             if name not in paper_images:
-                require(name in PENDING_FIGURE_IDS and paper.get('thumbnailStatus') == 'awaiting-author-figure',
-                        f'{name}: homepage thumbnail metadata missing without an allowed source limitation')
+                require(name == 'an-interpretable-deep-learning-method-for-power-system-transient-stability-assessment-via-tree-regul'
+                        and paper.get('thumbnailStatus') == 'awaiting-author-pdf',
+                        f'{name}: homepage thumbnail metadata missing')
                 continue
             image = paper_images[name]
             require((OUT / image.get('path', '')).is_file(), f'{name}: thumbnail asset missing')
