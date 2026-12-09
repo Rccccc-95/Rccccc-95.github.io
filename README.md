@@ -26,9 +26,9 @@ python3 -m http.server 8000 --directory _site
 
 ## Update content / 内容维护
 
-- `data/profile.json`: English and Chinese biography, research, career, education, awards, academic service, recruitment, and news.
-- `data/publications.json`: One shared bibliography for both languages. Edit titles, authors, venue, year, DOI, URL, and topic tags here. `selected: true` includes a paper on the homepage; `selectedOrder` sets its position. The current selection has seven first-author papers plus the co-first-authored Nature Reviews Electrical Engineering review.
-- `data/paper-images.json`: Original article thumbnail paths, bilingual alt text, figure identifiers, and source/credit links for homepage selected papers. Full publication lists remain compact.
+- `data/profile.json`: English and Chinese biography, research themes/contributions, public project summaries, career and education with mentors, awards, detailed academic service and teaching, recruitment, and news. Service groups use `items`; timeline entries use `mentors` and `mentorLabel`. Only public academic information is included.
+- `data/publications.json`: One shared bibliography for both languages. Edit titles, authors, venue, year, DOI, URL, and topic tags here. `selected: true` includes a paper on the homepage; `selectedOrder` sets its position. The current selection has nine first-author papers plus the co-first-authored Nature Reviews Electrical Engineering review.
+- `data/paper-images.json`: Paper and author-presentation figure thumbnails, bilingual alt text, precise source identifiers, and credit links for homepage selected papers. Full publication lists remain compact.
 - `assets/brand-mark.png`: CR monogram with an orbital motif.
 - `assets/fonts/`: Locally hosted Noto Sans CJK subsets, ensuring sans-serif Chinese typography.
 - `assets/portrait.jpg`: Portrait from the current UCAS profile.
@@ -55,3 +55,9 @@ The December 2026 revision contains 83 records, including 10 preprints and 20 ar
 The bibliography was reconciled in December 2026 with the former homepage, proceedings, publisher records, author repositories, and institutional sources. Google Scholar could not be read directly during this update; this website does **not** automatically scrape or synchronize Scholar. The supplied Scholar profile remains prominently linked. See `data/PUBLICATIONS_NOTES.md` for source corrections and limitations. Unverified submission records are not presented as published papers.
 
 The profile follows the newer UCAS information for the 2026 AIR appointment and career dates. English wording is translated from that Chinese profile. Older source pages remain recoverable from Git history; former URL paths redirect to the corresponding new sections.
+
+## Representative papers and figures
+
+The ten representative papers follow the author’s supplied ranking. Their selection is independent of figure availability. Images are small, attributed figures from papers or explicitly identified author presentations; presentation images are not labelled as verified journal figure numbers. QFEVAL and ESQFL remain in the selection with `thumbnailStatus: "awaiting-author-figure"` until an author-supplied PDF or figure is available. To add a figure, create the asset and its metadata in `data/paper-images.json`, then remove the pending status.
+
+The public profile excludes private referee contacts, financial amounts, research-resource quotas, sensitive strategic-project details, commercial customer or deployment details, and original uploaded documents. The two public contact emails are configured in `scripts/build.py`.

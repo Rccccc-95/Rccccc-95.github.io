@@ -16,6 +16,25 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / '_site'
 ERRORS = []
+CONTACT_EMAILS = {'renchao@aircas.ac.cn', 'renc0003@e.ntu.edu.sg'}
+# The user's ten-paper selection is independent of image availability.
+REPRESENTATIVE_IDS = [
+    'advances-and-open-challenges-in-federated-foundation-models',
+    'qfeval-quantum-federated-ensembled-variational-adaptive-learning-for-dynamic-security-assessment-in-',
+    'quantum-computing-for-smart-grid',
+    'esqfl-digital-twin-driven-explainable-and-secured-quantum-federated-learning-for-voltage-stability-a',
+    'a-fully-data-driven-method-based-on-generative-adversarial-networks-for-power-system-dynamic-securit',
+    'toward-quantum-federated-learning',
+    'transfer-learning-based-power-system-online-dynamic-security-assessment-using-one-model-to-assess-ma',
+    'vulnerability-analysis-robustness-verification-and-mitigation-strategy-of-machine-learning-based-pow',
+    'enhancing-dynamic-security-assessment-in-smart-grids-through-quantum-federated-learning',
+    'a-hybrid-randomized-learning-system-for-temporal-adaptive-voltage-stability-assessment-of-power-syst',
+]
+PENDING_FIGURE_IDS = {REPRESENTATIVE_IDS[1], REPRESENTATIVE_IDS[3]}
+
+
+def normalized(value):
+    return re.sub(r'\s+', ' ', str(value)).strip()
 
 
 def require(condition, message):
@@ -36,6 +55,10 @@ class Document(HTMLParser):
         self.heading = None
         self.json_script = None
         self.structured = []
+        self.text_parts = []
+        self.section_texts = {}
+        self.paper_titles = []
+        self.in_paper_title = False
         self.source = path.read_text(encoding='utf-8')
         self.feed(self.source)
         self.close()
@@ -43,6 +66,9 @@ class Document(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
+        if tag == 'a' and 'pub-title' in attrs.get('class', '').split():
+            self.paper_titles.append('')
+            self.in_paper_title = True
         if re.fullmatch(r'h[1-6]', tag):
             self.heading = {
                 'level': int(tag[1]),
@@ -65,6 +91,8 @@ class Document(HTMLParser):
             self.json_script = []
 
     def handle_endtag(self, tag):
+        if tag == 'a':
+            self.in_paper_title = False
         if re.fullmatch(r'h[1-6]', tag):
             self.heading = None
         for index in range(len(self.stack) - 1, -1, -1):
@@ -79,6 +107,13 @@ class Document(HTMLParser):
             self.json_script = None
 
     def handle_data(self, data):
+        if not any(tag in {'script', 'style'} for tag, _ in self.stack):
+            self.text_parts.append(data)
+            for tag, attrs in self.stack:
+                if tag == 'section' and attrs.get('id'):
+                    self.section_texts.setdefault(attrs['id'], []).append(data)
+            if self.in_paper_title:
+                self.paper_titles[-1] += data
         if self.heading is not None:
             self.heading['text'] += data
         if self.json_script is not None:
@@ -147,9 +182,12 @@ def main():
             require(bib.count('{') == bib.count('}'), f'{name}: unbalanced BibTeX braces')
             require('\n  author = {' in bib and '\n  title = {{' in bib, f'{name}: incomplete BibTeX')
             require(' and and ' not in bib, f'{name}: duplicate author separators')
-    selected = [p for p in publications if p['selected']]
+    selected = sorted((p for p in publications if p['selected']), key=lambda p: p.get('selectedOrder', 99))
     selected_count = len(selected)
-    require(8 <= selected_count <= 10, 'Homepage must contain 8–10 representative publications.')
+    require([p['id'] for p in selected] == REPRESENTATIVE_IDS,
+            'Homepage must retain all ten requested representative papers in their specified order.')
+    require([p.get('selectedOrder') for p in selected] == list(range(1, 11)),
+            'Representative paper ordering must be numbered 1–10 without gaps or duplicates.')
     require(any(p['venue'] == 'Nature Reviews Electrical Engineering' for p in selected),
             'Nature Reviews Electrical Engineering paper is missing from the homepage selection.')
     for paper in selected:
@@ -164,20 +202,39 @@ def main():
     preprint_count = sum(p['type'] == 'preprint' for p in publications)
     require(preprint_count > 0, 'Bibliography must include explicitly identified preprints.')
     profile = json.loads((ROOT / 'data/profile.json').read_text())
+    for lang in ('en', 'zh'):
+        groups = {group.get('id'): group for group in profile[lang]['service']}
+        for group_id, count in {'editorial': 4, 'reviewing': 29, 'conference-organization': 6,
+                                'program-committees': 12, 'teaching': 5}.items():
+            require(len(groups.get(group_id, {}).get('items', [])) == count,
+                    f'{lang}: incomplete {group_id} source coverage (expected {count} entries)')
+        for key, count in (('experience', 8), ('education', 2)):
+            require(len(profile[lang][key]) == count, f'{lang}: incomplete {key} timeline')
+            for item in profile[lang][key]:
+                if key == 'experience' and item is profile[lang]['experience'][0]:
+                    continue  # Neither source names a mentor for the current professorship.
+                require(bool(item.get('mentors')) and bool(item.get('mentorLabel')),
+                        f'{lang}: mentor details missing for {item["institution"]}, {item["period"]}')
+        require(len(profile[lang]['education'][0].get('mentors', [])) == 4,
+                f'{lang}: all four doctoral supervisors must be included')
+        require(len(profile[lang]['education'][1].get('mentors', [])) == 3,
+                f'{lang}: all three undergraduate supervisors must be included')
     image_file = ROOT / 'data/paper-images.json'
     require(image_file.is_file(), 'Homepage thumbnail manifest is missing.')
     paper_images = json.loads(image_file.read_text()) if image_file.exists() else None
     if paper_images is not None:
         for paper in selected:
             name = paper['id']
-            require(name in paper_images, f'{name}: homepage thumbnail metadata missing')
             if name not in paper_images:
+                require(name in PENDING_FIGURE_IDS and paper.get('thumbnailStatus') == 'awaiting-author-figure',
+                        f'{name}: homepage thumbnail metadata missing without an allowed source limitation')
                 continue
             image = paper_images[name]
             require((OUT / image.get('path', '')).is_file(), f'{name}: thumbnail asset missing')
             require(all(image.get(key) for key in ('altEn', 'altZh', 'sourceUrl', 'figure', 'credit')),
                     f'{name}: thumbnail attribution, figure identifier, or bilingual alt text missing')
             require(urlsplit(image.get('sourceUrl', '')).scheme == 'https', f'{name}: thumbnail source must be HTTPS')
+    actual_figure_count = sum(p['id'] in (paper_images or {}) for p in selected)
     for language, folder in [('en', ''), ('zh-CN', 'zh')]:
         for filename in ('index.html', 'publications.html'):
             path = (OUT / folder / filename).resolve()
@@ -190,6 +247,8 @@ def main():
             require(any(t == 'html' and a.get('lang') == language for t, a in doc.tags), f'{path}: wrong page language')
             require(any(t == 'link' and a.get('rel') == 'canonical' for t, a in doc.tags), f'{path}: canonical URL missing')
             require(len(doc.structured) == 1, f'{path}: structured profile missing')
+            emails = {urlsplit(url).path for url in doc.references if url.startswith('mailto:')}
+            require(emails == CONTACT_EMAILS, f'{path}: contact links must contain exactly the two authorized emails')
             require(any(t == 'img' and 'brand-mark' in a.get('class', '').split() for t, a in doc.tags),
                     f'{path}: new logo image missing')
             if language == 'en':
@@ -210,6 +269,30 @@ def main():
                 require(sum('preprint-label' in a.get('class', '').split() for _, a in doc.tags) == preprint_count,
                         f'{path}: preprints must be visibly distinguished from published articles')
             else:
+                require([normalized(title) for title in doc.paper_titles] == [normalized(p['title']) for p in selected],
+                        f'{path}: rendered representative paper order differs from the requested selection')
+                language_profile = profile['zh' if language == 'zh-CN' else 'en']
+                section_text = {key: normalized(' '.join(parts)) for key, parts in doc.section_texts.items()}
+                for key in ('experience', 'education'):
+                    for entry in language_profile[key]:
+                        for mentor in entry.get('mentors', []):
+                            require(mentor in section_text.get(key, ''),
+                                    f'{path}: {mentor} is missing from the {key} section')
+                for group in language_profile['service']:
+                    target_section = 'teaching' if group.get('id') in {'teaching', 'mentoring'} else 'service'
+                    target_text = section_text.get(target_section, '')
+                    for item in group.get('items', []):
+                        for field in ('title', 'period', 'detail'):
+                            if item.get(field):
+                                require(normalized(item[field]) in target_text,
+                                        f'{path}: {group.get("id")} item {item["title"]!r} omits its {field}')
+                for key in ('teaching', 'projects'):
+                    require(any(h['level'] == 2 and h['section'] == key for h in doc.headings),
+                            f'{path}: {key} needs its own level-two section')
+                for project in language_profile.get('projects', []):
+                    for field in ('title', 'period', 'sponsor', 'role', 'description'):
+                        require(normalized(project[field]) in section_text.get('projects', ''),
+                                f'{path}: project {project["title"]!r} omits its {field}')
                 headings = {h['section']: h for h in doc.headings if h['section'] in {'experience', 'education', 'news'} and h['level'] == 2}
                 require(set(headings) == {'experience', 'education', 'news'},
                         f'{path}: experience, education, and news must each have a level-two heading')
@@ -222,8 +305,8 @@ def main():
                 require(sum('author-role' in a.get('class', '').split() for _, a in doc.tags) == selected_count,
                         f'{path}: each representative paper must identify first/co-first authorship')
                 if paper_images is not None:
-                    require(sum('pub-thumbnail' in a.get('class', '').split() for _, a in doc.tags) == selected_count,
-                            f'{path}: every representative paper needs a thumbnail')
+                    require(sum('pub-thumbnail' in a.get('class', '').split() for _, a in doc.tags) == actual_figure_count,
+                            f'{path}: original figure coverage differs from the selected-paper image manifest')
     for css_path in (OUT / 'assets').rglob('*.css'):
         css = css_path.read_text()
         for _, url in re.findall(r'url\(\s*([\'"]?)(.*?)\1\s*\)', css):
@@ -236,6 +319,22 @@ def main():
                 require(target.read_bytes()[:4] in {b'wOFF', b'wOF2'}, f'{target.name}: invalid webfont header')
     require(not list(OUT.rglob('*unverified*')), 'Unverified draft file leaked into public output.')
     require(not (OUT / 'original').exists(), 'Original private source folder leaked into public output.')
+    require(not (OUT / 'upload').exists(), 'Uploaded source folder leaked into public output.')
+    require(not any(p.suffix.lower() in {'.doc', '.docx', '.odt', '.rtf'} for p in OUT.rglob('*')),
+            'Private source document leaked into public output.')
+    for public_file in OUT.rglob('*'):
+        if public_file.suffix.lower() not in {'.html', '.json', '.txt', '.bib', '.md'}:
+            continue
+        text = public_file.read_text(encoding='utf-8')
+        exposed_emails = set(re.findall(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', text))
+        # Preserve upstream authors' legally required font-license attribution.
+        if public_file.name.lower() not in {'license.txt', 'copying.txt'}:
+            require(exposed_emails <= CONTACT_EMAILS,
+                    f'{public_file.relative_to(OUT)}: an unauthorized email address appears in public output')
+        require(not re.search(r'(?:出生日期|date of birth|\bDOB|性别|\bgender)\s*[:：]', text, re.I),
+                f'{public_file.relative_to(OUT)}: private biographical fields appear in public output')
+        require(not re.search(r'\b(?:RMB|CNY|SGD|SEK)\s*[\d,]+|\d+(?:\.\d+)?\s*(?:万元|亿元|亿\s*Token)', text, re.I),
+                f'{public_file.relative_to(OUT)}: funding or resource amounts appear in public output')
     try:
         ET.parse(OUT / 'sitemap.xml')
     except (ET.ParseError, FileNotFoundError) as error:
@@ -247,7 +346,9 @@ def main():
             print('ERROR:', error)
         print(f'Validation failed: {len(ERRORS)} error(s).')
     else:
-        print(f'Validated {len(docs)} HTML files, bilingual navigation, local assets/anchors, {len(publications)} publication records and BibTeX downloads.')
+        print(f'Validated {len(docs)} HTML files, complete bilingual service and mentor coverage, two contact emails, '
+              f'{len(publications)} publication records, {selected_count} requested representative papers '
+              f'with {actual_figure_count} sourced thumbnails, and public-output privacy checks.')
 
 
 if __name__ == '__main__':

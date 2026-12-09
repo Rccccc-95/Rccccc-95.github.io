@@ -30,7 +30,7 @@
     "urlLabel": "Paper",
     "firstAuthor": false,
     "selected": true,
-    "selectedOrder": 1
+    "selectedOrder": 3
   },
   {
     "id": "advances-and-open-challenges-in-federated-foundation-models",
@@ -46,18 +46,21 @@
     ],
     "url": "https://doi.org/10.1109/COMST.2025.3552524",
     "selected": true,
-    "source": "https://doi.org/10.1109/COMST.2025.3552524",
+    "source": "https://api.crossref.org/works/10.1109/COMST.2025.3552524",
     "doi": "10.1109/COMST.2025.3552524",
     "note": "Online publication: 2025; volume 28 issue year: 2026.",
     "urlLabel": "Paper",
     "firstAuthor": true,
-    "selectedOrder": 2,
     "arxivUrl": "https://arxiv.org/abs/2404.15381",
-    "pdfUrl": "https://arxiv.org/pdf/2404.15381"
+    "pdfUrl": "https://arxiv.org/pdf/2404.15381",
+    "selectedOrder": 1,
+    "volume": "28",
+    "pages": "2087–2126",
+    "noteZh": "在线发表：2025；第 28 卷正式出版年份：2026。"
   },
   {
     "id": "enhancing-dynamic-security-assessment-in-smart-grids-through-quantum-federated-learning",
-    "title": "Enhancing Dynamic Security Assessment in Smart Grids through Quantum Federated Learning",
+    "title": "Enhancing Dynamic Security Assessment in Smart Grids Through Quantum Federated Learning",
     "authors": "Chao Ren, Zhao Yang Dong, Mikael Skoglund, Yulan Gao, Tianjing Wang, Rui Zhang",
     "venue": "IEEE Transactions on Automation Science and Engineering",
     "shortVenue": "TASE",
@@ -70,12 +73,15 @@
     ],
     "url": "https://doi.org/10.1109/TASE.2024.3486070",
     "selected": true,
-    "source": "https://doi.org/10.1109/TASE.2024.3486070",
+    "source": "https://api.crossref.org/works/10.1109/TASE.2024.3486070",
     "doi": "10.1109/TASE.2024.3486070",
     "note": "Online publication: 2024; volume 23 issue year: 2026.",
     "urlLabel": "Paper",
     "firstAuthor": true,
-    "selectedOrder": 3
+    "selectedOrder": 9,
+    "volume": "23",
+    "pages": "3255–3267",
+    "noteZh": "在线发表：2024；第 23 卷正式出版年份：2026。"
   },
   {
     "id": "a-generic-scene-dependent-credibility-evaluation-framework-for-machine-learning-based-transient-stab",
@@ -495,13 +501,16 @@
     ],
     "url": "https://doi.org/10.1109/TNNLS.2025.3552643",
     "selected": true,
-    "source": "https://doi.org/10.1109/TNNLS.2025.3552643",
+    "source": "https://api.crossref.org/works/10.1109/TNNLS.2025.3552643",
     "doi": "10.1109/TNNLS.2025.3552643",
     "urlLabel": "Paper",
     "firstAuthor": true,
-    "selectedOrder": 4,
     "arxivUrl": "https://arxiv.org/abs/2306.09912",
-    "pdfUrl": "https://arxiv.org/pdf/2306.09912"
+    "pdfUrl": "https://arxiv.org/pdf/2306.09912",
+    "selectedOrder": 6,
+    "volume": "36",
+    "issue": "9",
+    "pages": "15580–15600"
   },
   {
     "id": "a-multi-task-learning-based-approach-for-power-system-short-term-voltage-stability-assessment-with-m",
@@ -772,11 +781,16 @@
       "energy"
     ],
     "url": "https://doi.org/10.1109/JSAC.2025.3574588",
-    "selected": false,
-    "source": "https://doi.org/10.1109/JSAC.2025.3574588",
+    "selected": true,
+    "source": "https://api.crossref.org/works/10.1109/JSAC.2025.3574588",
     "doi": "10.1109/JSAC.2025.3574588",
     "urlLabel": "Paper",
-    "firstAuthor": true
+    "firstAuthor": true,
+    "selectedOrder": 2,
+    "volume": "43",
+    "issue": "9",
+    "pages": "3200–3213",
+    "thumbnailStatus": "awaiting-author-figure"
   },
   {
     "id": "ten-challenging-problems-in-federated-foundation-models",
@@ -811,12 +825,11 @@
       "trustworthy"
     ],
     "url": "https://doi.org/10.1109/JAS.2023.124053",
-    "selected": true,
+    "selected": false,
     "source": "https://www.ieee-jas.com/article/doi/10.1109/JAS.2023.124053",
     "doi": "10.1109/JAS.2023.124053",
     "urlLabel": "Paper",
-    "firstAuthor": true,
-    "selectedOrder": 5
+    "firstAuthor": true
   },
   {
     "id": "qfdsa-a-quantum-secured-federated-learning-system-for-smart-grid-dynamic-security-assessment",
@@ -833,12 +846,11 @@
       "trustworthy"
     ],
     "url": "https://doi.org/10.1109/JIOT.2023.3321793",
-    "selected": true,
+    "selected": false,
     "source": "https://doi.org/10.1109/JIOT.2023.3321793",
     "doi": "10.1109/JIOT.2023.3321793",
     "urlLabel": "Paper",
-    "firstAuthor": true,
-    "selectedOrder": 6
+    "firstAuthor": true
   },
   {
     "id": "secfedsa-a-secure-differential-privacy-based-federated-learning-approach-for-smart-cyber-physical-gr",
@@ -854,12 +866,11 @@
       "trustworthy"
     ],
     "url": "https://doi.org/10.1109/JIOT.2023.3308170",
-    "selected": true,
+    "selected": false,
     "source": "https://doi.org/10.1109/JIOT.2023.3308170",
     "doi": "10.1109/JIOT.2023.3308170",
     "urlLabel": "Paper",
-    "firstAuthor": true,
-    "selectedOrder": 7
+    "firstAuthor": true
   },
   {
     "id": "understanding-discrepancy-of-power-system-dynamic-security-assessment-with-unknown-faults-a-reliable",
@@ -873,7 +884,7 @@
       "energy"
     ],
     "url": "https://www.sciopen.com/article/10.17775/CSEEJPES.2023.00230",
-    "selected": true,
+    "selected": false,
     "source": "https://www.sciopen.com/article/10.17775/CSEEJPES.2023.00230",
     "urlLabel": "Paper",
     "firstAuthor": true,
@@ -881,8 +892,7 @@
     "volume": "10",
     "issue": "1",
     "pages": "427–431",
-    "pdfUrl": "https://www.sciopen.com/local/article_pdf/10.17775/CSEEJPES.2023.00230.pdf",
-    "selectedOrder": 8
+    "pdfUrl": "https://www.sciopen.com/local/article_pdf/10.17775/CSEEJPES.2023.00230.pdf"
   },
   {
     "id": "domain-adaptive-clustered-federated-transfer-learning-for-ev-charging-demand-forecasting",
@@ -935,11 +945,16 @@
       "trustworthy"
     ],
     "url": "https://doi.org/10.1109/JSTSP.2024.3485878",
-    "selected": false,
-    "source": "https://doi.org/10.1109/JSTSP.2024.3485878",
+    "selected": true,
+    "source": "https://api.crossref.org/works/10.1109/JSTSP.2024.3485878",
     "doi": "10.1109/JSTSP.2024.3485878",
     "urlLabel": "Paper",
-    "firstAuthor": true
+    "firstAuthor": true,
+    "selectedOrder": 4,
+    "volume": "18",
+    "issue": "5",
+    "pages": "964–978",
+    "thumbnailStatus": "awaiting-author-figure"
   },
   {
     "id": "fairness-aware-multi-server-federated-learning-task-delegation-over-wireless-networks",
@@ -1433,23 +1448,28 @@
   },
   {
     "id": "vulnerability-analysis-robustness-verification-and-mitigation-strategy-of-machine-learning-based-pow",
-    "title": "Vulnerability Analysis, Robustness Verification and Mitigation Strategy of Machine Learning-based Power Systems Stability Assessment Models under Adversarial Examples",
-    "authors": "Chao Ren, X. Du, Y. Xu, Q. Song, Y. Liu and R. Tan",
+    "title": "Vulnerability Analysis, Robustness Verification, and Mitigation Strategy for Machine Learning-Based Power System Stability Assessment Model Under Adversarial Examples",
+    "authors": "Chao Ren, Xiaoning Du, Yan Xu, Qun Song, Yang Liu, Rui Tan",
     "venue": "IEEE Transactions on Smart Grid",
     "shortVenue": "TSG",
-    "year": 2021,
+    "year": 2022,
     "type": "journal",
     "topics": [
       "energy",
       "trustworthy"
     ],
-    "url": "https://scholar.google.com/scholar?q=Vulnerability%20Analysis%2C%20Robustness%20Verification%20and%20Mitigation%20Strategy%20of%20Machine%20Learning-based%20Power%20Systems%20Stability%20Assessment%20Models%20under%20Adversarial%20Examples",
-    "selected": false,
-    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "note": "Acceptance date reported by the original homepage: Oct. 2021. Final issue year has not been independently verified.",
-    "yearBasis": "acceptance",
-    "urlLabel": "Scholar search",
-    "firstAuthor": true
+    "url": "https://doi.org/10.1109/TSG.2021.3133604",
+    "selected": true,
+    "source": "https://api.crossref.org/works/10.1109/TSG.2021.3133604",
+    "urlLabel": "Paper",
+    "firstAuthor": true,
+    "selectedOrder": 8,
+    "doi": "10.1109/TSG.2021.3133604",
+    "volume": "13",
+    "issue": "2",
+    "pages": "1622–1632",
+    "note": "Online publication: 2021; volume 13 issue year: 2022.",
+    "noteZh": "在线发表：2021；第 13 卷正式出版年份：2022。"
   },
   {
     "id": "a-hierarchical-data-driven-method-for-event-based-load-shedding-against-fault-induced-delayed-voltag",
@@ -1521,8 +1541,8 @@
   },
   {
     "id": "a-fully-data-driven-method-based-on-generative-adversarial-networks-for-power-system-dynamic-securit",
-    "title": "A Fully Data-Driven Method based on Generative Adversarial Networks for Power System Dynamic Security Assessment with Missing Data",
-    "authors": "Chao Ren, Y. Xu",
+    "title": "A Fully Data-Driven Method Based on Generative Adversarial Networks for Power System Dynamic Security Assessment With Missing Data",
+    "authors": "Chao Ren, Yan Xu",
     "venue": "IEEE Transactions on Power Systems",
     "shortVenue": "TPWRS",
     "year": 2019,
@@ -1531,11 +1551,16 @@
       "energy",
       "trustworthy"
     ],
-    "url": "https://scholar.google.com/scholar?q=A%20Fully%20Data-Driven%20Method%20based%20on%20Generative%20Adversarial%20Networks%20for%20Power%20System%20Dynamic%20Security%20Assessment%20with%20Missing%20Data",
-    "selected": false,
-    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search",
-    "firstAuthor": true
+    "url": "https://doi.org/10.1109/TPWRS.2019.2922671",
+    "selected": true,
+    "source": "https://api.crossref.org/works/10.1109/TPWRS.2019.2922671",
+    "urlLabel": "Paper",
+    "firstAuthor": true,
+    "selectedOrder": 5,
+    "doi": "10.1109/TPWRS.2019.2922671",
+    "volume": "34",
+    "issue": "6",
+    "pages": "5044–5052"
   },
   {
     "id": "a-hybrid-data-driven-method-for-online-power-system-dynamic-security-assessment-with-incomplete-pmu-",
@@ -1557,19 +1582,26 @@
   {
     "id": "a-hybrid-randomized-learning-system-for-temporal-adaptive-voltage-stability-assessment-of-power-syst",
     "title": "A Hybrid Randomized Learning System for Temporal-Adaptive Voltage Stability Assessment of Power Systems",
-    "authors": "Chao Ren, Y. Xu, Y. Zhang, and R. Zhang",
+    "authors": "Chao Ren, Yan Xu, Yuchen Zhang, Rui Zhang",
     "venue": "IEEE Transactions on Industrial Informatics",
     "shortVenue": "TII",
-    "year": 2019,
+    "year": 2020,
     "type": "journal",
     "topics": [
       "energy"
     ],
-    "url": "https://scholar.google.com/scholar?q=A%20Hybrid%20Randomized%20Learning%20System%20for%20Temporal-Adaptive%20Voltage%20Stability%20Assessment%20of%20Power%20Systems",
-    "selected": false,
-    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search",
-    "firstAuthor": true
+    "url": "https://doi.org/10.1109/TII.2019.2940098",
+    "selected": true,
+    "source": "https://api.crossref.org/works/10.1109/TII.2019.2940098",
+    "urlLabel": "Paper",
+    "firstAuthor": true,
+    "selectedOrder": 10,
+    "doi": "10.1109/TII.2019.2940098",
+    "volume": "16",
+    "issue": "6",
+    "pages": "3672–3684",
+    "note": "Online publication: 2019; volume 16 issue year: 2020.",
+    "noteZh": "在线发表：2019；第 16 卷正式出版年份：2020。"
   },
   {
     "id": "knowledge-acquisition-of-online-static-voltage-stability-margin-assessment-based-on-random-forest-al",
@@ -1590,20 +1622,27 @@
   },
   {
     "id": "transfer-learning-based-power-system-online-dynamic-security-assessment-using-one-model-to-assess-ma",
-    "title": "Transfer Learning-based Power System Online Dynamic Security Assessment: Using One Model to Assess Many Unlearned Faults",
-    "authors": "Chao Ren, and Y. Xu",
+    "title": "Transfer Learning-Based Power System Online Dynamic Security Assessment: Using One Model to Assess Many Unlearned Faults",
+    "authors": "Chao Ren, Yan Xu",
     "venue": "IEEE Transactions on Power Systems",
     "shortVenue": "TPWRS",
-    "year": 2019,
+    "year": 2020,
     "type": "journal",
     "topics": [
       "energy"
     ],
-    "url": "https://scholar.google.com/scholar?q=Transfer%20Learning-based%20Power%20System%20Online%20Dynamic%20Security%20Assessment%3A%20Using%20One%20Model%20to%20Assess%20Many%20Unlearned%20Faults",
-    "selected": false,
-    "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
-    "urlLabel": "Scholar search",
-    "firstAuthor": true
+    "url": "https://doi.org/10.1109/TPWRS.2019.2947781",
+    "selected": true,
+    "source": "https://www.ntu.edu.sg/csie/research-capabilities/publications",
+    "urlLabel": "Paper",
+    "firstAuthor": true,
+    "selectedOrder": 7,
+    "doi": "10.1109/TPWRS.2019.2947781",
+    "volume": "35",
+    "issue": "1",
+    "pages": "821–824",
+    "note": "Online publication: 2019; volume 35 issue year: 2020.",
+    "noteZh": "在线发表：2019；第 35 卷正式出版年份：2020。"
   },
   {
     "id": "a-multiple-randomized-learning-based-ensemble-model-for-power-system-dynamic-security-assessment",

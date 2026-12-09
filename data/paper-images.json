@@ -68,5 +68,37 @@
     "sourceUrl": "https://doi.org/10.1109/JIOT.2023.3321793",
     "figure": "Fig. 1",
     "credit": "Chao Ren et al., IEEE Internet of Things Journal (2024), Fig. 1. © IEEE. Extracted from the original article in a public document preview."
+  },
+  "a-fully-data-driven-method-based-on-generative-adversarial-networks-for-power-system-dynamic-securit": {
+    "altEn": "Generative adversarial learning framework for dynamic security assessment with missing data",
+    "altZh": "面向缺失数据的生成对抗学习动态安全评估框架",
+    "sourceUrl": "https://eexuyan.github.io/soda/resource/2%20Data-analytics%20for%20smart%20grid-full_watermark.pdf#page=10",
+    "figure": "Method framework, author research presentation, slide 10",
+    "credit": "Research figure for Chao Ren and Yan Xu’s TPWRS paper, reproduced from Yan Xu’s publicly available presentation, slide 10. Original watermark retained.",
+    "path": "assets/papers/gan-missing-data.webp"
+  },
+  "transfer-learning-based-power-system-online-dynamic-security-assessment-using-one-model-to-assess-ma": {
+    "altEn": "Transfer learning framework for assessing previously unlearned power-system faults",
+    "altZh": "面向未学习故障的电力系统迁移学习评估框架",
+    "sourceUrl": "https://eexuyan.github.io/soda/resource/2%20Transfer%20Learning%20for%20Smart%20Grid_watermark.pdf#page=10",
+    "figure": "Method framework, author research presentation, slide 10",
+    "credit": "Research figure for Chao Ren and Yan Xu’s TPWRS paper, reproduced from Yan Xu’s publicly available presentation, slide 10. Original watermark retained.",
+    "path": "assets/papers/transfer-unlearned-faults.webp"
+  },
+  "vulnerability-analysis-robustness-verification-and-mitigation-strategy-of-machine-learning-based-pow": {
+    "altEn": "Adversarial mitigation framework under white-box and black-box scenarios",
+    "altZh": "白盒与黑盒场景下的对抗样本缓解框架",
+    "sourceUrl": "https://eexuyan.github.io/soda/resource/2%20Vulnerability%20analysis%20of%20data-driven%20stability%20assessment%20model-2022-02-06_watermark.pdf#page=15",
+    "figure": "Mitigation framework, author research presentation, slide 15",
+    "credit": "Research figure for Chao Ren et al.’s TSG paper, reproduced from Yan Xu’s publicly available presentation, slide 15.",
+    "path": "assets/papers/adversarial-stability.webp"
+  },
+  "a-hybrid-randomized-learning-system-for-temporal-adaptive-voltage-stability-assessment-of-power-syst": {
+    "altEn": "Hybrid randomized learning framework for temporal-adaptive voltage stability assessment",
+    "altZh": "时序自适应电压稳定性评估的混合随机学习框架",
+    "sourceUrl": "https://eexuyan.github.io/soda/resource/Data-driven%20analytics%20for%20power%20system%20stability-1911.pdf#page=14",
+    "figure": "Method framework, author research presentation, slide 14",
+    "credit": "Research figure for Chao Ren et al.’s TII paper, reproduced from Yan Xu’s publicly available presentation, slide 14. Original watermarks retained.",
+    "path": "assets/papers/hybrid-temporal-adaptive.webp"
   }
 }
