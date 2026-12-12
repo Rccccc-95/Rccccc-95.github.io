@@ -154,3 +154,99 @@ window.addEventListener('afterprint', () => {
   for (const item of printDetails) item.open = false;
   printDetails = [];
 });
+
+// The record, including its date or description, is the hover target.
+// Native <details> keeps touch, keyboard and no-script navigation available.
+const timelines = [...document.querySelectorAll('.timeline-entry')];
+const timelineToggle = document.querySelector('.timeline-toggle');
+const previews = new Set();
+function updateTimelineToggle() {
+  if (!timelineToggle) return;
+  const expanded = timelines.every(item => item.open && !previews.has(item));
+  timelineToggle.textContent = expanded ? timelineToggle.dataset.collapse : timelineToggle.dataset.expand;
+  timelineToggle.hidden = false;
+}
+timelineToggle?.addEventListener('click', () => {
+  const openAll = !timelines.every(item => item.open && !previews.has(item));
+  for (const item of timelines) {
+    previews.delete(item);
+    item.open = openAll;
+  }
+  updateTimelineToggle();
+});
+updateTimelineToggle();
+
+function enablePreview(item) {
+  const summary = item.querySelector('summary');
+  const region = item.closest('.timeline li, .service-group, .pub-visual') || item;
+  let openTimer, closeTimer;
+  let inside = false;
+  let dismissed = false;
+  let leaveY = 0;
+
+  function closePreview() {
+    if (!previews.has(item) || inside || item.matches(':focus-within')) return;
+    previews.delete(item);
+    // Keep the next row under the cursor when a long list above it closes.
+    const bottom = region.getBoundingClientRect().bottom;
+    item.open = false;
+    if (bottom <= leaveY + 1) {
+      const offset = region.getBoundingClientRect().bottom - bottom;
+      if (offset) window.scrollBy({top: offset, behavior: 'instant'});
+    }
+  }
+  region.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse' || event.buttons) return;
+    inside = true;
+    clearTimeout(closeTimer);
+  });
+  // Wait for a real mouse movement. Scrolling past rows under a stationary
+  // cursor must not trigger a cascade of expanding and collapsing lists.
+  region.addEventListener('pointermove', event => {
+    if (dismissed || !inside || item.open || openTimer || event.buttons || event.pointerType !== 'mouse') return;
+    if (event.target.closest('.mentors a')) return;
+    openTimer = setTimeout(() => {
+      openTimer = null;
+      if (!inside || item.open || !region.matches(':hover')) return;
+      previews.add(item);
+      item.open = true;
+    }, 180);
+  });
+  region.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    inside = false;
+    dismissed = false;
+    leaveY = event.clientY;
+    clearTimeout(openTimer);
+    openTimer = null;
+    closeTimer = setTimeout(closePreview, 150);
+  });
+  item.addEventListener('focusout', () => setTimeout(closePreview, 0));
+  summary.addEventListener('click', event => {
+    clearTimeout(openTimer);
+    openTimer = null;
+    if (previews.delete(item)) {
+      // A click on a preview keeps it visible after the pointer leaves.
+      event.preventDefault();
+      updateTimelineToggle();
+    }
+  });
+  item.addEventListener('toggle', () => {
+    if (!item.open) {
+      previews.delete(item);
+      dismissed = inside;
+    }
+    if (item.classList.contains('timeline-entry')) updateTimelineToggle();
+  });
+}
+document.querySelectorAll('main details').forEach(enablePreview);
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const focused = event.target.closest('details[open]');
+  if (focused) {
+    focused.querySelector('summary').focus({preventScroll: true});
+    focused.open = false;
+  }
+  for (const item of previews) item.open = false;
+  previews.clear();
+});

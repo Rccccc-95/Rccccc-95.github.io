@@ -31,11 +31,11 @@ python3 -m http.server 8000 --directory _site
 - `data/selected-paper-notes.json` contains short English and Chinese research notes keyed by publication ID. Keep them in sync with the selected articles.
 - `data/paper-images.json`: Paper and author-presentation figure thumbnails, bilingual alt text, precise source identifiers, and credit links for homepage selected papers. Full publication lists remain compact.
 - `assets/brand-mark.png`: CR monogram with an orbital motif.
-- `assets/observation.svg` is an original schematic of satellite observation over synthetic terrain. It represents no specific location or measured data.
-- `assets/fonts/` contains Lora for English headings, Lato for body text and local Noto Sans CJK subsets for Chinese. License texts accompany the fonts.
+- `assets/observation.svg` is the previous design’s unused illustration of satellite observation over synthetic terrain.
+- `assets/fonts/` includes the Noto Sans CJK subsets used by the profile. The English layout uses system fonts.
 - `assets/portrait.jpg`: Portrait from the current UCAS profile.
 - `assets/site.css`: Layout and typography.
-- `assets/site.js`: Optional enhancements for navigation, publication filters, citation copying and print layouts.
+- `assets/site.js`: Optional enhancements for navigation, publication filters, citation copying and print layouts. A short mouse hover previews record details, service lists, paper notes, metrics and citations. Click an open preview to keep it visible. Native controls also support keyboard and touch input.
 - `scripts/build.py`: HTML, BibTeX, metadata, sitemap, and legacy URL generation.
 
 中文内容在 `data/profile.json` 的 `zh` 部分，英文内容在 `en` 部分。论文只需维护一份 `data/publications.json`，两种语言同步生成。更新后提交到 `main`，Actions 将重新构建并发布。

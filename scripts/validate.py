@@ -276,6 +276,8 @@ def main():
                     f'{path}: new logo image missing')
             if language == 'en':
                 require('Research Professor' not in doc.source, f'{path}: obsolete English job title remains')
+            require(any(tag == 'aside' and 'profile' in a.get('class', '').split() for tag, a in doc.tags),
+                    f'{path}: missing profile sidebar')
             institution = next((i for i, (_, a) in enumerate(doc.tags) if 'profile-affiliation' in a.get('class', '').split()), None)
             laboratory = next((i for i, (_, a) in enumerate(doc.tags) if 'profile-lab' in a.get('class', '').split()), None)
             require(institution is not None and laboratory == institution + 1,
@@ -304,12 +306,18 @@ def main():
                         f'{path}: rendered representative paper order differs from the requested selection')
                 language_profile = profile['zh' if language == 'zh-CN' else 'en']
                 section_text = {key: normalized(' '.join(parts)) for key, parts in doc.section_texts.items()}
+                for paragraph in language_profile['bio']:
+                    require(normalized(paragraph) in section_text.get('about', ''), f'{path}: incomplete biography')
+                for update in language_profile['news']:
+                    require(normalized(update['text']) in section_text.get('news', ''), f'{path}: missing news item')
                 for paper in selected:
                     note = paper_notes.get(paper['id'], {}).get('zh' if language == 'zh-CN' else 'en', '')
                     require(bool(note.strip()) and normalized(note) in section_text.get('publications', ''),
                             f'{path}: missing research note for {paper["id"]}')
                 for key in ('experience', 'education'):
                     for entry in language_profile[key]:
+                        for field in ('period', 'institution', 'detail'):
+                            require(normalized(entry[field]) in section_text.get(key, ''), f'{path}: missing {key} {field}')
                         for mentor in entry.get('mentors', []):
                             require(mentor in section_text.get(key, ''),
                                     f'{path}: {mentor} is missing from the {key} section')
