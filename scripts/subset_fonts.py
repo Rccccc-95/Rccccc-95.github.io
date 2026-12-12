@@ -6,7 +6,7 @@ from pathlib import Path
 from fontTools.ttLib import TTFont, TTCollection
 from fontTools import subset
 ROOT = Path(__file__).resolve().parents[1]
-text = ''.join(path.read_text() for path in [ROOT/'scripts/build.py', *sorted((ROOT/'data').glob('*.json'))] if 'unverified' not in path.name)
+text = ''.join(path.read_text() for path in [ROOT/'scripts/build.py', ROOT/'assets/site.js', *sorted((ROOT/'data').glob('*.json'))] if 'unverified' not in path.name)
 chars = {ord(c) for c in text if ord(c) >= 0x2000}
 for weight in ['Regular', 'Bold']:
     source = Path(f'/usr/share/fonts/opentype/noto/NotoSansCJK-{weight}.ttc')

@@ -1,6 +1,6 @@
 # Chao Ren · 任超 — Academic homepage
 
-A bilingual, accessible static academic website. English is the default; Chinese is under `/zh/`. The site includes a searchable bibliography, topic/year/type filters, individual and complete BibTeX downloads, responsive navigation, and printable pages. Content is rendered as HTML and remains readable without JavaScript. There are no runtime dependencies, third-party trackers, remotely hosted fonts, or client-side data requests.
+A bilingual, accessible static academic website. English is the default. Chinese is under `/zh/`. The site includes a searchable bibliography, topic/year/type filters, individual and complete BibTeX downloads, responsive navigation, and printable pages. Content is rendered as HTML and remains readable without JavaScript. Fonts, styles, publication data and figures are served locally. Each content page requests one remote image for the visitor map described below.
 
 ## Publish on GitHub Pages
 
@@ -28,12 +28,14 @@ python3 -m http.server 8000 --directory _site
 
 - `data/profile.json`: English and Chinese biography, research themes/contributions, public project summaries, career and education with mentors, awards, detailed academic service and teaching, recruitment, and news. Service groups use `items`; timeline entries use `mentors` and `mentorLabel`. Only public academic information is included.
 - `data/publications.json`: One shared bibliography for both languages. Edit titles, authors, venue, year, DOI, URL, and topic tags here. `selected: true` includes a paper on the homepage; `selectedOrder` sets its position. The current selection has nine first-author papers plus the co-first-authored Nature Reviews Electrical Engineering review.
+- `data/selected-paper-notes.json` contains short English and Chinese research notes keyed by publication ID. Keep them in sync with the selected articles.
 - `data/paper-images.json`: Paper and author-presentation figure thumbnails, bilingual alt text, precise source identifiers, and credit links for homepage selected papers. Full publication lists remain compact.
 - `assets/brand-mark.png`: CR monogram with an orbital motif.
-- `assets/fonts/`: Locally hosted Noto Sans CJK subsets, ensuring sans-serif Chinese typography.
+- `assets/observation.svg` is an original schematic of satellite observation over synthetic terrain. It represents no specific location or measured data.
+- `assets/fonts/` contains Lora for English headings, Lato for body text and local Noto Sans CJK subsets for Chinese. License texts accompany the fonts.
 - `assets/portrait.jpg`: Portrait from the current UCAS profile.
 - `assets/site.css`: Layout and typography.
-- `assets/site.js`: Optional progressive enhancement for navigation and publication filters.
+- `assets/site.js`: Optional enhancements for navigation, publication filters, citation copying and print layouts.
 - `scripts/build.py`: HTML, BibTeX, metadata, sitemap, and legacy URL generation.
 
 中文内容在 `data/profile.json` 的 `zh` 部分，英文内容在 `en` 部分。论文只需维护一份 `data/publications.json`，两种语言同步生成。更新后提交到 `main`，Actions 将重新构建并发布。

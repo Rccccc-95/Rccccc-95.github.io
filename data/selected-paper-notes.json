@@ -1,0 +1,42 @@
+{
+  "advances-and-open-challenges-in-federated-foundation-models": {
+    "en": "This survey examines computation and communication costs, data privacy and ways to assess each participant’s contribution to federated foundation models.",
+    "zh": "综述联邦大模型训练中的计算与通信开销、数据隐私和参与方贡献评估方法。"
+  },
+  "qfeval-quantum-federated-ensembled-variational-adaptive-learning-for-dynamic-security-assessment-in-": {
+    "en": "QFEVAL combines ensembles of adaptive quantum circuits with classical neural networks trained across multiple grid nodes.",
+    "zh": "在电网各节点联合训练由多组自适应量子电路和经典神经网络构成的混合模型。"
+  },
+  "quantum-computing-for-smart-grid": {
+    "en": "This review examines where quantum methods could complement classical simulation and optimization in power converters and electricity grids.",
+    "zh": "从电力电子变换器和电网两个层面，讨论量子方法在传统仿真与优化中的适用范围。"
+  },
+  "an-interpretable-deep-learning-method-for-power-system-transient-stability-assessment-via-tree-regul": {
+    "en": "The model uses average decision tree path length as a training penalty to make stability predictions easier to interpret.",
+    "zh": "以决策树的平均路径长度作为训练惩罚项，用树形规则解释暂态稳定性判断。"
+  },
+  "a-fully-data-driven-method-based-on-generative-adversarial-networks-for-power-system-dynamic-securit": {
+    "en": "A generative adversarial network reconstructs missing phasor measurements for pre-fault assessment without relying on a model of the grid topology.",
+    "zh": "利用生成对抗网络补全缺失的相量测量数据，在不依赖电网拓扑模型的条件下开展故障前评估。"
+  },
+  "toward-quantum-federated-learning": {
+    "en": "The survey distinguishes quantum techniques for making federated learning more efficient from those designed to secure the training process.",
+    "zh": "这篇综述从训练效率与安全性两个角度梳理量子技术在联邦学习中的应用。"
+  },
+  "transfer-learning-based-power-system-online-dynamic-security-assessment-using-one-model-to-assess-ma": {
+    "en": "The method adapts a model trained on one fault by aligning data distributions across related fault scenarios.",
+    "zh": "通过对齐不同故障场景的数据分布，将单一故障下训练的模型迁移到其他相关场景。"
+  },
+  "vulnerability-analysis-robustness-verification-and-mitigation-strategy-of-machine-learning-based-pow": {
+    "en": "The study measures how small changes in input data affect predictions of short-term voltage stability and evaluates adversarial training.",
+    "zh": "考察输入数据的微小变化对短期电压稳定性判断的影响，并评估对抗训练的作用。"
+  },
+  "enhancing-dynamic-security-assessment-in-smart-grids-through-quantum-federated-learning": {
+    "en": "Simulations on 39-bus and 200-bus grids compare prediction accuracy and the number of model parameters exchanged per training round.",
+    "zh": "在 39 节点和 200 节点电网仿真中，比较预测精度和每轮训练传输的模型参数量。"
+  },
+  "a-hybrid-randomized-learning-system-for-temporal-adaptive-voltage-stability-assessment-of-power-syst": {
+    "en": "The method combines two randomized learning algorithms and adjusts decision timing to balance speed and accuracy after a fault.",
+    "zh": "集成两种随机学习算法，调整故障后的判断时机，以权衡电压稳定性评估的速度与精度。"
+  }
+}

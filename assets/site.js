@@ -83,3 +83,74 @@ if (search) {
   });
   filter(false);
 }
+
+// Native details keep every record reachable even without JavaScript.
+const zhPage = document.documentElement.lang === 'zh-CN';
+const sectionLinks = [...document.querySelectorAll('.header-nav a[href^="#"]')];
+if (sectionLinks.length) {
+  const publicationLink = navigation.querySelector('a[href="publications.html"]');
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const groups = {about: 'about', research: 'research', experience: 'experience',
+    education: 'experience', news: 'experience', publications: 'publications',
+    projects: 'research', awards: 'experience', teaching: 'service', service: 'service', contact: 'contact'};
+  let active;
+  const updateNav = () => {
+    const previous = active;
+    active = 'about';
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= 130) active = groups[section.id] || active;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = 'contact';
+    if (active === previous) return;
+    [...sectionLinks, publicationLink].filter(Boolean).forEach(link => {
+      if (link.hash === '#' + active || (link === publicationLink && active === 'publications')) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+  updateNav();
+  window.addEventListener('scroll', updateNav, {passive:true});
+  window.addEventListener('resize', updateNav);
+}
+function syncSection() {
+  const id = location.hash.slice(1);
+  const target = document.getElementById(id);
+  if (target?.matches('details')) target.open = true;
+  document.querySelectorAll('.language a').forEach(link => {
+    link.hash = target ? location.hash : '';
+  });
+}
+syncSection();
+window.addEventListener('hashchange', syncSection);
+document.addEventListener('click', event => {
+  if (navigation?.classList.contains('open') && !event.target.closest('.site-header')) {
+    navigation.classList.remove('open');
+    menuButton.setAttribute('aria-expanded','false');
+  }
+});
+if (navigator.clipboard?.writeText) {
+  for (const button of document.querySelectorAll('.copy-citation')) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const content = button.closest('.citation-body');
+      const message = content.querySelector('.copy-feedback');
+      try {
+        await navigator.clipboard.writeText(content.querySelector('pre').textContent);
+        message.textContent = zhPage ? '已复制' : 'Copied';
+      } catch {
+        message.textContent = zhPage ? '请手动选择并复制引文。' : 'Select the citation text to copy it.';
+      }
+    });
+  }
+}
+let printDetails = [];
+window.addEventListener('beforeprint', () => {
+  printDetails = [...document.querySelectorAll('main details:not([open]):not(.citation-box):not(.metric-details)')];
+  for (const item of printDetails) item.open = true;
+});
+window.addEventListener('afterprint', () => {
+  for (const item of printDetails) item.open = false;
+  printDetails = [];
+});

@@ -183,6 +183,9 @@ def main():
             require(' and and ' not in bib, f'{name}: duplicate author separators')
     selected = sorted((p for p in publications if p['selected']), key=lambda p: p.get('selectedOrder', 99))
     selected_count = len(selected)
+    paper_notes = json.loads((ROOT / 'data/selected-paper-notes.json').read_text())
+    require(set(paper_notes) == {p['id'] for p in selected}, 'Research notes must match the selected bibliography.')
+    visitor = json.loads((ROOT / 'data/visitor-map.json').read_text())
     require([p['id'] for p in selected] == REPRESENTATIVE_IDS,
             'Homepage must retain all ten requested representative papers in their specified order.')
     require([p.get('selectedOrder') for p in selected] == list(range(1, len(REPRESENTATIVE_IDS) + 1)),
@@ -276,7 +279,10 @@ def main():
             institution = next((i for i, (_, a) in enumerate(doc.tags) if 'profile-affiliation' in a.get('class', '').split()), None)
             laboratory = next((i for i, (_, a) in enumerate(doc.tags) if 'profile-lab' in a.get('class', '').split()), None)
             require(institution is not None and laboratory == institution + 1,
-                    f'{path}: laboratory must immediately follow the institution in the sidebar')
+                    f'{path}: laboratory must immediately follow the institution')
+            maps = [a for t, a in doc.tags if t == 'img' and a.get('src') == visitor['imageUrl']]
+            require(len(maps) == 1 and maps[0].get('referrerpolicy') == 'origin',
+                    f'{path}: expected one shared visitor map with an origin-only referrer')
             rows = [a for t, a in doc.tags if t == 'li' and 'publication' in a.get('class', '').split()]
             expected = len(publications) if filename == 'publications.html' else selected_count
             require(len(rows) == expected, f'{path}: expected {expected} publication rows, found {len(rows)}')
@@ -298,6 +304,10 @@ def main():
                         f'{path}: rendered representative paper order differs from the requested selection')
                 language_profile = profile['zh' if language == 'zh-CN' else 'en']
                 section_text = {key: normalized(' '.join(parts)) for key, parts in doc.section_texts.items()}
+                for paper in selected:
+                    note = paper_notes.get(paper['id'], {}).get('zh' if language == 'zh-CN' else 'en', '')
+                    require(bool(note.strip()) and normalized(note) in section_text.get('publications', ''),
+                            f'{path}: missing research note for {paper["id"]}')
                 for key in ('experience', 'education'):
                     for entry in language_profile[key]:
                         for mentor in entry.get('mentors', []):
