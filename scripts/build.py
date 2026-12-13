@@ -79,7 +79,7 @@ def journal_metrics_html(paper, lang):
     sources = metric.get('sources', [])
     if sources:
         detail.append('<ul class="metric-sources">' + ''.join(f'<li><a href="{E(s["url"])}">{E(s["label"])}</a></li>' for s in sources) + '</ul>')
-    return f'<details class="pub-metrics metric-details" data-metric-year="{E(year or "")}"><summary>{E(jif_label)} <span aria-hidden="true">·</span> {E(jcr_label)}</summary><div>{"".join(detail)}</div></details>'
+    return f'<details class="pub-metrics metric-details" data-metric-year="{E(year or "")}"><summary aria-describedby="pub-{E(paper["id"])}">{E(jif_label)} <span aria-hidden="true">·</span> {E(jcr_label)}{icon("down")}</summary><div>{"".join(detail)}</div></details>'
 
 def mentor_html(name):
     honors = MENTOR_FELLOWS.get(name, {}).get('honors', [])
@@ -99,23 +99,84 @@ def bibtex(p):
     return '@' + kind + '{ren-' + p['id'] + ',\n' + ',\n'.join('  ' + key + ' = {' + str(value).replace('&', r'\&') + '}' for key, value in fields.items()) + '\n}'
 
 def icon(kind):
-    shapes = {'mail':'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>','scholar':'<path d="m2 9 10-6 10 6-10 6-10-6Z M6 12v6c4 3 8 3 12 0v-6 M22 9v9"/>','globe':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/>','code':'<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/>'}
-    return '<svg viewBox="0 0 24 24" aria-hidden="true">'+shapes[kind]+'</svg>'
+    shapes = {
+        'mail': '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>',
+        'scholar': '<path d="m1 9 11-6 11 6-11 6-11-6Z M5 12v6c4 3 10 3 14 0v-6 M22 9v9"/>',
+        'university': '<path d="M2 9h20L12 3 2 9Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/>',
+        'code': '<path d="m7 6-5 6 5 6M17 6l5 6-5 6m-3-15-4 18"/>',
+        'arrow': '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+        'external': '<path d="M5 19 19 5M7 5h12v12"/>',
+        'down': '<path d="m6 9 6 6 6-6"/>',
+        'cursor': '<path d="M7 7 12 22l3-7 7-3L7 7Zm-3-3L2 2m6 1V1M3 8H1m11-4 2-2M4 12l-2 2"/>',
+        'tap': '<path d="M8 12V6a2 2 0 0 1 4 0v6-2a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7c-4 0-5-2-7-5l-3-5c0-2 2-3 5 0ZM4 7a6 6 0 0 1 12-1"/>',
+        'pin': '<path d="m15 3 6 6-2 2-1-1-5 5v4l-8-8h4l5-5-1-1 2-2ZM9 15l-6 6"/>',
+        'award': '<circle cx="12" cy="8" r="6"/><path d="m8 13-2 9 6-3 6 3-2-9"/>',
+        'book': '<path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1ZM12 5v15"/>',
+        'list': '<path d="M8 5h13M8 12h13M8 19h13M3 5h1m-1 7h1m-1 7h1"/>',
+        'folder': '<path d="M2 19V5h7l3 3h10v11H2ZM2 11h20"/>',
+        'people': '<circle cx="9" cy="8" r="3.7"/><path d="M2 21v-2c0-7 14-7 14 0v2M16 5q6 3 0 6m1 4q5 0 5 5"/>',
+        'learn': '<path d="M2 4h20v13H2ZM12 17v4M7 21h10M6 13l4-4 3 3 5-5"/>',
+        'search': '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+    }
+    return f'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{shapes[kind]}</svg>'
 
-def sidebar(lang, prefix):
+
+def hover_hint(lang):
+    desktop = ('<b>鼠标悬停展开</b>，移开自动收起。点击箭头可固定。' if lang == 'zh'
+               else '<b>Hover for details.</b> Move away to close. Click the arrow to keep open.')
+    touch = '点按带箭头的条目展开或收起。' if lang == 'zh' else 'Tap an arrow to show or hide details.'
+    return (f'<div class="interaction-key"><span class="for-mouse">{icon("cursor")}<span>{desktop}</span></span>'
+            f'<span class="for-touch">{icon("tap")}{touch}</span></div>')
+
+
+def preview_label(lang, label):
+    zh = lang == 'zh'
+    return (f'<span class="closed-label">{E(label)}</span>'
+            f'<span class="preview-label">{icon("pin")}{"点击固定" if zh else "Keep open"}</span>'
+            f'<span class="pinned-label">{"收起" if zh else "Close"}</span>{icon("down")}')
+
+
+RESEARCH_TOPICS = ('aerospace', 'federated', 'foundation')
+
+
+def masthead(lang, archive=False):
+    t = TEXT[lang]
+    name = '任超 <span lang="en">Chao Ren</span>' if lang == 'zh' else 'Chao Ren <span lang="zh-CN">任超</span>'
+    fields = []
+    for topic, label in zip(RESEARCH_TOPICS, t['eyebrow'].split(' · '), strict=True):
+        description = f'{label}相关论文' if lang == 'zh' else f'{label} publications'
+        fields.append(f'<a href="publications.html?topic={topic}" aria-label="{E(description)}">{E(label)}</a>')
+    return (f'<div class="masthead"><h1>{t["publications"] if archive else name}</h1>'
+            f'<div class="eyebrow">{"".join(fields)}</div></div>')
+
+
+def sidebar(lang, prefix, archive):
     p, t = PROFILE[lang], TEXT[lang]
+    zh = lang == 'zh'
+    identity = '任超 <span>Chao Ren</span>' if zh else 'Chao Ren <span>任超</span>'
+    lab, honor = E(p['lab']), E(p['honor'])
+    if zh:
+        lab = lab.replace('国家级重点实验室（TCAT）', '<span class="lab-term">国家级重点实验室（TCAT）</span>')
+        honor = honor.replace('青年人才', '<wbr>青年人才')
+    page_name = f'<a class="profile-name" href="index.html">{identity}</a>' if archive else ''
     emails = ''.join(f'<a class="email" href="mailto:{E(address)}">{icon("mail")}{E(address)}</a>' for address in EMAILS)
-    return f'''<aside class="profile" aria-label="{'个人信息' if lang=='zh' else 'Profile'}">
-<img class="portrait" src="{prefix}assets/portrait.jpg" alt="Chao Ren / 任超" width="180" height="224" fetchpriority="high">
-<div class="profile-name">{'任超' if lang=='zh' else 'Chao Ren'}</div><div class="profile-chinese">{'Chao Ren' if lang=='zh' else '任超'}</div>
-<p class="profile-role">{E(p['role'])}</p><div class="profile-institution"><p class="profile-affiliation">{E(p['affiliation'])}</p><p class="profile-lab">{E(p['lab'])}</p></div>
-<div class="profile-links">{emails}<a href="{E(SCHOLAR)}">{icon('scholar')}Google Scholar</a><a href="https://people.ucas.ac.cn/~renchao">{icon('globe')}{t['ucas']}</a><a href="https://github.com/Rccccc-95">{icon('code')}GitHub</a></div>
+    links = [('scholar', SCHOLAR, 'Google Scholar'),
+             ('university', 'https://people.ucas.ac.cn/~renchao', t['ucas']),
+             ('code', 'https://github.com/Rccccc-95', 'GitHub')]
+    profiles = ''.join(f'<a href="{E(url)}">{icon(glyph)}{label}{icon("external")}</a>' for glyph, url, label in links)
+    return f'''<aside class="profile" aria-label="{'个人信息' if zh else 'Profile'}">
+<div class="portrait-mat"><img class="portrait" src="{prefix}assets/portrait.jpg" alt="Chao Ren / 任超" width="180" height="224" fetchpriority="high"></div>
+<div class="profile-text">{page_name}<p class="profile-role">{E(p['role'])}</p>
+<div class="profile-institution"><p class="profile-affiliation">{E(p['affiliation'])}</p><p class="profile-lab">{lab}</p></div>
+<p class="profile-honor">{icon("award")}<span>{honor}</span></p></div>
+<div class="profile-links">{emails}<div class="networks">{profiles}</div></div>
 </aside>'''
+
 
 def citation_html(p, lang):
     prefix = '../' if lang == 'zh' else ''
     copy_label = '复制' if lang == 'zh' else 'Copy'
-    return f'''<details class="citation-box"><summary>BibTeX</summary><div class="citation-body"><pre>{E(bibtex(p))}</pre><div class="citation-actions"><a href="{prefix}assets/bib/{E(p['id'])}.bib" download>{TEXT[lang]['bib']}</a><button type="button" class="copy-citation" hidden>{copy_label}</button><span class="copy-feedback" role="status"></span></div></div></details>'''
+    return f'''<details class="citation-box"><summary aria-describedby="pub-{E(p['id'])}">BibTeX{icon("down")}</summary><div class="citation-body"><pre>{E(bibtex(p))}</pre><div class="citation-actions"><a href="{prefix}assets/bib/{E(p['id'])}.bib" download>{TEXT[lang]['bib']}</a><button type="button" class="copy-citation" hidden>{copy_label}</button><span class="copy-feedback" role="status"></span></div></div></details>'''
 
 
 def paper_html(p, lang, searchable=False):
@@ -143,7 +204,7 @@ def paper_html(p, lang, searchable=False):
     if not searchable and p['id'] in PAPER_IMAGES:
         fig = PAPER_IMAGES[p['id']]
         brief_label = '研究简述' if zh else 'Research note'
-        brief = f'<details class="paper-brief"><summary>{brief_label}</summary><p class="paper-note">{E(PAPER_NOTES[p["id"]][lang])}</p></details>'
+        brief = f'<details class="paper-brief"><summary aria-describedby="pub-{E(p["id"])}">{brief_label}{icon("down")}</summary><p class="paper-note">{E(PAPER_NOTES[p["id"]][lang])}</p></details>'
         alt = fig['altZh'] if lang == 'zh' else fig['altEn']
         thumb = f'<a class="pub-thumbnail" href="{E(fig["sourceUrl"])}" title="{E(fig["credit"])}"><img src="{prefix}{E(fig["path"])}" alt="{E(alt)}" width="160" height="112" loading="lazy" decoding="async"></a>'
     links = f'<a href="{E(p["url"])}">{label}</a>'
@@ -157,21 +218,35 @@ def paper_html(p, lang, searchable=False):
     elif p['type'] == 'preprint':
         author_note = f'<span class="author-role preprint-label">{t["preprint"]}</span>'
     topic_tags = '<div class="pub-topics">'+''.join(f'<span>{E(t["topics"][topic])}</span>' for topic in p['topics'])+'</div>'
+    venue = f'<em>{E(p["venue"])}</em>'
+    if p.get('volume'):
+        venue += f', <strong>{E(p["volume"])}</strong>'
+        if p.get('issue'):
+            venue += f'({E(p["issue"])})'
+    locator = p.get('pages') or p.get('articleNumber')
+    if locator:
+        venue += f', {E(locator)}'
     cls = 'publication' if searchable else 'publication featured-publication'
-    return f'''<li class="{cls}"{attrs}><div class="pub-visual">{thumb}{meta}{brief}</div><div class="pub-content"><a class="pub-title" href="{E(p['url'])}" lang="en">{E(p['title'])}</a><p class="pub-authors" lang="en">{authors}</p><p class="pub-venue" lang="en"><em>{E(p['venue'])}</em></p>{author_note}{note}{journal_metrics_html(p, lang)}{topic_tags}<div class="pub-links">{links}</div>{citation}</div></li>'''
+    return f'''<li class="{cls}"{attrs}><div class="pub-visual">{thumb}{meta}</div><div class="pub-content"><a class="pub-title" id="pub-{p['id']}" href="{E(p['url'])}" lang="en">{E(p['title'])}</a><p class="pub-authors" lang="en">{authors}</p><p class="pub-venue" lang="en">{venue}</p>{author_note}{note}{topic_tags}<div class="paper-actions"><div class="pub-links">{links}</div>{brief}{citation}{journal_metrics_html(p, lang)}</div></div></li>'''
 
-def timeline(items):
+def timeline(items, lang):
     rows = []
+    detail = preview_label(lang, '详情' if lang == 'zh' else 'Details')
     for item in items:
         mentors = ''
         if item.get('mentors'):
-            mentors = f'<p class="mentors"><span>{E(item["mentorLabel"])}:</span> {"; ".join(mentor_html(name) for name in item["mentors"])}</p>'
+            names = ' · '.join(mentor_html(name) for name in item['mentors'])
+            mentors = f'<p class="mentors"><span>{E(item["mentorLabel"])}</span> {names}</p>'
         position = E(item.get('role', item.get('degree')))
-        rows.append(f'<li><time>{E(item["period"])}</time><div><details class="timeline-entry"><summary><span class="position">{position}</span><span class="institution">{E(item["institution"])}</span></summary><p class="detail">{E(item["detail"])}</p></details>{mentors}</div></li>')
+        key = ("work-" if "role" in item else "study-") + str(len(rows) + 1)
+        rows.append(f'''<li><time>{E(item["period"])}</time><div class="record">
+<h3 class="position" id="{key}">{position}</h3><p class="institution">{E(item["institution"])}</p>{mentors}
+<details class="timeline-entry"><summary aria-describedby="{key}">{detail}</summary><p class="detail">{E(item["detail"])}</p></details></div></li>''')
     return '<ol class="timeline">' + ''.join(rows) + '</ol>'
 
+
 def service_group(group, lang, heading=True):
-    title = f'<h3>{E(group["title"])}</h3>' if heading else ''
+    title = f'<h3 id="group-{E(group["id"])}">{E(group["title"])}</h3>' if heading else ''
     description = f'<p>{E(group["description"])}</p>' if group.get('description') else ''
     items = group.get('items', [])
     rows = []
@@ -182,7 +257,7 @@ def service_group(group, lang, heading=True):
     compact = group.get('id') in {'reviewing', 'program-committees'}
     listing = '<ul class="service-items' + (' compact-service-items' if compact else '') + '">' + ''.join(rows) + '</ul>' if rows else ''
     if heading and items:
-        listing = f'<details class="service-disclosure"><summary>{TEXT[lang]["viewlist"]} <span>({len(items)})</span></summary>{listing}</details>'
+        listing = f'<details class="service-disclosure"><summary aria-describedby="group-{E(group["id"])}">{preview_label(lang, TEXT[lang]["viewlist"] + " (" + str(len(items)) + ")")}</summary>{listing}</details>'
     return f'<article class="service-group" id="service-{E(group.get("id", "other"))}">{title}{description}{listing}</article>'
 
 def projects_html(profile):
@@ -197,20 +272,25 @@ def section(id, title, content, extra=''):
 
 def home(lang):
     p, t = PROFILE[lang], TEXT[lang]
-    name = '任超 <span>Chao Ren</span>' if lang=='zh' else 'Chao Ren <span>任超</span>'
-    opportunity_label = t['opportunity'] + ('：' if lang == 'zh' else '.')
-    content = f'<section class="intro" id="about"><div class="eyebrow">{t["eyebrow"]}</div><h1>{name}</h1><p class="intro-honor">{E(p["honor"])}</p>' + ''.join(f'<p class="lead">{E(b)}</p>' for b in p['bio']) + f'<div class="opportunity-strip"><div><strong>{opportunity_label}</strong> {t["invitation"]} <a href="#contact">{t["learn"]}</a></div></div></section>'
-    content += '<nav class="section-links" aria-label="'+('页面目录' if lang == 'zh' else 'Page sections')+'">'+''.join(f'<a href="#{key}">{t[label]}</a>' for key,label in [('publications','selected'),('projects','projects'),('teaching','teaching'),('service','service')])+'</nav>'
-    expand = '展开全部经历' if lang == 'zh' else 'Expand all entries'
-    collapse = '收起全部经历' if lang == 'zh' else 'Collapse all entries'
+    zh = lang == 'zh'
+    content = f'<section class="intro" id="about">{masthead(lang)}'
+    content += f'<div class="intro-head"><h2>{"个人简介" if zh else "Biography"}</h2></div>'
+    content += ''.join(f'<p class="lead">{E(b)}</p>' for b in p['bio'])
+    content += f'''<div class="opportunity-strip">{icon("scholar")}<div><strong>{t["opportunity"]}</strong> <span>{t["invitation"]}</span></div><a href="#contact">{t["learn"]}{icon("arrow")}</a></div></section>'''
+    sections = [('publications','selected','book'),('projects','projects','folder'),('teaching','teaching','learn'),('service','service','people')]
+    content += '<nav class="section-links" aria-label="'+('页面目录' if zh else 'Page sections')+'">'+''.join(f'<a href="#{key}">{icon(symbol)}{t[label]}</a>' for key, label, symbol in sections)+'</nav>'
+    expand = '展开全部经历' if zh else 'Expand all entries'
+    collapse = '收起全部经历' if zh else 'Collapse all entries'
     toggle = f'<button hidden type="button" class="timeline-toggle" data-expand="{expand}" data-collapse="{collapse}" aria-controls="experience education">{expand}</button>'
-    content += section('experience',t['work'],timeline(p['experience']),toggle)
-    content += section('education',t['education'],timeline(p['education']))
+    content += section('experience',t['work'],hover_hint(lang) + timeline(p['experience'],lang),toggle)
+    content += section('education',t['education'],hover_hint(lang) + timeline(p['education'],lang))
+
+
     news = '<ul class="news-list">' + ''.join(f'<li><time>{E(n["date"])}</time><div>'+ (f'<a href="{E(n["url"])}">{E(n["text"])}</a>' if n.get('url') else E(n['text'])) + '</div></li>' for n in p['news']) + '</ul>'
     content += section('news',t['news'],news)
     related = '相关论文' if lang == 'zh' else 'Related papers'
     cards = []
-    for area, topic in zip(p['research'], ('aerospace', 'federated', 'foundation'), strict=True):
+    for area, topic in zip(p['research'], RESEARCH_TOPICS, strict=True):
         tags = ''.join(f'<span class="tag">{E(tag)}</span>' for tag in area['tags'])
         cards.append(f'<article class="research-item"><h3>{E(area["title"])}</h3><p>{E(area["description"])}</p><div class="tags">{tags}</div><a class="topic-link" href="publications.html?topic={topic}" aria-label="{E(area["title"])} · {related}">{related}</a></article>')
     research = '<div class="research-grid">' + ''.join(cards) + '</div>'
@@ -224,7 +304,7 @@ def home(lang):
         application = p['applications']
         research += f'<div class="applications"><h3>{E(application["title"])}</h3><p>{E(application["description"])}</p><div class="tags">'+''.join(f'<span class="tag">{E(area)}</span>' for area in application['areas'])+'</div></div>'
     content += section('research',t['research'],research)
-    content += section('publications',t['selected'],metrics_note(lang)+'<ul class="publication-list">'+''.join(paper_html(p,lang) for p in sorted((p for p in PAPERS if p['selected']), key=lambda p: p.get('selectedOrder', 99)))+'</ul>',f'<a href="publications.html">{t["all"]}</a>')
+    content += section('publications',t['selected'],hover_hint(lang) + metrics_note(lang)+'<ul class="publication-list">'+''.join(paper_html(p,lang) for p in sorted((p for p in PAPERS if p['selected']), key=lambda p: p.get('selectedOrder', 99)))+'</ul>',f'<a href="publications.html">{t["all"]}</a>')
     if p.get('projects'):
         content += section('projects',t['projects'],projects_html(p))
     awards = '<ul class="award-list">'+''.join(f'<li><time>{E(a["year"])}</time><div><strong>{E(a["title"])}</strong><p>{E(a["detail"])}</p></div></li>' for a in p['awards'])+'</ul>'
@@ -232,7 +312,7 @@ def home(lang):
     teaching_groups = [group for group in p['service'] if group.get('id') == 'teaching']
     if teaching_groups:
         content += section('teaching',t['teaching'],'<div class="service-list teaching-list">'+''.join(service_group(group,lang,group.get('id') != 'teaching') for group in teaching_groups)+'</div>')
-    content += section('service',t['service'],'<div class="service-list">'+''.join(service_group(group,lang) for group in p['service'] if group not in teaching_groups)+'</div>')
+    content += section('service',t['service'],hover_hint(lang) + '<div class="service-list">'+''.join(service_group(group,lang) for group in p['service'] if group not in teaching_groups)+'</div>')
     r=p['recruiting']
     contact_links = '<div class="contact-emails">'+''.join(f'<a class="button secondary" href="mailto:{E(address)}">{E(address)}</a>' for address in EMAILS)+'</div>'
     content += f'<section class="recruiting" id="contact"><div class="eyebrow">{t["opportunity"]}</div><h2>{E(r["title"])}</h2>'+''.join(f'<p>{E(v)}</p>' for v in r['paragraphs'])+f'<h3>{t["programs"]}</h3><ul>'+''.join(f'<li>{E(v)}</li>' for v in r['programs'])+f'</ul>{contact_links}</section>'
@@ -240,12 +320,12 @@ def home(lang):
 
 def publications(lang):
     t = TEXT[lang]
-    content=f'<section class="publications-heading"><div class="eyebrow">{t["eyebrow"]}</div><h1>{t["publications"]}</h1><p>{t["summary"]} {t["scholarnote"]}</p><a class="button secondary" href="{E(SCHOLAR)}">Google Scholar</a> <a class="button secondary" href="{("../" if lang=="zh" else "")}assets/publications.bib" download>{t["bib"]}</a></section>'
+    content=f'<section class="publications-heading">{masthead(lang,True)}<p>{t["summary"]} {t["scholarnote"]}</p><div class="archive-links"><a class="button secondary" href="{E(SCHOLAR)}">Google Scholar</a> <a class="button secondary" href="{("../" if lang=="zh" else "")}assets/publications.bib" download>{t["bib"]}</a></div></section>'
     content+=f'<div class="publication-tools"><label class="search-label" for="publication-search">{t["search"]}</label><input class="search-field" type="search" id="publication-search" placeholder="{t["placeholder"]}" autocomplete="off"><div class="filter-row">'
     for key, options in [('year',[(str(y),str(y)) for y in sorted(set(p['year'] for p in PAPERS),reverse=True)]),('topic',list(t['topics'].items())),('type',list(t['types'].items()))]:
         content+=f'<label>{t[key]}<select id="{key}-filter"><option value="">{t["any"]}</option>'+''.join(f'<option value="{v}">{label}</option>' for v,label in options)+'</select></label>'
     content+=f'<button type="button" id="reset-filters">{t["reset"]}</button></div></div><noscript><p class="no-js-note">{t["nojs"]}</p></noscript><p class="results-status" id="results-status" aria-live="polite">{len(PAPERS)} {t["filtercount"]}</p><p class="section-intro">{t["yearnote"]}</p><p class="empty-state" id="no-results" hidden>{t["none"]}</p>'
-    content += metrics_note(lang)
+    content += metrics_note(lang) + hover_hint(lang)
     for year in sorted(set(p['year'] for p in PAPERS),reverse=True):
         content+=f'<section class="year-group" id="year-{year}"><h2 class="year-heading">{year}</h2><ul class="publication-list">'+''.join(paper_html(p,lang,True) for p in PAPERS if p['year']==year)+'</ul></section>'
     return content
@@ -269,18 +349,20 @@ def page(lang, is_pubs=False):
     path=('zh/' if lang=='zh' else '')+filename
     title=('学术论文 | 任超' if is_pubs else '任超 | 中国科学院空天信息创新研究院') if lang=='zh' else ('Publications | Chao Ren' if is_pubs else 'Chao Ren | Aerospace Information Research Institute, CAS')
     nav=''
-    for key in ['home','experience','research','publications','service','contact']:
-        href = 'publications.html' if key=='publications' else ('index.html' if is_pubs else '')+'#'+{'home':'about'}.get(key,key)
+    for key in ['home','experience','news','research','publications','service','contact']:
+        href = 'publications.html' if key=='publications' else ('index.html' if is_pubs else '')+'#'+{'home':'top'}.get(key,key)
         active=' aria-current="page"' if (is_pubs and key=='publications') or (not is_pubs and key=='home') else ''
         cls=' class="secondary-nav"' if key in ['research','experience','service'] else ''
-        nav+=f'<a href="{href}"{active}{cls}>{t[key]}</a>'
+        label = ('News' if key == "news" and lang == "en" else t[key])
+        nav+=f'<a href="{href}"{active}{cls}>{label}</a>'
     alt_en=prefix+filename
     alt_zh=filename if lang=='zh' else 'zh/'+filename
     schema={'@context':'https://schema.org','@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Chao Ren','alternateName':'任超','jobTitle':p['role'],'affiliation':{'@type':'Organization','name':p['affiliation']},'email':EMAILS,'image':BASE+'assets/portrait.jpg','url':BASE,'sameAs':[SCHOLAR,'https://people.ucas.ac.cn/~renchao','https://github.com/Rccccc-95']}}
     return f'''<!doctype html>
-<html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#17385c"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css?v=20261213"><script src="{prefix}assets/site.js?v=20261213" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
-<body id="top"><noscript><style>.menu-toggle,.publication-tools{{display:none}}@media(max-width:850px){{.site-header{{height:auto;position:static}}.header-inner{{flex-wrap:wrap;padding-top:16px;padding-bottom:16px}}.header-nav{{position:static;display:flex;order:4;width:100%;border:0;padding:8px 0 0}}.header-nav .secondary-nav{{display:block}}}}</style></noscript><a class="skip-link" href="#main">{t['skip']}</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img class="brand-mark" src="{prefix}assets/brand-mark.png" alt="" width="46" height="46"><span>Chao Ren</span></a><nav class="header-nav" id="main-navigation" aria-label="{'主导航' if lang=='zh' else 'Main navigation'}">{nav}</nav><div class="language" aria-label="Language"><a href="{alt_en}" lang="en" hreflang="en"{' aria-current="true"' if lang=='en' else ''}>EN</a><span aria-hidden="true">/</span><a href="{alt_zh}" lang="zh-CN" hreflang="zh-CN"{' aria-current="true"' if lang=='zh' else ''}>中文</a></div><button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation">{t['menu']}</button></div></header>
-<div class="shell">{sidebar(lang,prefix)}<main id="main">{publications(lang) if is_pubs else home(lang)}</main></div>
+<html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#17385c"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css?v=20261213b"><script src="{prefix}assets/site.js?v=20261213b" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
+<body id="top"><noscript><style>.menu-toggle,.interaction-key,.publication-tools{{display:none}}@media(max-width:850px){{.site-header{{height:auto;position:static}}.header-inner{{flex-wrap:wrap;padding-top:16px;padding-bottom:16px}}.header-nav{{position:static;display:flex;order:4;width:100%;border:0;padding:8px 0 0}}.header-nav .secondary-nav{{display:block}}}}</style></noscript><a class="skip-link" href="#main">{t['skip']}</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img class="brand-mark" src="{prefix}assets/brand-mark.png" alt="" width="46" height="46"><span>Chao Ren</span></a><nav class="header-nav" id="main-navigation" aria-label="{'主导航' if lang=='zh' else 'Main navigation'}">{nav}</nav><div class="language" aria-label="Language"><a href="{alt_en}" lang="en" hreflang="en"{' aria-current="true"' if lang=='en' else ''}>EN</a><span aria-hidden="true">/</span><a href="{alt_zh}" lang="zh-CN" hreflang="zh-CN"{' aria-current="true"' if lang=='zh' else ''}>中文</a></div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">{t['menu']}</button></div></header>
+<div class="cover" aria-hidden="true"><img src="{prefix}assets/remote-sensing.svg" alt="" width="640" height="200"></div>
+<div class="shell">{sidebar(lang,prefix,is_pubs)}<main id="main">{publications(lang) if is_pubs else home(lang)}</main></div>
 <footer class="page-footer"><div class="footer-meta"><div>© 2026 Chao Ren · 任超 &nbsp; <span>{t['updated']}</span></div><a class="back-top" href="#top">{t['top']}</a></div>{visitor_map_html(lang)}</footer></body></html>'''
 
 def build():

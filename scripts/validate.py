@@ -84,6 +84,8 @@ class Document(HTMLParser):
                 self.references.append(attrs[attribute])
         if attrs.get('aria-controls'):
             self.controls.extend(attrs['aria-controls'].split())
+        if attrs.get('aria-describedby'):
+            self.controls.extend(attrs['aria-describedby'].split())
         if tag == 'img':
             require('alt' in attrs, f'{self.path.name}: image missing alt text')
         if tag == 'script' and attrs.get('type') == 'application/ld+json':
@@ -278,6 +280,14 @@ def main():
                 require('Research Professor' not in doc.source, f'{path}: obsolete English job title remains')
             require(any(tag == 'aside' and 'profile' in a.get('class', '').split() for tag, a in doc.tags),
                     f'{path}: missing profile sidebar')
+            hint_count = 1 if filename == 'publications.html' else 4
+            for cue in ['for-mouse', 'for-touch']:
+                require(sum(cue in a.get('class', '').split() for _, a in doc.tags) >= hint_count,
+                        f'{path}: disclosure hints missing for {cue}')
+            for topic in ('aerospace', 'federated', 'foundation'):
+                require(f'publications.html?topic={topic}' in doc.references and
+                        any(topic in entry['topics'] for entry in publications),
+                        f'{path}: missing topic shortcut or empty topic {topic}')
             institution = next((i for i, (_, a) in enumerate(doc.tags) if 'profile-affiliation' in a.get('class', '').split()), None)
             laboratory = next((i for i, (_, a) in enumerate(doc.tags) if 'profile-lab' in a.get('class', '').split()), None)
             require(institution is not None and laboratory == institution + 1,
@@ -347,7 +357,7 @@ def main():
                     require(section_order.index('experience') < section_order.index('education') < section_order.index('news'),
                             f'{path}: experience and education must precede recent news')
                 honor = profile['zh' if language == 'zh-CN' else 'en'].get('honor')
-                require(bool(honor) and honor in doc.source, f'{path}: national young-talent honor missing')
+                require(bool(honor) and honor in doc.source.replace('<wbr>', ''), f'{path}: national young-talent honor missing')
                 require(sum('author-role' in a.get('class', '').split() for _, a in doc.tags) == selected_count,
                         f'{path}: each representative paper must identify first/co-first authorship')
                 if paper_images is not None:

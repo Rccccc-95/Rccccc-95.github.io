@@ -38,6 +38,7 @@ if (search) {
   const topic = document.querySelector('#topic-filter');
   const type = document.querySelector('#type-filter');
   const papers = [...document.querySelectorAll('[data-publication]')];
+  const featuredTopics = [...document.querySelectorAll('.masthead .eyebrow a')];
   const status = document.querySelector('#results-status');
   const zh = document.documentElement.lang === 'zh-CN';
   const params = new URLSearchParams(location.search);
@@ -48,6 +49,10 @@ if (search) {
   }
   function filter(updateUrl = true) {
     const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    for (const link of featuredTopics) {
+      if (new URL(link.href).searchParams.get('topic') === topic.value) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
     let count = 0;
     for (const paper of papers) {
       const match = terms.every(term => paper.dataset.search.includes(term)) &&
@@ -84,35 +89,45 @@ if (search) {
   filter(false);
 }
 
-// Native details keep every record reachable even without JavaScript.
 const zhPage = document.documentElement.lang === 'zh-CN';
 const sectionLinks = [...document.querySelectorAll('.header-nav a[href^="#"]')];
 if (sectionLinks.length) {
-  const publicationLink = navigation.querySelector('a[href="publications.html"]');
-  const sections = [...document.querySelectorAll('main section[id]')];
-  const groups = {about: 'about', research: 'research', experience: 'experience',
-    education: 'experience', news: 'experience', publications: 'publications',
-    projects: 'research', awards: 'experience', teaching: 'service', service: 'service', contact: 'contact'};
+  const links = new Map(sectionLinks.map(link => [link.hash.slice(1), link]));
+  if (links.has('top')) links.set('about', links.get('top'));
+  const archive = navigation.querySelector('a[href="publications.html"]');
+  if (archive && !links.has('publications')) links.set('publications', archive);
+  const groups = {education: 'experience', news: 'experience', projects: 'research',
+    awards: 'experience', teaching: 'service'};
+  // A dedicated link always takes priority over a broader section.
+  const sections = [...document.querySelectorAll('main [id]')]
+    .map(section => ({section, link: links.get(section.id) || links.get(groups[section.id])}))
+    .filter(entry => entry.link);
   let active;
-  const updateNav = () => {
-    const previous = active;
-    active = 'about';
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= 130) active = groups[section.id] || active;
+  let frame;
+  function updateNav() {
+    frame = null;
+    const offset = navigation.closest('.site-header')?.getBoundingClientRect().bottom || 0;
+    let current = sections[0]?.link;
+    for (const {section, link} of sections) {
+      if (section.getBoundingClientRect().top <= offset + 54) current = link;
     }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = 'contact';
-    if (active === previous) return;
-    [...sectionLinks, publicationLink].filter(Boolean).forEach(link => {
-      if (link.hash === '#' + active || (link === publicationLink && active === 'publications')) {
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-  };
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      current = sections.at(-1)?.link;
+    }
+    if (!current || active === current) return;
+    active = current;
+    for (const link of links.values()) {
+      if (link === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function queueNav() {
+    if (!frame) frame = requestAnimationFrame(updateNav);
+  }
   updateNav();
-  window.addEventListener('scroll', updateNav, {passive:true});
-  window.addEventListener('resize', updateNav);
+  window.addEventListener('scroll', queueNav, {passive: true});
+  window.addEventListener('resize', queueNav);
+  document.addEventListener('toggle', queueNav, true);
 }
 function syncSection() {
   const id = location.hash.slice(1);
@@ -145,108 +160,158 @@ if (navigator.clipboard?.writeText) {
     });
   }
 }
+// Only the mouse previews a record. Native summary buttons handle touch,
+// keyboard activation and browsing without JavaScript.
+const records = [...document.querySelectorAll('main details')];
+const timelines = records.filter(item => item.matches('.timeline-entry'));
+const timelineToggle = document.querySelector('.timeline-toggle');
+let pendingOpen;
+let printing = false;
 let printDetails = [];
+
+function updateTimelineToggle() {
+  if (!timelineToggle) return;
+  const expanded = timelines.every(item => item.hasAttribute('data-pinned'));
+  timelineToggle.textContent = expanded ? timelineToggle.dataset.collapse : timelineToggle.dataset.expand;
+  timelineToggle.hidden = false;
+}
+
+function setMode(item, mode) {
+  // A preview is transient. A pinned entry stays open while browsing others.
+  if (mode === 'preview' || mode === 'pinned') {
+    const actions = item.closest('.paper-actions');
+    for (const sibling of actions?.querySelectorAll('details[data-preview]') || []) {
+      if (sibling !== item && !sibling.querySelector(':focus-visible')) setMode(sibling, 'closed');
+    }
+  }
+  item.toggleAttribute('data-preview', mode === 'preview');
+  item.toggleAttribute('data-pinned', mode === 'pinned');
+  const open = mode !== 'closed';
+  if (item.open !== open) item.open = open;
+  if (item.matches('.timeline-entry')) updateTimelineToggle();
+}
+
+function cancelOpen(item) {
+  if (!pendingOpen || (item && pendingOpen.item !== item)) return;
+  clearTimeout(pendingOpen.timer);
+  pendingOpen = null;
+}
+
+timelineToggle?.addEventListener('click', () => {
+  cancelOpen();
+  const mode = timelines.every(item => item.hasAttribute('data-pinned')) ? 'closed' : 'pinned';
+  for (const item of timelines) setMode(item, mode);
+});
+
+function enablePreview(item) {
+  const summary = item.querySelector('summary');
+  const region = item.closest('.timeline li, .service-group') || item;
+  const targets = [region];
+  const paper = item.matches('.paper-brief') ? item.closest('.featured-publication') : null;
+  const figure = paper?.querySelector('.pub-visual');
+  if (figure) targets.push(figure);
+  let fromFigure = false;
+  const hovered = () => targets.some(el => el.matches(':hover'));
+  function onPointer(type, handler) {
+    for (const target of targets) target.addEventListener(type, handler);
+  }
+  let closeTimer;
+  let dismissed = false;
+
+  function closePreview() {
+    if (!item.hasAttribute('data-preview') || hovered() || printing) return;
+    // Allow crossing the title and authors on the way from figure to note.
+    if (fromFigure && paper.matches(':hover')) return;
+    // Keyboard navigation should not be interrupted by mouse movement.
+    if (item.contains(document.activeElement) && document.activeElement.matches(':focus-visible') &&
+        !summary.contains(document.activeElement)) return;
+    setMode(item, 'closed');
+  }
+  function scheduleClose() {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(closePreview, 150);
+  }
+  paper?.addEventListener('pointerleave', scheduleClose);
+  onPointer('pointerenter', event => {
+    if (event.pointerType === 'mouse') clearTimeout(closeTimer);
+  });
+  // Actual motion is required. Layout changes and scrolling can fire
+  // pointerenter on unrelated records under a stationary pointer.
+  onPointer('pointermove', event => {
+    if (event.pointerType !== 'mouse' || item.open || dismissed || printing) return;
+    if (event.buttons || event.target.closest('.mentors a')) {
+      cancelOpen(item);
+      return;
+    }
+    if (pendingOpen?.item === item) return;
+    cancelOpen();
+    const viaFigure = event.currentTarget === figure;
+    const timer = setTimeout(() => {
+      pendingOpen = null;
+      if (!item.open && !dismissed && hovered() && !printing) {
+        fromFigure = viaFigure;
+        setMode(item, 'preview');
+      }
+    }, 180);
+    pendingOpen = {item, timer};
+  });
+  onPointer('pointerdown', () => cancelOpen(item));
+  onPointer('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    cancelOpen(item);
+    dismissed = false;
+    scheduleClose();
+  });
+  item.addEventListener('focusout', scheduleClose);
+  summary.addEventListener('click', event => {
+    cancelOpen(item);
+    if (item.hasAttribute('data-preview')) {
+      // The native click would close the preview instead of keeping it open.
+      event.preventDefault();
+      setMode(item, 'pinned');
+    }
+  });
+  item.addEventListener('toggle', () => {
+    if (printing) return;
+    if (!item.open) {
+      dismissed = hovered();
+      setMode(item, 'closed');
+    } else if (!item.hasAttribute('data-preview')) {
+      setMode(item, 'pinned');
+    }
+  });
+  if (item.open) setMode(item, 'pinned');
+}
+
+records.forEach(enablePreview);
+updateTimelineToggle();
+function dismissPreviews() {
+  cancelOpen();
+  for (const item of document.querySelectorAll('details[data-preview]')) setMode(item, 'closed');
+}
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  cancelOpen();
+  if (document.querySelector('details[data-preview]')) {
+    dismissPreviews();
+    return;
+  }
+  const focused = event.target.closest('details[open]');
+  if (focused) {
+    focused.querySelector('summary').focus({preventScroll: true});
+    setMode(focused, 'closed');
+  }
+});
+window.addEventListener('pagehide', dismissPreviews);
 window.addEventListener('beforeprint', () => {
-  printDetails = [...document.querySelectorAll('main details:not([open]):not(.citation-box):not(.metric-details)')];
+  if (printing) return;
+  dismissPreviews();
+  printing = true;
+  printDetails = records.filter(item => !item.open && !item.matches('.citation-box, .metric-details'));
   for (const item of printDetails) item.open = true;
 });
 window.addEventListener('afterprint', () => {
   for (const item of printDetails) item.open = false;
   printDetails = [];
-});
-
-// The record, including its date or description, is the hover target.
-// Native <details> keeps touch, keyboard and no-script navigation available.
-const timelines = [...document.querySelectorAll('.timeline-entry')];
-const timelineToggle = document.querySelector('.timeline-toggle');
-const previews = new Set();
-function updateTimelineToggle() {
-  if (!timelineToggle) return;
-  const expanded = timelines.every(item => item.open && !previews.has(item));
-  timelineToggle.textContent = expanded ? timelineToggle.dataset.collapse : timelineToggle.dataset.expand;
-  timelineToggle.hidden = false;
-}
-timelineToggle?.addEventListener('click', () => {
-  const openAll = !timelines.every(item => item.open && !previews.has(item));
-  for (const item of timelines) {
-    previews.delete(item);
-    item.open = openAll;
-  }
-  updateTimelineToggle();
-});
-updateTimelineToggle();
-
-function enablePreview(item) {
-  const summary = item.querySelector('summary');
-  const region = item.closest('.timeline li, .service-group, .pub-visual') || item;
-  let openTimer, closeTimer;
-  let inside = false;
-  let dismissed = false;
-  let leaveY = 0;
-
-  function closePreview() {
-    if (!previews.has(item) || inside || item.matches(':focus-within')) return;
-    previews.delete(item);
-    // Keep the next row under the cursor when a long list above it closes.
-    const bottom = region.getBoundingClientRect().bottom;
-    item.open = false;
-    if (bottom <= leaveY + 1) {
-      const offset = region.getBoundingClientRect().bottom - bottom;
-      if (offset) window.scrollBy({top: offset, behavior: 'instant'});
-    }
-  }
-  region.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse' || event.buttons) return;
-    inside = true;
-    clearTimeout(closeTimer);
-  });
-  // Wait for a real mouse movement. Scrolling past rows under a stationary
-  // cursor must not trigger a cascade of expanding and collapsing lists.
-  region.addEventListener('pointermove', event => {
-    if (dismissed || !inside || item.open || openTimer || event.buttons || event.pointerType !== 'mouse') return;
-    if (event.target.closest('.mentors a')) return;
-    openTimer = setTimeout(() => {
-      openTimer = null;
-      if (!inside || item.open || !region.matches(':hover')) return;
-      previews.add(item);
-      item.open = true;
-    }, 180);
-  });
-  region.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'mouse') return;
-    inside = false;
-    dismissed = false;
-    leaveY = event.clientY;
-    clearTimeout(openTimer);
-    openTimer = null;
-    closeTimer = setTimeout(closePreview, 150);
-  });
-  item.addEventListener('focusout', () => setTimeout(closePreview, 0));
-  summary.addEventListener('click', event => {
-    clearTimeout(openTimer);
-    openTimer = null;
-    if (previews.delete(item)) {
-      // A click on a preview keeps it visible after the pointer leaves.
-      event.preventDefault();
-      updateTimelineToggle();
-    }
-  });
-  item.addEventListener('toggle', () => {
-    if (!item.open) {
-      previews.delete(item);
-      dismissed = inside;
-    }
-    if (item.classList.contains('timeline-entry')) updateTimelineToggle();
-  });
-}
-document.querySelectorAll('main details').forEach(enablePreview);
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  const focused = event.target.closest('details[open]');
-  if (focused) {
-    focused.querySelector('summary').focus({preventScroll: true});
-    focused.open = false;
-  }
-  for (const item of previews) item.open = false;
-  previews.clear();
+  printing = false;
 });
