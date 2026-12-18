@@ -36,6 +36,9 @@ for lang in TEXT:
     TEXT[lang]['preprint'] = '预印本' if lang == 'zh' else 'Preprint'
     TEXT[lang]['cofirst'] = '共同第一作者' if lang == 'zh' else 'Co-first author'
     TEXT[lang]['first'] = '第一作者' if lang == 'zh' else 'First author'
+    TEXT[lang]['authorship'] = '作者身份' if lang == 'zh' else 'Authorship'
+    TEXT[lang]['corresponding'] = '通讯作者' if lang == 'zh' else 'Corresponding author'
+    TEXT[lang]['other'] = '其他作者' if lang == 'zh' else 'Other author'
     TEXT[lang]['figure'] = '原文配图' if lang == 'zh' else 'Article figure'
     TEXT[lang]['eyebrow'] = '空天地 · 分布式智能 · 大模型' if lang == 'zh' else 'Space–air–ground · Distributed intelligence · Foundation models'
     TEXT[lang]['projects'] = '科研项目' if lang == 'zh' else 'Research projects'
@@ -180,6 +183,15 @@ def citation_html(p, lang):
     return f'''<details class="citation-box"><summary aria-describedby="pub-{E(p['id'])}">BibTeX{icon("down")}</summary><div class="citation-body"><pre>{E(bibtex(p))}</pre><div class="citation-actions"><a href="{prefix}assets/bib/{E(p['id'])}.bib" download>{TEXT[lang]['bib']}</a><button type="button" class="copy-citation" hidden>{copy_label}</button><span class="copy-feedback" role="status"></span></div></div></details>'''
 
 
+def authorship(p):
+    roles = []
+    if p.get('firstAuthor') or p.get('coFirstAuthor'):
+        roles.append('first')
+    if p.get('correspondingAuthor'):
+        roles.append('corresponding')
+    return roles or ['other']
+
+
 def paper_html(p, lang, searchable=False):
     zh = lang == 'zh'
     t = TEXT[lang]
@@ -188,7 +200,7 @@ def paper_html(p, lang, searchable=False):
     if searchable:
         keywords = ' '.join(TEXT[key]['topics'].get(topic, topic) for key in ['en', 'zh'] for topic in p['topics'])
         search_text = ' '.join([p['title'],p['authors'],p['venue'],p['shortVenue'],str(p['year']),p.get('doi',''),keywords])
-        attrs = f' data-publication data-year="{p["year"]}" data-topics="{E(" ".join(p["topics"]))}" data-type="{E(p["type"])}" data-search="{E(search_text.lower())}"'
+        attrs = f' data-publication data-year="{p["year"]}" data-topics="{E(" ".join(p["topics"]))}" data-type="{E(p["type"])}" data-authorship="{E(" ".join(authorship(p)))}" data-search="{E(search_text.lower())}"'
     authors = re.sub(r'\b(Chao Ren|C\.\s?Ren)\b', r'<strong>\1</strong>', E(p['authors']))
     date = (t['accepted'] + ' ') if p.get('yearBasis') == 'acceptance' else ''
     label = t['scholarsearch'] if 'scholar.google' in p['url'] else t['paper']
@@ -214,10 +226,13 @@ def paper_html(p, lang, searchable=False):
         preprint_label = 'arXiv' if 'arxiv.org/' in preprint else ('作者版本' if lang == 'zh' else 'Manuscript')
         links += f'<a href="{E(preprint)}">{preprint_label}</a>'
     author_note = ''
-    if not searchable:
-        author_note = f'<span class="author-role">{t["cofirst"] if p.get("coFirstAuthor") else t["first"]}</span>'
-    elif p['type'] == 'preprint':
+    if searchable and p['type'] == 'preprint':
         author_note = f'<span class="author-role preprint-label">{t["preprint"]}</span>'
+    for role in authorship(p):
+        if role == 'other':
+            continue
+        key = 'cofirst' if role == 'first' and p.get('coFirstAuthor') else role
+        author_note += f'<span class="author-role role-{role}">{t[key]}</span>'
     topic_tags = '<div class="pub-topics">'+''.join(f'<span>{E(t["topics"][topic])}</span>' for topic in p['topics'])+'</div>'
     venue = f'<em>{E(p["venue"])}</em>'
     if p.get('volume'):
@@ -322,22 +337,15 @@ def home(lang):
 def publications(lang):
     t = TEXT[lang]
     content=f'<section class="publications-heading">{masthead(lang,True)}<p>{t["summary"]} {t["scholarnote"]}</p><div class="archive-links"><a class="button secondary" href="{E(SCHOLAR)}">Google Scholar</a> <a class="button secondary" href="{("../" if lang=="zh" else "")}assets/publications.bib" download>{t["bib"]}</a></div></section>'
-    content+=f'<div class="publication-tools"><label class="search-label" for="publication-search">{t["search"]}</label><input class="search-field" type="search" id="publication-search" placeholder="{t["placeholder"]}" autocomplete="off"><div class="filter-row">'
-    for key, options in [('year',[(str(y),str(y)) for y in sorted(set(p['year'] for p in PAPERS),reverse=True)]),('topic',list(t['topics'].items())),('type',list(t['types'].items()))]:
+    content+=f'<div class="publication-tools"><div class="search-heading"><label class="search-label" for="publication-search">{t["search"]}</label><button type="button" id="reset-filters">{t["reset"]}</button></div><input class="search-field" type="search" id="publication-search" placeholder="{t["placeholder"]}" autocomplete="off"><div class="filter-row">'
+    for key, options in [('year',[(str(y),str(y)) for y in sorted(set(p['year'] for p in PAPERS),reverse=True)]),('topic',list(t['topics'].items())),('type',list(t['types'].items())),
+                         ('authorship', [(r,t[r]) for r in ('first', 'corresponding', 'other')])]:
         content+=f'<label>{t[key]}<select id="{key}-filter"><option value="">{t["any"]}</option>'+''.join(f'<option value="{v}">{label}</option>' for v,label in options)+'</select></label>'
-    content+=f'<button type="button" id="reset-filters">{t["reset"]}</button></div></div><noscript><p class="no-js-note">{t["nojs"]}</p></noscript><p class="results-status" id="results-status" aria-live="polite">{len(PAPERS)} {t["filtercount"]}</p><p class="section-intro">{t["yearnote"]}</p><p class="empty-state" id="no-results" hidden>{t["none"]}</p>'
+    content+=f'</div></div><noscript><p class="no-js-note">{t["nojs"]}</p></noscript><p class="results-status" id="results-status" aria-live="polite">{len(PAPERS)} {t["filtercount"]}</p><p class="role-note" id="role-note" hidden></p><p class="section-intro">{t["yearnote"]}</p><p class="empty-state" id="no-results" hidden>{t["none"]}</p>'
     content += metrics_note(lang) + hover_hint(lang)
     for year in sorted(set(p['year'] for p in PAPERS),reverse=True):
         content+=f'<section class="year-group" id="year-{year}"><h2 class="year-heading">{year}</h2><ul class="publication-list">'+''.join(paper_html(p,lang,True) for p in PAPERS if p['year']==year)+'</ul></section>'
     return content
-
-def write_visitor_world():
-    # A single SVG path gives the borderless land texture without thousands of DOM nodes.
-    dots = ''.join(f'M{x:.3f} {y:.3f}h.01' for x, y in ATLAS['dots'])
-    world = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180">'
-             f'<path d="{dots}" stroke="#a9c5df" stroke-width="1.42" stroke-linecap="round"/></svg>')
-    (OUT / 'assets/visitor-world.svg').write_text(world)
-
 
 def visitor_map_html(lang):
     zh = lang == 'zh'
@@ -347,25 +355,28 @@ def visitor_map_html(lang):
     source_label = '访问来源及次数' if zh else 'Visits by origin'
     since = '自 2026 年 12 月 9 日起' if zh else 'Since 9 December 2026'
     method = '统计说明' if zh else 'How visits are counted'
-    note = ('根据 IP 估算访问来源。中国的统计包含香港、澳门和台湾地区。地图标记为区域示意点。'
+    note = ('根据 IP 估算访问来源。中国的统计包含香港、澳门和台湾地区。圆点表示大致区域，圆点越大、颜色越暖，访问量越高。'
             '统计库只保存各地区的累计次数。浏览器在本地保留上次计数时间，30 分钟内重复访问只计一次。'
             '总数包含迁移时的 32 条历史记录。' if zh else
             'IP geolocation estimates the origin of visits. Figures for China include Hong Kong, Macao and Taiwan. '
-            'Markers show approximate regions. The counter stores only regional totals. '
+            'Larger, warmer dots indicate more visits. Positions are approximate. The counter stores only regional totals. '
             'A timestamp in your browser limits repeat counts to one per 30 minutes. '
             'Totals include 32 records from the previous counter.')
     fallback = ('历史汇总，截至 2026 年 12 月 18 日' if zh else 'Archived totals as of 18 December 2026')
     names = VISITOR_MAP['names'][lang]
     counts = VISITOR_MAP['counts']
     labels, markers = [], []
+    low, high = ('较少', '较多') if zh else ('Fewer visits', 'More visits')
+    legend = ''.join(f'<i data-level="{n}"></i>' for n in range(5))
     peak = max(counts.values())
     for code, count in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
         name = E(names[code])
-        labels.append(f'<li data-area="{code}"><span>{name}</span><i aria-hidden="true" style="--share:{count / peak:.4f}"></i><b>{count}</b></li>')
+        level = int(4 * ((count - 1) / max(peak - 1, 1))**0.5 + 0.5)
+        labels.append(f'<li data-area="{code}" data-level="{level}"><span>{name}</span><i aria-hidden="true" style="--share:{count / peak:.4f}"></i><b>{count}</b></li>')
         x, y = ATLAS['places'][code]
-        r = 1.9 + 2.4 * (count / peak)**0.5
-        markers.append(f'<g data-area="{code}" transform="translate({x} {y})"><title>{name} · {count}</title>'
-                       f'<circle class="halo" r="{r+2.2:.2f}"/><circle r="{r:.2f}"/></g>')
+        r = 2.1 + 4.2 * (count / peak)**0.5
+        markers.append(f'<g data-area="{code}" data-level="{level}" transform="translate({x} {y})">'
+                       f'<circle class="halo" r="{r+3.3:.2f}"/><circle r="{r:.2f}"/></g>')
     locations = json.dumps(ATLAS['places'], separators=(',', ':'))
     return f'''<section class="visitor-stats" id="visitor-map" aria-labelledby="visitor-heading" data-endpoint="{E(VISITOR_MAP['endpoint'])}">
 <div class="visitor-copy">
@@ -376,8 +387,12 @@ def visitor_map_html(lang):
 <details class="visitor-method"><summary>{method}{icon('down')}</summary><p>{note}</p></details>
 </div>
 <div class="visitor-world" aria-hidden="true">
-<img class="visitor-map" src="{prefix}assets/visitor-world.svg" alt="" width="720" height="360" loading="lazy">
-<svg viewBox="0 0 360 180" class="visitor-markers">{''.join(markers)}</svg>
+<div class="visitor-plot">
+<img class="visitor-map" src="{prefix}assets/visitor-world.svg?v=20261218b" alt="" width="720" height="364" loading="lazy">
+<svg viewBox="0 0 360 182" class="visitor-markers">{''.join(markers)}</svg>
+<span class="map-label" hidden></span>
+</div>
+<div class="visitor-legend"><span>{low}</span>{legend}<span>{high}</span></div>
 </div>
 <script type="application/json" id="visitor-places">{locations}</script>
 </section>'''
@@ -400,7 +415,7 @@ def page(lang, is_pubs=False):
     alt_zh=filename if lang=='zh' else 'zh/'+filename
     schema={'@context':'https://schema.org','@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Chao Ren','alternateName':'任超','jobTitle':p['role'],'affiliation':{'@type':'Organization','name':p['affiliation']},'email':EMAILS,'image':BASE+'assets/portrait.jpg','url':BASE,'sameAs':[SCHOLAR,'https://people.ucas.ac.cn/~renchao','https://github.com/Rccccc-95']}}
     return f'''<!doctype html>
-<html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#17385c"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css?v=20261218a"><script src="{prefix}assets/site.js?v=20261218a" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
+<html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#17385c"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css?v=20261218b"><script src="{prefix}assets/site.js?v=20261218b" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
 <body id="top"><noscript><style>.menu-toggle,.interaction-key,.publication-tools{{display:none}}@media(max-width:850px){{.site-header{{height:auto;position:static}}.header-inner{{flex-wrap:wrap;padding-top:16px;padding-bottom:16px}}.header-nav{{position:static;display:flex;order:4;width:100%;border:0;padding:8px 0 0}}.header-nav .secondary-nav{{display:block}}}}</style></noscript><a class="skip-link" href="#main">{t['skip']}</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img class="brand-mark" src="{prefix}assets/brand-mark.png" alt="" width="46" height="46"><span>Chao Ren</span></a><nav class="header-nav" id="main-navigation" aria-label="{'主导航' if lang=='zh' else 'Main navigation'}">{nav}</nav><div class="language" aria-label="Language"><a href="{alt_en}" lang="en" hreflang="en"{' aria-current="true"' if lang=='en' else ''}>EN</a><span aria-hidden="true">/</span><a href="{alt_zh}" lang="zh-CN" hreflang="zh-CN"{' aria-current="true"' if lang=='zh' else ''}>中文</a></div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">{t['menu']}</button></div></header>
 <div class="cover" aria-hidden="true"><img src="{prefix}assets/remote-sensing.svg" alt="" width="640" height="200"></div>
 <div class="shell">{sidebar(lang,prefix,is_pubs)}<main id="main">{publications(lang) if is_pubs else home(lang)}</main></div>
@@ -410,7 +425,6 @@ def build():
     if OUT.exists(): shutil.rmtree(OUT)
     (OUT/'zh').mkdir(parents=True)
     shutil.copytree(ROOT/'assets', OUT/'assets', ignore=shutil.ignore_patterns('bib', 'publications.bib'))
-    write_visitor_world()
     (OUT/'assets/bib').mkdir(exist_ok=True)
     for p in PAPERS:
         (OUT/'assets/bib'/f'{p["id"]}.bib').write_text(bibtex(p)+'\n')

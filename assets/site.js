@@ -5,6 +5,7 @@ function startVisitorMap(section) {
   const list = section.querySelector('.visitor-list');
   const markers = section.querySelector('.visitor-markers');
   const fallback = section.querySelector('.visitor-fallback');
+  const tooltip = section.querySelector('.map-label');
   const total = section.querySelector('#visit-count');
   const places = JSON.parse(section.querySelector('#visitor-places').textContent);
   const locale = document.documentElement.lang;
@@ -16,7 +17,7 @@ function startVisitorMap(section) {
   let last = '';
   const svg = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
 
-  function show(data) {
+  function show(data, archived = false) {
     if (!data.byArea || !Number.isSafeInteger(data.visits) || data.visits < minVisits) return;
     const merged = new Map();
     for (let [code, count] of Object.entries(data.byArea)) {
@@ -27,8 +28,12 @@ function startVisitorMap(section) {
     }
     const entries = [...merged].sort(([a,m],[b,n]) => n-m || a.localeCompare(b));
     if (entries.reduce((sum, row) => sum + row[1], 0) !== data.visits) return;
-    if (last === JSON.stringify(entries)) return;
+    if (last === JSON.stringify(entries)) {
+      fallback.hidden = !archived;
+      return;
+    }
     const peak = entries[0][1];
+    const placed = [];
     const rows = document.createDocumentFragment();
     const dots = document.createDocumentFragment();
     for (const [code, count] of entries) {
@@ -42,42 +47,88 @@ function startVisitorMap(section) {
       bar.setAttribute('aria-hidden', 'true');
       bar.style.setProperty('--share', count / peak);
       row.dataset.area = code;
+      row.dataset.level = Math.round(4 * Math.sqrt((count - 1) / Math.max(1, peak - 1)));
       row.append(label, bar, value);
       rows.append(row);
       if (!places[code]) continue;
       const [x,y] = places[code];
-      const g = svg('g'), title = svg('title'), halo = svg('circle'), dot = svg('circle');
+      const g = svg('g'), halo = svg('circle'), dot = svg('circle');
+      const radius = 2.1 + 4.2 * Math.sqrt(count / peak);
+      // Separate close markers while keeping a leader to the original position.
+      let cx = x, cy = y;
+      for (let i = 1; i <= 90; i++) {
+        if (placed.every(p => Math.hypot(p.x - cx, p.y - cy) >= p.r + radius + 1.5) &&
+            cx > radius && cy > radius && cx < 360 - radius && cy < 182 - radius) break;
+        const distance = 2.2 * Math.sqrt(i);
+        cx = x + distance * Math.cos(2.4 * i);
+        cy = y + distance * Math.sin(2.4 * i);
+      }
+      placed.push({x:cx, y:cy, r:radius});
       g.dataset.area = code;
-      g.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
-      title.textContent = name + ' · ' + number.format(count);
-      const radius = 1.9 + 2.4 * Math.sqrt(count / peak);
+      g.dataset.level = row.dataset.level;
+      g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ')');
+      if (cx !== x || cy !== y) {
+        const leader = svg('line');
+        leader.setAttribute('x2', x - cx);
+        leader.setAttribute('y2', y - cy);
+        g.append(leader);
+      }
       halo.setAttribute('class','halo');
-      halo.setAttribute('r', radius + 2.2);
+      halo.setAttribute('r', radius + 3.3);
       dot.setAttribute('r', radius);
-      g.append(title,halo,dot);
+      g.append(halo, dot);
       dots.append(g);
     }
+    clear();
     list.replaceChildren(rows);
     markers.replaceChildren(dots);
     total.textContent = number.format(data.visits);
-    fallback.hidden = true;
+    fallback.hidden = !archived;
     last = JSON.stringify(entries);
   }
 
   // Highlight the same group on the map and in the accessible text list.
   let highlighted = [];
   function clear() {
+    tooltip.hidden = true;
     highlighted.forEach(el => el.classList.remove('highlight'));
     highlighted = [];
   }
-  section.addEventListener('pointerover', event => {
+  function highlight(event) {
     const code = event.target.closest('[data-area]')?.dataset.area;
+    if (code && highlighted[0]?.dataset.area === code) return;
     clear();
     if (!code) return;
-    highlighted = [...section.querySelectorAll('[data-area]')].filter(el => el.dataset.area === code);
+    const row = list.querySelector('[data-area="' + code + '"]');
+    const point = markers.querySelector('[data-area="' + code + '"]');
+    highlighted = [row, point].filter(Boolean);
     highlighted.forEach(el => el.classList.add('highlight'));
+    if (!point || !row) return;
+    const rect = point.querySelector('circle:last-child').getBoundingClientRect();
+    const box = markers.getBoundingClientRect();
+    tooltip.textContent = row.firstChild.textContent + ' · ' + row.lastChild.textContent;
+    tooltip.hidden = false;
+    const edge = tooltip.offsetWidth / 2;
+    const top = rect.top - box.top;
+    const below = top < tooltip.offsetHeight + 9;
+    tooltip.style.left = Math.max(edge, Math.min(box.width-edge, rect.left - box.left + rect.width/2)) + 'px';
+    tooltip.style.top = (below ? top + rect.height + 7 : top - tooltip.offsetHeight - 7) + 'px';
+  }
+  section.addEventListener('pointerover', highlight);
+  section.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'touch') clear();
   });
-  section.addEventListener('pointerleave', clear);
+  section.addEventListener('pointerdown', highlight);
+  document.addEventListener('pointerdown', event => {
+    if (!section.contains(event.target)) clear();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') clear();
+  });
+  window.addEventListener('resize', clear);
+  // Resolve overlaps even if the network is offline.
+  show({visits:minVisits, byArea:Object.fromEntries([...list.children].map(row =>
+    [row.dataset.area, Number(row.lastChild.textContent)]))}, true);
 
   const storageKey = 'cr-visit-time';
   const interval = 30 * 60 * 1000;
@@ -149,16 +200,25 @@ document.addEventListener('keydown', event => {
 });
 const search = document.querySelector('#publication-search');
 if (search) {
-  const year = document.querySelector('#year-filter');
-  const topic = document.querySelector('#topic-filter');
-  const type = document.querySelector('#type-filter');
+  const filters = ['year', 'topic', 'type', 'authorship'].map(key => [key, document.querySelector('#' + key + '-filter')]);
+  const {year, topic, type, authorship} = Object.fromEntries(filters);
+  const roleNote = document.querySelector('#role-note');
   const papers = [...document.querySelectorAll('[data-publication]')];
   const featuredTopics = [...document.querySelectorAll('.masthead .eyebrow a')];
   const status = document.querySelector('#results-status');
   const zh = document.documentElement.lang === 'zh-CN';
+  const roleNotes = zh ? {
+    first: '含共同第一作者论文。兼任通讯作者的论文也可在“通讯作者”中查到。',
+    corresponding: '仅列出已确认通讯作者身份的论文，含同时担任第一作者的论文。',
+    other: '收录现有资料中未标注任超为第一作者、共同第一作者或通讯作者的合作论文。'
+  } : {
+    first: 'This list includes papers with shared first authorship. Papers with both roles also appear under Corresponding author.',
+    corresponding: 'This list includes papers on which Chao Ren is both a first and a corresponding author.',
+    other: 'The available records do not list Chao Ren as a first, co-first or corresponding author on these papers.'
+  };
   const params = new URLSearchParams(location.search);
   search.value = params.get('q') || '';
-  for (const [key, el] of [['year', year], ['topic', topic], ['type', type]]) {
+  for (const [key, el] of filters) {
     const value = params.get(key);
     if ([...el.options].some(option => option.value === value)) el.value = value;
   }
@@ -173,7 +233,8 @@ if (search) {
       const match = terms.every(term => paper.dataset.search.includes(term)) &&
         (!year.value || paper.dataset.year === year.value) &&
         (!topic.value || paper.dataset.topics.split(' ').includes(topic.value)) &&
-        (!type.value || paper.dataset.type === type.value);
+        (!type.value || paper.dataset.type === type.value) &&
+        (!authorship.value || paper.dataset.authorship.split(' ').includes(authorship.value));
       paper.hidden = !match;
       if (match) count++;
     }
@@ -181,10 +242,12 @@ if (search) {
       group.hidden = ![...group.querySelectorAll('[data-publication]')].some(paper => !paper.hidden);
     }
     status.textContent = zh ? `显示 ${count} / ${papers.length} 篇论文` : `Showing ${count} of ${papers.length} publications`;
+    roleNote.textContent = roleNotes[authorship.value] || '';
+    roleNote.hidden = !roleNote.textContent;
     document.querySelector('#no-results').hidden = count !== 0;
     if (updateUrl) {
       const next = new URL(location.href);
-      for (const [key, value] of [['q', search.value.trim()], ['year', year.value], ['topic', topic.value], ['type', type.value]]) {
+      for (const [key, value] of [['q', search.value.trim()], ...filters.map(([key, el]) => [key, el.value])]) {
         if (value) next.searchParams.set(key, value); else next.searchParams.delete(key);
       }
       history.replaceState(null, '', next);
@@ -196,9 +259,10 @@ if (search) {
     }
   }
   search.addEventListener('input', () => filter());
-  [year, topic, type].forEach(el => el.addEventListener('change', () => filter()));
+  filters.forEach(([, el]) => el.addEventListener('change', () => filter()));
   document.querySelector('#reset-filters').addEventListener('click', () => {
-    search.value = year.value = topic.value = type.value = '';
+    search.value = '';
+    for (const [, el] of filters) el.value = '';
     filter(); search.focus();
   });
   filter(false);

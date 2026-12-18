@@ -11,7 +11,7 @@ Reviewed 9 December 2026.
 - Ten `selected: true` entries, ordered by `selectedOrder`, form the author-curated homepage selection: nine papers with Chao Ren as the first-named author, plus the Nature Reviews Electrical Engineering review with Chao Ren as a verified co-first author. `firstAuthor` denotes first-named authorship; `coFirstAuthor` and `equalContributionAuthors` preserve the Nature article’s equal-contribution statement.
 - Preprints remain explicitly labelled as preprints, separate from published or accepted journal articles. When a published record already exists, its arXiv manuscript is an additional `arxivUrl`/`pdfUrl`, not a duplicate publication. The secure-aggregation journal entry links to its arXiv version because its final DOI was not verified against a primary source.
 - Research topics are nonexclusive: `aerospace` (aerospace and remote sensing), `quantum`, `federated`, `foundation`, `energy`, `trustworthy`, and `communications`. Power-system dynamic security assessment is classified under energy; the trustworthy topic is reserved for explicit privacy, robustness, interpretability, credibility, or adversarial-security contributions. Every entry has at least one topic.
-- Original corresponding-author asterisks are omitted; author ordering is retained or corrected against the sources below. Older entries retain author initials where the original homepage was the available source.
+- Corresponding authorship is tracked separately from author strings. The author line omits asterisks and author ordering is retained or corrected against the sources below. Older entries retain author initials where the original homepage was the available source.
 - `unverified-submissions.json` is an internal migration inventory. **Do not publish or render it as a publication list.** It contains original submission claims with no independently verified outcome.
 
 ## Corrections and additions
@@ -101,3 +101,13 @@ The final issue years for COMST (2026) and TASE (2026) remain in use alongside b
 ## Journal metrics update, 9 December 2026
 
 All 35 journal venues have 2025 Journal Impact Factors in `journal-metrics.json`, with 2026 JCR release dates and source links. 24 IEEE venues were checked against the official December 2026 IEEE title list, including its data-year footnote and the JIF column (not five-year JIF or CiteScore). Other sources are publisher metric pages and explicitly identified institutional JCR records. 32 venues have verified category-level or source-reported JCR quartiles; three remain unverified, as detailed in README. No quartile is assumed to cover every subject category when the source gives only a summary. The values describe journals and are not included in individual-paper BibTeX citations.
+
+
+## Authorship filters, 18 December 2026
+
+The archive counts first and co-first authors together. Confirmed corresponding author records can overlap this group. All remaining records are grouped under Other author. A missing role flag does not rule out an unrecorded contribution.
+
+- Orbit-Planner lists Chao Ren as corresponding author in the [manuscript](https://arxiv.org/abs/2608.16651) and marks his name on the [project page](https://zhijianli2003.github.io/Orbit_Planner/).
+- The original bibliography explicitly identified corresponding authors for the 2024 ICC paper on quantum federated learning, the 2022 ISGT Asia paper on the Gramian angular field transform, and the 2022 PESGM paper on AdaBoost.
+- The author confirmed the corresponding author designation for the 2019 PESGM paper on incomplete PMU measurements.
+- The [publisher's correspondence section](https://link.springer.com/article/10.1186/s41601-018-0091-3) confirms Chao Ren as corresponding author on the 2018 paper on the accuracy–speed tradeoff.

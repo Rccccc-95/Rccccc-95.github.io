@@ -333,7 +333,8 @@
     "selected": false,
     "urlLabel": "Preprint",
     "firstAuthor": false,
-    "doi": "10.48550/arXiv.2608.16651"
+    "doi": "10.48550/arXiv.2608.16651",
+    "correspondingAuthor": true
   },
   {
     "id": "pda-field-aligned-planning-and-scene-adaptive-insertion-in-remote-sensing",
@@ -1157,7 +1158,8 @@
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "urlLabel": "Scholar search",
-    "firstAuthor": true
+    "firstAuthor": true,
+    "correspondingAuthor": true
   },
   {
     "id": "weakly-supervised-battery-soh-evaluation-for-battery-with-error-imprecise-intervals",
@@ -1232,7 +1234,8 @@
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "urlLabel": "Scholar search",
-    "firstAuthor": false
+    "firstAuthor": false,
+    "correspondingAuthor": true
   },
   {
     "id": "a-missing-data-tolerant-hybrid-learning-method-for-solar-power-forecasting",
@@ -1326,7 +1329,8 @@
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "urlLabel": "Scholar search",
-    "firstAuthor": false
+    "firstAuthor": false,
+    "correspondingAuthor": true
   },
   {
     "id": "pre-fault-dynamic-security-assessment-of-power-systems-for-multiple-different-faults-via-multi-label",
@@ -1580,7 +1584,8 @@
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "urlLabel": "Scholar search",
-    "firstAuthor": false
+    "firstAuthor": false,
+    "correspondingAuthor": true
   },
   {
     "id": "a-hybrid-randomized-learning-system-for-temporal-adaptive-voltage-stability-assessment-of-power-syst",
@@ -1679,6 +1684,7 @@
     "selected": false,
     "source": "https://github.com/Rccccc-95/Rccccc-95.github.io",
     "urlLabel": "Scholar search",
-    "firstAuthor": true
+    "firstAuthor": true,
+    "correspondingAuthor": true
   }
 ]

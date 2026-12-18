@@ -8,10 +8,13 @@ The source is Natural Earth 1:10m Admin 0 and Admin 1, version 4.1.0,
 as generalized in the QGIS world_map.gpkg bundle.
 https://github.com/qgis/QGIS/blob/master/resources/data/README_world_map.md
 
-The land texture samples the combined polygon footprint on a 160 by 80
-grid with 2.25 degree spacing. Only grid points are retained. The
-equirectangular coordinates are x = longitude + 180, y = 90 - latitude.
-Small islands and details of coastlines may be omitted at this scale.
+The world map shows a Robinson projection. The map generator dissolves
+land polygons before generalizing the coastlines. It omits political
+borders and very small islands. The source points are longitude and
+latitude in degrees. The projected points use the same 360 by 182 view
+as the SVG. To refresh the geometry, use scripts/make_visitor_atlas.py
+with GDAL, pyproj and the QGIS world_map.gpkg path as the first argument.
+The standard Pages build uses the precomputed SVG and JSON files.
 
 The markers are approximate reference points for aggregate counts.
 Most use the centroid of the largest polygon or an interior point

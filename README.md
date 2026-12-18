@@ -1,6 +1,6 @@
 # Chao Ren · 任超 — Academic homepage
 
-A bilingual, accessible static academic website. English is the default. Chinese is under `/zh/`. The site includes a searchable bibliography, topic/year/type filters, individual and complete BibTeX downloads, responsive navigation, and printable pages. Content is rendered as HTML and remains readable without JavaScript. Fonts, styles, publication data and figures are served locally. The visitor map uses a local, borderless base map and a public aggregate counter.
+A bilingual, accessible static academic website. English is the default. Chinese is under `/zh/`. The site includes a searchable bibliography, year, research area, type and authorship filters, individual and complete BibTeX downloads, responsive navigation, and printable pages. Content is rendered as HTML and remains readable without JavaScript. Fonts, styles, publication data and figures are served locally. The visitor map uses a local, borderless base map and a public aggregate counter.
 
 ## Publish on GitHub Pages
 
@@ -46,6 +46,7 @@ To refresh the committed root HTML for branch-based deployment, run `python3 scr
 
 - `type`: `journal`, `conference`, or `preprint`.
 - `topics`: any of `aerospace`, `quantum`, `federated`, `foundation`, `energy`, `trustworthy`, `communications`. A paper can have multiple relevant themes.
+- `firstAuthor`, `coFirstAuthor` and `correspondingAuthor` flag documented roles for Chao Ren. The first-author filter includes equal first authorship. A paper can match both first and corresponding. The other-author filter covers remaining records. Use `?authorship=first`, `?authorship=corresponding` or `?authorship=other` to share a filtered list.
 - `yearBasis: "acceptance"`: clearly marks an acceptance year where the final journal issue year was not verified.
 - `urlLabel: "Scholar search"`: denotes a title search rather than a verified publisher link.
 - `note` / `noteZh`: bilingual status or authorship notes, including early-access/issue-year differences.
@@ -79,6 +80,6 @@ The blue visual theme is defined in `assets/site.css`. Chinese typography remain
 
 English and Chinese versions of both pages share the [aggregate API](https://renchao-visitor-counts.ganfandiyiming.chatgpt.site/v1/visits) configured in `data/visitor-map.json`. Counting began on 9 December 2026. The 18 December migration preserved 32 historical counts, including initial setup visits. The service adds these counts once to the new totals. A dated snapshot in the HTML remains available when JavaScript or the counter cannot load.
 
-The counter estimates the region from network geolocation and stores only the running total for each region. The database contains no IP addresses or visit logs. China includes Hong Kong, Macao and Taiwan. The map uses representative points for groups, with no political borders, flags or individual locations. See `assets/visitor-atlas-sources.txt` for its provenance.
+The counter estimates the region from network geolocation and stores only the running total for each region. The database contains no IP addresses or visit logs. China includes Hong Kong, Macao and Taiwan. The Robinson map uses representative points for groups, with no political borders, flags or individual locations. Marker radius and color track relative visit counts, with matching list colors. See `assets/visitor-atlas-sources.txt` for the source and optional regeneration steps.
 
 Each visible page reads the totals. Only the production homepage origin can record a visit through the browser. A successful count saves one timestamp in local storage to limit repeat counts across tabs and languages for 30 minutes. If storage is unavailable or the browser requests Do Not Track or Global Privacy Control, the page only reads totals. While the map is visible it refreshes every two minutes without adding a visit. VPNs, shared networks, privacy settings and blocked requests affect these estimates. They do not measure unique people.

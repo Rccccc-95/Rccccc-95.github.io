@@ -194,10 +194,14 @@ def main():
             'Check the original visitor totals and the combined count for China.')
     require(not {'HK', 'MO', 'TW'}.intersection(set(atlas['places']) | set(counts)),
             'The aggregate counter must group Hong Kong, Macao and Taiwan under China.')
-    require([300.375, 66.375] in atlas['dots'], 'Check the island of Taiwan on the base map.')
+    require(set(atlas['locations']) == set(atlas['places']), 'Map projection has missing markers.')
+    require(all(0 <= x <= 360 and 0 <= y <= 182 for x, y in atlas['places'].values()),
+            'Visitor marker outside projected extent.')
     require(set(counts) <= set(atlas['places']), 'Missing map marker for a visitor group.')
     try:
-        ET.parse(OUT / 'assets/visitor-world.svg')
+        svg = ET.parse(OUT / 'assets/visitor-world.svg').getroot()
+        require(svg.get('viewBox') == '0 0 360 182' and svg.find('.//*[@id="coast"]') is not None,
+                'Missing projected coastline or incorrect map dimensions.')
     except (ET.ParseError, FileNotFoundError) as error:
         require(False, f'Invalid visitor map SVG: {error}')
     require([p['id'] for p in selected] == REPRESENTATIVE_IDS,
@@ -305,7 +309,7 @@ def main():
             require(institution is not None and laboratory == institution + 1,
                     f'{path}: laboratory must immediately follow the institution')
             local_map = ('../' if folder else '') + 'assets/visitor-world.svg'
-            maps = [a.get('src') for t, a in doc.tags if t == 'img' and 'visitor-map' in a.get('class', '').split()]
+            maps = [urlsplit(a.get('src', '')).path for t, a in doc.tags if t == 'img' and 'visitor-map' in a.get('class', '').split()]
             require(maps == [local_map], f'{path}: expected a single local visitor map')
             endpoints = [a.get('data-endpoint') for t, a in doc.tags if a.get('id') == 'visitor-map']
             require(endpoints == [visitor['endpoint']], f'{path}: unexpected visitor counter')
@@ -314,6 +318,11 @@ def main():
             for tag in ('li', 'g'):
                 keys = [a['data-area'] for t, a in doc.tags if t == tag and 'data-area' in a]
                 require(sorted(keys) == sorted(counts), f'{path}: check {tag} visitor groups')
+            colors = {code: str(int(4 * ((n - 1) / max(max(counts.values()) - 1, 1))**0.5 + 0.5))
+                      for code, n in counts.items()}
+            for tag in ('g', 'li'):
+                require({a['data-area']: a.get('data-level') for t, a in doc.tags if t == tag and 'data-area' in a} == colors,
+                        f'{path}: inaccurate {tag} marker colors')
             require(f'id="visit-count">{sum(counts.values())}</strong>' in footer,
                     f'{path}: missing historical total')
             rows = [a for t, a in doc.tags if t == 'li' and 'publication' in a.get('class', '').split()]
@@ -326,6 +335,22 @@ def main():
                     f'{path}: conference papers and preprints must not inherit journal metrics')
             require(all('hidden' not in row for row in rows), f'{path}: papers must remain visible without JS')
             if filename == 'publications.html':
+                require([a.get('id') for t, a in doc.tags if t == 'select'] ==
+                        ['year-filter', 'topic-filter', 'type-filter', 'authorship-filter'],
+                        f'{path}: missing publication filters')
+                options = doc.source.partition('id="authorship-filter">')[2].partition('</select>')[0]
+                require(re.findall(r'<option value="([^"]*)"', options) == ['', 'first', 'corresponding', 'other'],
+                        f'{path}: incorrect authorship filter options')
+                for row, paper in zip(rows, sorted(publications, key=lambda p: -p['year'])):
+                    roles = set()
+                    first = bool(re.match(r'^(Chao Ren|C\.\s*Ren)(,|\s+and\b)', paper['authors']))
+                    require(first == paper['firstAuthor'], f"{paper['id']}: first author metadata mismatch")
+                    if first or 'Chao Ren' in paper.get('equalContributionAuthors', []):
+                        roles.add('first')
+                    if paper.get('correspondingAuthor') is True:
+                        roles.add('corresponding')
+                    require(set(row.get('data-authorship', '').split()) == (roles or {'other'}),
+                            f"{path}: wrong authorship for {paper['id']}")
                 require(all('data-search' in row for row in rows), f'{path}: paper missing search text')
                 require(any(t == 'label' and a.get('for') == 'publication-search' for t, a in doc.tags), f'{path}: search field label missing')
                 require(not any(t == 'a' and 'pub-thumbnail' in a.get('class', '').split() for t, a in doc.tags),
