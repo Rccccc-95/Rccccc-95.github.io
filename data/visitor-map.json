@@ -1,12 +1,36 @@
 {
-  "provider": "Flag Counter",
-  "counterId": "T9mk",
-  "createdOn": "2026-12-09",
-  "imageUrl": "https://s05.flagcounter.com/map/T9mk/size_m/txt_17385C/border_FFFFFF/pageviews_1/viewers_0/flags_0/",
-  "statisticsUrl": "https://s05.flagcounter.com/more/T9mk/",
-  "countriesUrl": "https://s05.flagcounter.com/countries/T9mk/",
-  "privacyUrl": "https://flagcounter.com/privacy.html",
-  "helpUrl": "https://flagcounter.com/faq.html",
-  "width": 600,
-  "height": 291
+  "endpoint": "https://renchao-visitor-counts.ganfandiyiming.chatgpt.site/v1/visits",
+  "since": "2026-12-09",
+  "snapshotDate": "2026-12-18",
+  "counts": {
+    "US": 13,
+    "CN": 9,
+    "JP": 5,
+    "SE": 2,
+    "GB": 1,
+    "NO": 1,
+    "SG": 1
+  },
+  "names": {
+    "zh": {
+      "US": "美国",
+      "CN": "中国",
+      "JP": "日本",
+      "SE": "瑞典",
+      "GB": "英国",
+      "NO": "挪威",
+      "SG": "新加坡",
+      "ZZ": "来源未知"
+    },
+    "en": {
+      "US": "United States",
+      "CN": "China",
+      "JP": "Japan",
+      "SE": "Sweden",
+      "GB": "United Kingdom",
+      "NO": "Norway",
+      "SG": "Singapore",
+      "ZZ": "Unknown"
+    }
+  }
 }

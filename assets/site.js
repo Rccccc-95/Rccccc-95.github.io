@@ -1,17 +1,132 @@
 'use strict';
-const visitorMap = document.querySelector('.visitor-map');
-if (visitorMap) {
-  const mapLink = visitorMap.closest('.visitor-map-link');
-  const unavailable = document.querySelector('.visitor-unavailable');
-  function updateMapAvailability() {
-    const failed = visitorMap.complete && visitorMap.naturalWidth === 0;
-    mapLink.hidden = failed;
-    unavailable.hidden = !failed;
+// The HTML already contains a dated aggregate snapshot. A blocked or invalid
+// response leaves it visible and never sends a reader to another statistics site.
+function startVisitorMap(section) {
+  const list = section.querySelector('.visitor-list');
+  const markers = section.querySelector('.visitor-markers');
+  const fallback = section.querySelector('.visitor-fallback');
+  const total = section.querySelector('#visit-count');
+  const places = JSON.parse(section.querySelector('#visitor-places').textContent);
+  const locale = document.documentElement.lang;
+  const names = new Map([...list.children].map(row => [row.dataset.area, row.firstChild.textContent]));
+  names.set('ZZ', locale === 'zh-CN' ? '来源未知' : 'Unknown');
+  const display = Intl.DisplayNames && new Intl.DisplayNames([locale], {type:'region'});
+  const number = new Intl.NumberFormat(locale);
+  const minVisits = Number(total.textContent);
+  let last = '';
+  const svg = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
+
+  function show(data) {
+    if (!data.byArea || !Number.isSafeInteger(data.visits) || data.visits < minVisits) return;
+    const merged = new Map();
+    for (let [code, count] of Object.entries(data.byArea)) {
+      if (!Number.isSafeInteger(count) || count < 1) return;
+      if (['TW', 'HK', 'MO'].includes(code)) code = 'CN';
+      if (!Object.hasOwn(places, code)) code = 'ZZ';
+      merged.set(code, (merged.get(code) || 0) + count);
+    }
+    const entries = [...merged].sort(([a,m],[b,n]) => n-m || a.localeCompare(b));
+    if (entries.reduce((sum, row) => sum + row[1], 0) !== data.visits) return;
+    if (last === JSON.stringify(entries)) return;
+    const peak = entries[0][1];
+    const rows = document.createDocumentFragment();
+    const dots = document.createDocumentFragment();
+    for (const [code, count] of entries) {
+      const name = names.get(code) || display?.of(code) || code;
+      const row = document.createElement('li');
+      const label = document.createElement('span');
+      const bar = document.createElement('i');
+      const value = document.createElement('b');
+      label.textContent = name;
+      value.textContent = number.format(count);
+      bar.setAttribute('aria-hidden', 'true');
+      bar.style.setProperty('--share', count / peak);
+      row.dataset.area = code;
+      row.append(label, bar, value);
+      rows.append(row);
+      if (!places[code]) continue;
+      const [x,y] = places[code];
+      const g = svg('g'), title = svg('title'), halo = svg('circle'), dot = svg('circle');
+      g.dataset.area = code;
+      g.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+      title.textContent = name + ' · ' + number.format(count);
+      const radius = 1.9 + 2.4 * Math.sqrt(count / peak);
+      halo.setAttribute('class','halo');
+      halo.setAttribute('r', radius + 2.2);
+      dot.setAttribute('r', radius);
+      g.append(title,halo,dot);
+      dots.append(g);
+    }
+    list.replaceChildren(rows);
+    markers.replaceChildren(dots);
+    total.textContent = number.format(data.visits);
+    fallback.hidden = true;
+    last = JSON.stringify(entries);
   }
-  visitorMap.addEventListener('load', updateMapAvailability);
-  visitorMap.addEventListener('error', updateMapAvailability);
-  if (visitorMap.complete) updateMapAvailability();
+
+  // Highlight the same group on the map and in the accessible text list.
+  let highlighted = [];
+  function clear() {
+    highlighted.forEach(el => el.classList.remove('highlight'));
+    highlighted = [];
+  }
+  section.addEventListener('pointerover', event => {
+    const code = event.target.closest('[data-area]')?.dataset.area;
+    clear();
+    if (!code) return;
+    highlighted = [...section.querySelectorAll('[data-area]')].filter(el => el.dataset.area === code);
+    highlighted.forEach(el => el.classList.add('highlight'));
+  });
+  section.addEventListener('pointerleave', clear);
+
+  const storageKey = 'cr-visit-time';
+  const interval = 30 * 60 * 1000;
+  let busy = false;
+  async function refresh(initial) {
+    if (busy) return;
+    busy = true;
+    let record = initial && location.origin === 'https://rccccc-95.github.io' &&
+      navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
+    const now = Date.now();
+    if (record) {
+      try {
+        const age = now - Number(localStorage.getItem(storageKey));
+        if (age >= 0 && age < interval) record = false;
+      } catch { record = false; }
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+    try {
+      const response = await fetch(section.dataset.endpoint, {
+        method: record ? 'POST' : 'GET',
+        credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: controller.signal
+      });
+      if (!response.ok) return;
+      show(await response.json());
+      if (record && fallback.hidden) localStorage.setItem(storageKey, String(now));
+    } catch {
+      // Keep the last successful totals, or the dated HTML fallback.
+    } finally {
+      clearTimeout(timer);
+      busy = false;
+    }
+  }
+  function init() {
+    if (document.hidden) return;
+    document.removeEventListener('visibilitychange', init);
+    refresh(true);
+    window.setInterval(() => {
+      const rect = section.getBoundingClientRect();
+      if (!document.hidden && rect.top < innerHeight && rect.bottom >= 0) refresh(false);
+    }, 120000);
+  }
+  if (document.hidden) document.addEventListener('visibilitychange', init);
+  else init();
 }
+
+const visitorSection = document.getElementById('visitor-map');
+if (visitorSection) startVisitorMap(visitorSection);
+
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.header-nav');
 menuButton?.addEventListener('click', () => {

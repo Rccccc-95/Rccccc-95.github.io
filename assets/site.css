@@ -29,7 +29,7 @@ h4{font-size:1rem}
 h2{font-size:1.75rem}
 html:lang(zh-CN) :is(h1,h2,.profile-name){font-family:var(--sans);font-weight:700;letter-spacing:.035em}
 html:lang(zh-CN) h2{font-size:1.42rem;line-height:1.45}
-html:lang(en) :is(.lead,.research-item p,.contribution-list p,.applications p,.paper-note,.section-description,.recruiting p,.project-list p:not(.project-sponsor),.detail,.metrics-note,.news-list li>div,.service-group>p,.service-items p,.award-list p,.visitor-copy>p:first-of-type,.publications-heading p){text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:8 4 4;text-wrap:pretty}
+html:lang(en) :is(.lead,.research-item p,.contribution-list p,.applications p,.paper-note,.section-description,.recruiting p,.project-list p:not(.project-sponsor),.detail,.metrics-note,.news-list li>div,.service-group>p,.service-items p,.award-list p,.publications-heading p){text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:8 4 4;text-wrap:pretty}
 summary,button,select{cursor:pointer}
 button,select,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0}
@@ -42,7 +42,7 @@ time,.pub-badge,.results-status,.year-heading{font-variant-numeric:tabular-nums}
 
 /* Masthead and full-width illustration */
 .site-header{height:var(--bar);background:white;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
-.header-inner,.brand,.header-nav,.header-nav a,.language,.profile-links a,.opportunity-strip,.opportunity-strip>a,.section-links,.section-links a,.section-head,.intro-head,.interaction-key>span,.contact-emails,.footer-meta,.visitor-links{display:flex;align-items:center}
+.header-inner,.brand,.header-nav,.header-nav a,.language,.profile-links a,.opportunity-strip,.opportunity-strip>a,.section-links,.section-links a,.section-head,.intro-head,.interaction-key>span,.contact-emails,.footer-meta{display:flex;align-items:center}
 .header-inner{height:100%;gap:30px}
 .brand{gap:10px;font-size:1.31rem;white-space:nowrap}
 .brand:hover{text-decoration:none;color:var(--navy)}
@@ -278,13 +278,29 @@ details[data-pinned]:is(.timeline-entry,.service-disclosure)>summary{background:
 .year-group li:first-child{border-top:none}
 .page-footer{border-top:1px solid var(--rule);margin-top:55px;padding:19px 0 30px}
 .footer-meta{justify-content:space-between;gap:14px;color:var(--soft);font-size:.86rem}
-.visitor-stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,405px);align-items:center;gap:38px;margin-top:16px;padding-top:22px;border-top:1px solid var(--line)}
-.visitor-copy h2,html:lang(zh-CN) .visitor-copy h2{font-size:1.16rem}
-.visitor-copy p,.visitor-unavailable{font-size:.875rem;line-height:1.7;color:var(--soft);margin-top:8px}
-.visitor-links{flex-wrap:wrap;gap:4px 16px}
-.visitor-map{height:auto;width:100%;object-fit:contain}
-
-
+/* Local, borderless visitor map. All figures also appear in the text list. */
+.visitor-stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,45%);align-items:start;gap:clamp(30px,6vw,95px);margin-top:16px;padding:27px 0 8px;border-top:1px solid var(--line)}
+.visitor-title{display:flex;align-items:baseline;gap:16px;color:var(--soft)}
+.visitor-copy h2,html:lang(zh-CN) .visitor-copy h2{font-size:1.34rem;letter-spacing:0}
+.visitor-title strong{font-size:1.15rem;color:var(--blue);font-variant-numeric:tabular-nums}
+.visitor-period,.visitor-fallback,.visitor-method p{color:var(--soft);line-height:1.65;font-size:.875rem;margin-top:6px}
+.visitor-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;max-height:192px;overflow-y:auto;overscroll-behavior:contain;margin:13px 0 10px;padding:0}
+.visitor-list li{display:flex;align-items:center;gap:10px;min-height:32px;line-height:1.4;padding:4px 0;color:#294763;min-width:0}
+.visitor-list li span{overflow-wrap:anywhere}
+.visitor-list li i{min-width:15px;flex:1;height:3px;background:#eaf1f7;border-radius:2px}
+.visitor-list li i::before{display:block;content:"";height:100%;background:#759dc6;transform-origin:left;transform:scaleX(var(--share));border-radius:2px}
+.visitor-list b{min-width:1.6em;text-align:right;font-variant-numeric:tabular-nums;color:var(--navy)}
+.visitor-list li.highlight,.visitor-list li.highlight b{color:#0b5d9f}
+.visitor-list li.highlight i::before{background:#125b98}
+.visitor-world{position:relative;align-self:start}
+.visitor-map,.visitor-markers{width:100%;height:auto;aspect-ratio:2/1}
+.visitor-markers{position:absolute;inset:0;display:block}
+.visitor-markers circle{fill:#155d99;stroke:white;stroke-width:.9}
+.visitor-markers .halo{fill:#397fbe;opacity:.22;stroke:none}
+.visitor-markers .highlight .halo{opacity:.48}
+.visitor-markers .highlight circle:not(.halo){fill:#072f60}
+.visitor-method{margin-top:10px}
+.visitor-method summary{text-decoration:underline;text-decoration-color:#a5bfd9;text-underline-offset:3px}
 /* Compact reading widths */
 @media(max-width:1120px){
   :root{--side:223px;--gap:48px;--margin:34px;--band:166px}
@@ -391,7 +407,8 @@ details[data-pinned]:is(.timeline-entry,.service-disclosure)>summary{background:
   .footer-meta{align-items:baseline}
   .footer-meta span{display:block}
   .visitor-stats{grid-template-columns:1fr;gap:16px}
-  .visitor-map{max-width:400px}
+  .visitor-world{width:100%;max-width:500px;justify-self:center}
+  .visitor-list{gap:0 20px}
 }
 @media(max-width:560px){
   :root{--band:135px}
@@ -423,6 +440,9 @@ details[data-pinned]:is(.timeline-entry,.service-disclosure)>summary{background:
   .paper-actions{gap:10px 14px}
   .pub-title,.featured-publication .pub-title{font:700 1.02rem/1.45 var(--sans);letter-spacing:0}
   .recruiting h3{font-size:.97rem}
+}
+@media(max-width:470px){
+  .visitor-list{grid-template-columns:1fr;max-height:256px}
 }
 @media(max-width:380px){
   .brand-mark{width:31px;height:31px}

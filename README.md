@@ -1,6 +1,6 @@
 # Chao Ren · 任超 — Academic homepage
 
-A bilingual, accessible static academic website. English is the default. Chinese is under `/zh/`. The site includes a searchable bibliography, topic/year/type filters, individual and complete BibTeX downloads, responsive navigation, and printable pages. Content is rendered as HTML and remains readable without JavaScript. Fonts, styles, publication data and figures are served locally. Each content page requests one remote image for the visitor map described below.
+A bilingual, accessible static academic website. English is the default. Chinese is under `/zh/`. The site includes a searchable bibliography, topic/year/type filters, individual and complete BibTeX downloads, responsive navigation, and printable pages. Content is rendered as HTML and remains readable without JavaScript. Fonts, styles, publication data and figures are served locally. The visitor map uses a local, borderless base map and a public aggregate counter.
 
 ## Publish on GitHub Pages
 
@@ -77,8 +77,8 @@ The blue visual theme is defined in `assets/site.css`. Chinese typography remain
 
 ## Visitor map
 
-All four content pages share one Flag Counter map (`T9mk`), configured in `data/visitor-map.json`. The map and country/region breakdown aggregate visits across both languages. Counting began on 9 December 2026, including initial setup and verification visits; earlier traffic cannot be reconstructed. Redirect aliases do not load a second counter.
+English and Chinese versions of both pages share the [aggregate API](https://renchao-visitor-counts.ganfandiyiming.chatgpt.site/v1/visits) configured in `data/visitor-map.json`. Counting began on 9 December 2026. The 18 December migration preserved 32 historical counts, including initial setup visits. The service adds these counts once to the new totals. A dated snapshot in the HTML remains available when JavaScript or the counter cannot load.
 
-The embedded map is a remote image, not a third-party JavaScript bundle. It loads on each page visit even when the footer is off screen; do not add a second counter image to the same page, which would inflate view counts. An origin-only referrer policy keeps publication search terms out of the image request. If loading fails, the footer keeps a link to the statistics page and displays an availability message rather than a fabricated count.
+The counter estimates the region from network geolocation and stores only the running total for each region. The database contains no IP addresses or visit logs. China includes Hong Kong, Macao and Taiwan. The map uses representative points for groups, with no political borders, flags or individual locations. See `assets/visitor-atlas-sources.txt` for its provenance.
 
-Flag Counter estimates country/region from IP addresses. Its [privacy policy](https://flagcounter.com/privacy.html) describes IP hashing for duplicate filtering and states that the embedded image does not set cookies or log full visitor IP addresses. The website displays aggregate geography only. VPNs, shared networks, blocked images and service availability affect the result; it is not an exact count of individual people. The [FAQ](https://flagcounter.com/faq.html) notes that free maps may update about every five minutes and counters without a new visitor for over 30 days may be removed. No paid plan or email account was configured.
+Each visible page reads the totals. Only the production homepage origin can record a visit through the browser. A successful count saves one timestamp in local storage to limit repeat counts across tabs and languages for 30 minutes. If storage is unavailable or the browser requests Do Not Track or Global Privacy Control, the page only reads totals. While the map is visible it refreshes every two minutes without adding a visit. VPNs, shared networks, privacy settings and blocked requests affect these estimates. They do not measure unique people.

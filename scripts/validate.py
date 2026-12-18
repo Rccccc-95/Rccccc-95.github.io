@@ -188,6 +188,18 @@ def main():
     paper_notes = json.loads((ROOT / 'data/selected-paper-notes.json').read_text())
     require(set(paper_notes) == {p['id'] for p in selected}, 'Research notes must match the selected bibliography.')
     visitor = json.loads((ROOT / 'data/visitor-map.json').read_text())
+    atlas = json.loads((ROOT / 'assets/visitor-atlas.json').read_text())
+    counts = visitor['counts']
+    require(sum(counts.values()) == 32 and counts.get('CN') == 9,
+            'Check the original visitor totals and the combined count for China.')
+    require(not {'HK', 'MO', 'TW'}.intersection(set(atlas['places']) | set(counts)),
+            'The aggregate counter must group Hong Kong, Macao and Taiwan under China.')
+    require([300.375, 66.375] in atlas['dots'], 'Check the island of Taiwan on the base map.')
+    require(set(counts) <= set(atlas['places']), 'Missing map marker for a visitor group.')
+    try:
+        ET.parse(OUT / 'assets/visitor-world.svg')
+    except (ET.ParseError, FileNotFoundError) as error:
+        require(False, f'Invalid visitor map SVG: {error}')
     require([p['id'] for p in selected] == REPRESENTATIVE_IDS,
             'Homepage must retain all ten requested representative papers in their specified order.')
     require([p.get('selectedOrder') for p in selected] == list(range(1, len(REPRESENTATIVE_IDS) + 1)),
@@ -292,9 +304,18 @@ def main():
             laboratory = next((i for i, (_, a) in enumerate(doc.tags) if 'profile-lab' in a.get('class', '').split()), None)
             require(institution is not None and laboratory == institution + 1,
                     f'{path}: laboratory must immediately follow the institution')
-            maps = [a for t, a in doc.tags if t == 'img' and a.get('src') == visitor['imageUrl']]
-            require(len(maps) == 1 and maps[0].get('referrerpolicy') == 'origin',
-                    f'{path}: expected one shared visitor map with an origin-only referrer')
+            local_map = ('../' if folder else '') + 'assets/visitor-world.svg'
+            maps = [a.get('src') for t, a in doc.tags if t == 'img' and 'visitor-map' in a.get('class', '').split()]
+            require(maps == [local_map], f'{path}: expected a single local visitor map')
+            endpoints = [a.get('data-endpoint') for t, a in doc.tags if a.get('id') == 'visitor-map']
+            require(endpoints == [visitor['endpoint']], f'{path}: unexpected visitor counter')
+            footer = doc.source.partition('id="visitor-map"')[2].partition('</section>')[0]
+            require('<a ' not in footer and 'href=' not in footer, f'{path}: visitor links should stay off the map')
+            for tag in ('li', 'g'):
+                keys = [a['data-area'] for t, a in doc.tags if t == tag and 'data-area' in a]
+                require(sorted(keys) == sorted(counts), f'{path}: check {tag} visitor groups')
+            require(f'id="visit-count">{sum(counts.values())}</strong>' in footer,
+                    f'{path}: missing historical total')
             rows = [a for t, a in doc.tags if t == 'li' and 'publication' in a.get('class', '').split()]
             expected = len(publications) if filename == 'publications.html' else selected_count
             require(len(rows) == expected, f'{path}: expected {expected} publication rows, found {len(rows)}')

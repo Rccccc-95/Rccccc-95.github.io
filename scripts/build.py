@@ -20,6 +20,7 @@ JOURNAL_METRICS = json.loads(METRICS_FILE.read_text()) if METRICS_FILE.exists() 
 FELLOWS_FILE = ROOT / 'data/mentor-fellows.json'
 MENTOR_FELLOWS = json.loads(FELLOWS_FILE.read_text()) if FELLOWS_FILE.exists() else {}
 VISITOR_MAP = json.loads((ROOT / 'data/visitor-map.json').read_text())
+ATLAS = json.loads((ROOT / 'assets/visitor-atlas.json').read_text())
 E = lambda value: html.escape(str(value), quote=True)
 
 PAPER_NOTES = json.loads((ROOT / 'data/selected-paper-notes.json').read_text())
@@ -330,16 +331,56 @@ def publications(lang):
         content+=f'<section class="year-group" id="year-{year}"><h2 class="year-heading">{year}</h2><ul class="publication-list">'+''.join(paper_html(p,lang,True) for p in PAPERS if p['year']==year)+'</ul></section>'
     return content
 
+def write_visitor_world():
+    # A single SVG path gives the borderless land texture without thousands of DOM nodes.
+    dots = ''.join(f'M{x:.3f} {y:.3f}h.01' for x, y in ATLAS['dots'])
+    world = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180">'
+             f'<path d="{dots}" stroke="#a9c5df" stroke-width="1.42" stroke-linecap="round"/></svg>')
+    (OUT / 'assets/visitor-world.svg').write_text(world)
+
+
 def visitor_map_html(lang):
     zh = lang == 'zh'
-    title = '访客地图' if zh else 'Visitors around the world'
-    description = '根据访问 IP 估算访客所在国家或地区，不展示完整 IP 地址。' if zh else 'Visitor countries and regions, estimated from IP addresses. Full IP addresses are not displayed.'
-    details = '国家或地区明细' if zh else 'Country / region details'
-    privacy = '隐私说明' if zh else 'Privacy'
-    note = '自 2026 年 12 月起累计，中英文页面共享统计。' if zh else 'Since December 2026 · Shared across both languages.'
-    fallback = '地图暂时无法加载，可通过上方链接查看访问统计。' if zh else 'The map is currently unavailable. View visitor statistics using the link above.'
-    alt = '访客国家或地区分布地图，由 Flag Counter 提供' if zh else 'Map of visitor countries and regions, provided by Flag Counter'
-    return f'''<section class="visitor-stats" id="visitor-map" aria-labelledby="visitor-heading"><div class="visitor-copy"><h2 id="visitor-heading">{title}</h2><p>{description}</p><p class="visitor-links"><a href="{E(VISITOR_MAP['countriesUrl'])}" target="_blank" rel="noopener noreferrer">{details}</a><a href="{E(VISITOR_MAP['privacyUrl'])}" target="_blank" rel="noopener noreferrer">{privacy}</a></p><p class="visitor-note">{note}</p></div><a class="visitor-map-link" href="{E(VISITOR_MAP['statisticsUrl'])}" target="_blank" rel="noopener noreferrer"><img class="visitor-map" src="{E(VISITOR_MAP['imageUrl'])}" alt="{alt}" width="{VISITOR_MAP['width']}" height="{VISITOR_MAP['height']}" loading="eager" decoding="async" referrerpolicy="origin"></a><p class="visitor-unavailable" role="status" hidden>{fallback}</p></section>'''
+    prefix = '../' if zh else ''
+    title = '访客分布' if zh else 'Visitor map'
+    label = '次访问' if zh else 'visits'
+    source_label = '访问来源及次数' if zh else 'Visits by origin'
+    since = '自 2026 年 12 月 9 日起' if zh else 'Since 9 December 2026'
+    method = '统计说明' if zh else 'How visits are counted'
+    note = ('根据 IP 估算访问来源。中国的统计包含香港、澳门和台湾地区。地图标记为区域示意点。'
+            '统计库只保存各地区的累计次数。浏览器在本地保留上次计数时间，30 分钟内重复访问只计一次。'
+            '总数包含迁移时的 32 条历史记录。' if zh else
+            'IP geolocation estimates the origin of visits. Figures for China include Hong Kong, Macao and Taiwan. '
+            'Markers show approximate regions. The counter stores only regional totals. '
+            'A timestamp in your browser limits repeat counts to one per 30 minutes. '
+            'Totals include 32 records from the previous counter.')
+    fallback = ('历史汇总，截至 2026 年 12 月 18 日' if zh else 'Archived totals as of 18 December 2026')
+    names = VISITOR_MAP['names'][lang]
+    counts = VISITOR_MAP['counts']
+    labels, markers = [], []
+    peak = max(counts.values())
+    for code, count in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
+        name = E(names[code])
+        labels.append(f'<li data-area="{code}"><span>{name}</span><i aria-hidden="true" style="--share:{count / peak:.4f}"></i><b>{count}</b></li>')
+        x, y = ATLAS['places'][code]
+        r = 1.9 + 2.4 * (count / peak)**0.5
+        markers.append(f'<g data-area="{code}" transform="translate({x} {y})"><title>{name} · {count}</title>'
+                       f'<circle class="halo" r="{r+2.2:.2f}"/><circle r="{r:.2f}"/></g>')
+    locations = json.dumps(ATLAS['places'], separators=(',', ':'))
+    return f'''<section class="visitor-stats" id="visitor-map" aria-labelledby="visitor-heading" data-endpoint="{E(VISITOR_MAP['endpoint'])}">
+<div class="visitor-copy">
+<div class="visitor-title"><h2 id="visitor-heading">{title}</h2><span><strong id="visit-count">{sum(counts.values())}</strong> {label}</span></div>
+<p class="visitor-period">{since}</p>
+<ol class="visitor-list" aria-label="{source_label}">{''.join(labels)}</ol>
+<p class="visitor-fallback" role="status">{fallback}</p>
+<details class="visitor-method"><summary>{method}{icon('down')}</summary><p>{note}</p></details>
+</div>
+<div class="visitor-world" aria-hidden="true">
+<img class="visitor-map" src="{prefix}assets/visitor-world.svg" alt="" width="720" height="360" loading="lazy">
+<svg viewBox="0 0 360 180" class="visitor-markers">{''.join(markers)}</svg>
+</div>
+<script type="application/json" id="visitor-places">{locations}</script>
+</section>'''
 
 
 def page(lang, is_pubs=False):
@@ -359,7 +400,7 @@ def page(lang, is_pubs=False):
     alt_zh=filename if lang=='zh' else 'zh/'+filename
     schema={'@context':'https://schema.org','@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Chao Ren','alternateName':'任超','jobTitle':p['role'],'affiliation':{'@type':'Organization','name':p['affiliation']},'email':EMAILS,'image':BASE+'assets/portrait.jpg','url':BASE,'sameAs':[SCHOLAR,'https://people.ucas.ac.cn/~renchao','https://github.com/Rccccc-95']}}
     return f'''<!doctype html>
-<html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#17385c"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css?v=20261213b"><script src="{prefix}assets/site.js?v=20261213b" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
+<html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#17385c"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css?v=20261218a"><script src="{prefix}assets/site.js?v=20261218a" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
 <body id="top"><noscript><style>.menu-toggle,.interaction-key,.publication-tools{{display:none}}@media(max-width:850px){{.site-header{{height:auto;position:static}}.header-inner{{flex-wrap:wrap;padding-top:16px;padding-bottom:16px}}.header-nav{{position:static;display:flex;order:4;width:100%;border:0;padding:8px 0 0}}.header-nav .secondary-nav{{display:block}}}}</style></noscript><a class="skip-link" href="#main">{t['skip']}</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img class="brand-mark" src="{prefix}assets/brand-mark.png" alt="" width="46" height="46"><span>Chao Ren</span></a><nav class="header-nav" id="main-navigation" aria-label="{'主导航' if lang=='zh' else 'Main navigation'}">{nav}</nav><div class="language" aria-label="Language"><a href="{alt_en}" lang="en" hreflang="en"{' aria-current="true"' if lang=='en' else ''}>EN</a><span aria-hidden="true">/</span><a href="{alt_zh}" lang="zh-CN" hreflang="zh-CN"{' aria-current="true"' if lang=='zh' else ''}>中文</a></div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">{t['menu']}</button></div></header>
 <div class="cover" aria-hidden="true"><img src="{prefix}assets/remote-sensing.svg" alt="" width="640" height="200"></div>
 <div class="shell">{sidebar(lang,prefix,is_pubs)}<main id="main">{publications(lang) if is_pubs else home(lang)}</main></div>
@@ -369,6 +410,7 @@ def build():
     if OUT.exists(): shutil.rmtree(OUT)
     (OUT/'zh').mkdir(parents=True)
     shutil.copytree(ROOT/'assets', OUT/'assets', ignore=shutil.ignore_patterns('bib', 'publications.bib'))
+    write_visitor_world()
     (OUT/'assets/bib').mkdir(exist_ok=True)
     for p in PAPERS:
         (OUT/'assets/bib'/f'{p["id"]}.bib').write_text(bibtex(p)+'\n')
@@ -382,7 +424,7 @@ def build():
         (OUT/old).write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chao Ren</title><link rel="canonical" href="{BASE+new}"><meta http-equiv="refresh" content="0;url={new}"><p>This page has moved. <a href="{new}">Continue to Chao Ren’s website</a>.</p></html>')
     (OUT/'.nojekyll').touch()
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+p+'</loc><lastmod>2026-12-13</lastmod></url>' for p in ['index.html','publications.html','zh/index.html','zh/publications.html'])+'</urlset>')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+p+'</loc><lastmod>2026-12-18</lastmod></url>' for p in ['index.html','publications.html','zh/index.html','zh/publications.html'])+'</urlset>')
     (OUT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Chao Ren</title><style>body{max-width:600px;margin:15vh auto;padding:25px;font:18px/1.7 system-ui;color:#182d42}a{color:#174f79}</style><h1>Page not found</h1><p>页面未找到。</p><p><a href="/">English homepage</a> · <a href="/zh/">中文主页</a></p></html>')
     print(f'Built 4 bilingual pages, {len(PAPERS)} publications, {sum(p["selected"] for p in PAPERS)} selected papers.')
 

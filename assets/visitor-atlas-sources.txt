@@ -1,0 +1,20 @@
+Visitor atlas
+
+Made with Natural Earth, public domain.
+https://www.naturalearthdata.com/about/terms-of-use/
+https://www.naturalearthdata.com/downloads/10m-cultural-vectors/
+
+The source is Natural Earth 1:10m Admin 0 and Admin 1, version 4.1.0,
+as generalized in the QGIS world_map.gpkg bundle.
+https://github.com/qgis/QGIS/blob/master/resources/data/README_world_map.md
+
+The land texture samples the combined polygon footprint on a 160 by 80
+grid with 2.25 degree spacing. Only grid points are retained. The
+equirectangular coordinates are x = longitude + 180, y = 90 - latitude.
+Small islands and details of coastlines may be omitted at this scale.
+
+The markers are approximate reference points for aggregate counts.
+Most use the centroid of the largest polygon or an interior point
+when that centroid falls outside the polygon. Smaller territories
+use the corresponding local polygon where available. Vatican City
+uses a manually placed point. No marker identifies a visitor's location.
