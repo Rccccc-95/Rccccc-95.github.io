@@ -1,71 +1,148 @@
 'use strict';
-// The HTML already contains a dated aggregate snapshot. A blocked or invalid
-// response leaves it visible and never sends a reader to another statistics site.
+// Robinson projection. Half-width and northing at 5° intervals match the local SVG.
+function mapPoint(lon, lat) {
+  const table = [[178,0],[177.7508,5.5973],[177.1812,11.1947],[176.22,16.792],
+    [174.8316,22.3893],[173.194,27.9866],[170.88,33.584],[167.8006,39.1813],
+    [164.0448,44.7606],[159.5236,50.2947],[154.4862,55.7566],[148.63,61.1102],
+    [142.1508,66.3193],[135.2266,71.3479],[127.9108,76.1507],[119.8296,80.6737],
+    [110.5914,84.8085],[101.8516,88.1218],[94.7316,90.2795]];
+  const band = Math.abs(lat) / 5;
+  const i = Math.min(17, Math.floor(band));
+  const value = axis => table[i][axis] + (band - i) * (table[i+1][axis] - table[i][axis]);
+  return [180 + lon * value(0) / 180, 91 - Math.sign(lat) * value(1)];
+}
+
+// Request only the current connection's coarse location. Never forward the
+// provider's response, network address, ISP or network identifiers.
+async function estimatePlace(signal) {
+  const response = await fetch('https://get.geojs.io/v1/ip/geo.json', {
+    signal, credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store', redirect:'error'
+  });
+  if (!response.ok) return;
+  const {country_code:country, region, city, latitude, longitude} = await response.json();
+  if (!/^[A-Z]{2}$/.test(country) || (!region && !city) ||
+      !String(latitude ?? '').trim() || !String(longitude ?? '').trim()) return;
+  const lat = Number(latitude), lon = Number(longitude);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat)>90 || Math.abs(lon)>180) return;
+  return {country, region, city, lat10:Math.round(lat*10), lon10:Math.round(lon*10)};
+}
+
 function startVisitorMap(section) {
   const list = section.querySelector('.visitor-list');
   const markers = section.querySelector('.visitor-markers');
   const fallback = section.querySelector('.visitor-fallback');
   const tooltip = section.querySelector('.map-label');
   const total = section.querySelector('#visit-count');
-  const places = JSON.parse(section.querySelector('#visitor-places').textContent);
+  const mappedCount = section.querySelector('.mapped-count');
+  const breakdown = section.querySelector('.location-details');
+  const locations = section.querySelector('.location-list');
+  const legend = section.querySelector('.visitor-legend');
+  const areas = new Set(JSON.parse(section.querySelector('#visitor-areas').textContent));
   const locale = document.documentElement.lang;
+  const zh = locale === 'zh-CN';
   const names = new Map([...list.children].map(row => [row.dataset.area, row.firstChild.textContent]));
-  names.set('ZZ', locale === 'zh-CN' ? '来源未知' : 'Unknown');
+  names.set('ZZ', zh ? '来源未知' : 'Unknown');
   const display = Intl.DisplayNames && new Intl.DisplayNames([locale], {type:'region'});
   const number = new Intl.NumberFormat(locale);
-  const minVisits = Number(total.textContent);
+  let latestTotal = Number(total.textContent);
   let last = '';
   const svg = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
+  const country = code => ['TW', 'HK', 'MO'].includes(code) ? 'CN' : areas.has(code) ? code : 'ZZ';
+  const nameOf = code => names.get(code) || display?.of(code) || code;
+  const level = (n, max) => Math.round(4 * Math.sqrt((n-1) / Math.max(1, max-1)));
+  const localNames = {
+    'Hong Kong':'香港', 'Macao':'澳门', 'Macau':'澳门', 'Taiwan':'台湾', 'Taipei':'台北', 'New Taipei':'新北',
+    'Beijing':'北京','Shanghai':'上海','Tianjin':'天津','Chongqing':'重庆','Guangdong':'广东','Guangzhou':'广州',
+    'Shenzhen':'深圳','Zhejiang':'浙江','Hangzhou':'杭州','Jiangsu':'江苏','Nanjing':'南京','Suzhou':'苏州',
+    'Hubei':'湖北','Wuhan':'武汉','Hunan':'湖南','Changsha':'长沙','Sichuan':'四川','Chengdu':'成都',
+    'Anhui':'安徽','Hefei':'合肥','Fujian':'福建','Xiamen':'厦门','Fuzhou':'福州','Shandong':'山东',
+    'Jinan':'济南','Qingdao':'青岛','Liaoning':'辽宁','Dalian':'大连','Shenyang':'沈阳','Jilin':'吉林',
+    'Heilongjiang':'黑龙江','Harbin':'哈尔滨','Guizhou':'贵州','Hainan':'海南','Shaanxi':'陕西',"Xi'an":'西安',
+    'Shanxi':'山西','Henan':'河南','Zhengzhou':'郑州','Jiangxi':'江西','Hebei':'河北','Xinjiang':'新疆',
+    'Inner Mongolia':'内蒙古','Ningxia':'宁夏','Gansu':'甘肃','Qinghai':'青海','Tibet':'西藏','Guangxi':'广西',
+    'Yunnan':'云南','Tokyo':'东京','Singapore':'新加坡','Seoul':'首尔','London':'伦敦',
+    'Stockholm':'斯德哥尔摩','California':'加利福尼亚州','New York':'纽约','Washington':'华盛顿',
+    'Virginia':'弗吉尼亚州','Oregon':'俄勒冈州','Texas':'得克萨斯州'
+  };
+  function placeLabel(point) {
+    const parts = [nameOf(point.area), point.region, point.city].filter(Boolean)
+      .map(name => zh && Object.hasOwn(localNames, name) ? localNames[name] : name);
+    return [...new Set(parts)].join(' · ');
+  }
 
-  function show(data, archived = false) {
-    if (!data.byArea || !Number.isSafeInteger(data.visits) || data.visits < minVisits) return;
+  function show(data) {
+    if (!data.byArea || !Number.isSafeInteger(data.visits) || data.visits < latestTotal) return;
     const merged = new Map();
-    for (let [code, count] of Object.entries(data.byArea)) {
+    for (const [key,count] of Object.entries(data.byArea)) {
       if (!Number.isSafeInteger(count) || count < 1) return;
-      if (['TW', 'HK', 'MO'].includes(code)) code = 'CN';
-      if (!Object.hasOwn(places, code)) code = 'ZZ';
+      const code = country(key);
       merged.set(code, (merged.get(code) || 0) + count);
     }
     const entries = [...merged].sort(([a,m],[b,n]) => n-m || a.localeCompare(b));
     if (entries.reduce((sum, row) => sum + row[1], 0) !== data.visits) return;
-    if (last === JSON.stringify(entries)) {
-      fallback.hidden = !archived;
-      return;
+    const points = [];
+    const remaining = new Map(merged);
+    // A missing city estimate is never replaced with a country centroid.
+    for (const item of Array.isArray(data.byCity) ? data.byCity : []) {
+      if (!item || typeof item.city !== 'string' || !item.city.trim() ||
+          !Number.isFinite(item.lon) || !Number.isFinite(item.lat) ||
+          Math.abs(item.lon)>180 || Math.abs(item.lat)>90 ||
+          !Number.isSafeInteger(item.visits) || item.visits<1) continue;
+      const area = country(item.area);
+      if (area === 'ZZ' || (remaining.get(area) || 0) < item.visits) continue;
+      remaining.set(area,remaining.get(area)-item.visits);
+      points.push({...item,area,region:typeof item.region === 'string' ? item.region : ''});
     }
+    const signature = JSON.stringify([entries,points]);
+    if (last === signature) return;
+    latestTotal = data.visits;
     const peak = entries[0][1];
-    const placed = [];
     const rows = document.createDocumentFragment();
-    const dots = document.createDocumentFragment();
     for (const [code, count] of entries) {
-      const name = names.get(code) || display?.of(code) || code;
       const row = document.createElement('li');
       const label = document.createElement('span');
       const bar = document.createElement('i');
       const value = document.createElement('b');
-      label.textContent = name;
+      label.textContent = nameOf(code);
       value.textContent = number.format(count);
       bar.setAttribute('aria-hidden', 'true');
       bar.style.setProperty('--share', count / peak);
       row.dataset.area = code;
-      row.dataset.level = Math.round(4 * Math.sqrt((count - 1) / Math.max(1, peak - 1)));
+      row.dataset.level = level(count,peak);
       row.append(label, bar, value);
       rows.append(row);
-      if (!places[code]) continue;
-      const [x,y] = places[code];
+    }
+    const placed = [];
+    const dots = document.createDocumentFragment();
+    const details = document.createDocumentFragment();
+    const localPeak = points.reduce((peak,p) => Math.max(peak,p.visits),1);
+    for (const [index, point] of points.entries()) {
+      const [x,y] = mapPoint(point.lon,point.lat);
       const g = svg('g'), halo = svg('circle'), dot = svg('circle');
-      const radius = 2.1 + 4.2 * Math.sqrt(count / peak);
-      // Separate close markers while keeping a leader to the original position.
+      const radius = 2.1 + 4.2 * Math.sqrt(point.visits / localPeak);
+      // Separate close places. Leader lines still end at the projected location.
       let cx = x, cy = y;
-      for (let i = 1; i <= 90; i++) {
+      for (let i = 1; i <= 180; i++) {
         if (placed.every(p => Math.hypot(p.x - cx, p.y - cy) >= p.r + radius + 1.5) &&
             cx > radius && cy > radius && cx < 360 - radius && cy < 182 - radius) break;
-        const distance = 2.2 * Math.sqrt(i);
+        const distance = 2.35 * Math.sqrt(i);
         cx = x + distance * Math.cos(2.4 * i);
         cy = y + distance * Math.sin(2.4 * i);
       }
       placed.push({x:cx, y:cy, r:radius});
-      g.dataset.area = code;
-      g.dataset.level = row.dataset.level;
+      const row = document.createElement('li');
+      const label = document.createElement('span');
+      const value = document.createElement('b');
+      label.textContent = placeLabel(point);
+      value.textContent = number.format(point.visits);
+      row.append(label,value);
+      row.tabIndex = 0;
+      details.append(row);
+      for (const el of [row,g]) {
+        el.dataset.area = point.area;
+        el.dataset.point = index;
+        el.dataset.level = level(point.visits,localPeak);
+      }
       g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ')');
       if (cx !== x || cy !== y) {
         const leader = svg('line');
@@ -82,12 +159,17 @@ function startVisitorMap(section) {
     clear();
     list.replaceChildren(rows);
     markers.replaceChildren(dots);
+    locations.replaceChildren(details);
     total.textContent = number.format(data.visits);
-    fallback.hidden = !archived;
-    last = JSON.stringify(entries);
+    const covered = number.format(points.reduce((sum,p)=>sum+p.visits,0));
+    mappedCount.textContent = points.length
+      ? (zh ? 'IP 估算 · 已定位 ' + covered + ' 次访问' : 'IP estimates · ' + covered + ' visits mapped')
+      : (zh ? '暂无可定位的访问' : 'No local estimates yet');
+    legend.hidden = breakdown.hidden = points.length === 0;
+    fallback.hidden = true;
+    last = signature;
   }
 
-  // Highlight the same group on the map and in the accessible text list.
   let highlighted = [];
   function clear() {
     tooltip.hidden = true;
@@ -95,18 +177,20 @@ function startVisitorMap(section) {
     highlighted = [];
   }
   function highlight(event) {
-    const code = event.target.closest('[data-area]')?.dataset.area;
-    if (code && highlighted[0]?.dataset.area === code) return;
+    const target = event.target.closest('[data-area]');
     clear();
-    if (!code) return;
-    const row = list.querySelector('[data-area="' + code + '"]');
-    const point = markers.querySelector('[data-area="' + code + '"]');
-    highlighted = [row, point].filter(Boolean);
+    if (!target) return;
+    const {area,point} = target.dataset;
+    const countryRow = list.querySelector('[data-area="' + area + '"]');
+    const group = [...markers.children].filter(el => el.dataset.area === area &&
+      (point === undefined || el.dataset.point === point));
+    const rows = group.map(g=>locations.children[g.dataset.point]);
+    highlighted = [countryRow,...group,...rows].filter(Boolean);
     highlighted.forEach(el => el.classList.add('highlight'));
-    if (!point || !row) return;
-    const rect = point.querySelector('circle:last-child').getBoundingClientRect();
+    if (group.length !== 1) return;
+    const rect = group[0].querySelector('circle:last-child').getBoundingClientRect();
     const box = markers.getBoundingClientRect();
-    tooltip.textContent = row.firstChild.textContent + ' · ' + row.lastChild.textContent;
+    tooltip.textContent = rows[0].firstChild.textContent + ' · ' + rows[0].lastChild.textContent;
     tooltip.hidden = false;
     const edge = tooltip.offsetWidth / 2;
     const top = rect.top - box.top;
@@ -114,6 +198,8 @@ function startVisitorMap(section) {
     tooltip.style.left = Math.max(edge, Math.min(box.width-edge, rect.left - box.left + rect.width/2)) + 'px';
     tooltip.style.top = (below ? top + rect.height + 7 : top - tooltip.offsetHeight - 7) + 'px';
   }
+  locations.addEventListener('focusin',highlight);
+  locations.addEventListener('focusout',clear);
   section.addEventListener('pointerover', highlight);
   section.addEventListener('pointerleave', event => {
     if (event.pointerType !== 'touch') clear();
@@ -126,51 +212,66 @@ function startVisitorMap(section) {
     if (event.key === 'Escape') clear();
   });
   window.addEventListener('resize', clear);
-  // Resolve overlaps even if the network is offline.
-  show({visits:minVisits, byArea:Object.fromEntries([...list.children].map(row =>
-    [row.dataset.area, Number(row.lastChild.textContent)]))}, true);
 
-  const storageKey = 'cr-visit-time';
-  const interval = 30 * 60 * 1000;
-  let busy = false;
-  async function refresh(initial) {
-    if (busy) return;
-    busy = true;
-    let record = initial && location.origin === 'https://rccccc-95.github.io' &&
-      navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
-    const now = Date.now();
-    if (record) {
-      try {
-        const age = now - Number(localStorage.getItem(storageKey));
-        if (age >= 0 && age < interval) record = false;
-      } catch { record = false; }
-    }
+  // One submission per visible page view, including reloads and history restores.
+  // Only the periodic read is skipped when a previous request is still active.
+  let inFlight = 0;
+  async function refresh(record, place) {
+    if (!record && inFlight > 0) return;
+    inFlight++;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 9000);
     try {
       const response = await fetch(section.dataset.endpoint, {
         method: record ? 'POST' : 'GET',
-        credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: controller.signal
+        credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+        body: record && place ? JSON.stringify(place) : undefined,
+        keepalive: record, signal: controller.signal
       });
       if (!response.ok) return;
-      show(await response.json());
-      if (record && fallback.hidden) localStorage.setItem(storageKey, String(now));
+      const data = await response.json();
+      if (data.visits >= latestTotal) show(data);
     } catch {
       // Keep the last successful totals, or the dated HTML fallback.
     } finally {
       clearTimeout(timer);
-      busy = false;
+      inFlight--;
     }
   }
   function init() {
     if (document.hidden) return;
     document.removeEventListener('visibilitychange', init);
-    refresh(true);
-    window.setInterval(() => {
-      const rect = section.getBoundingClientRect();
-      if (!document.hidden && rect.top < innerHeight && rect.bottom >= 0) refresh(false);
-    }, 120000);
+    if (location.origin !== 'https://rccccc-95.github.io' ||
+        navigator.doNotTrack === '1' || navigator.globalPrivacyControl) {
+      refresh(false);
+      return;
+    }
+    // Commit one page view even when geolocation times out or the user leaves early.
+    const lookup = new AbortController();
+    const flush = () => finish();
+    const onVisibility = () => { if (document.hidden) flush(); };
+    const timer = setTimeout(flush, 3000);
+    function finish(place) {
+      if (lookup.signal.aborted) return;
+      clearTimeout(timer);
+      window.removeEventListener('pagehide', flush);
+      document.removeEventListener('visibilitychange', onVisibility);
+      lookup.abort();
+      refresh(true, place);
+    }
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', onVisibility);
+    estimatePlace(lookup.signal).then(finish, flush);
   }
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    if (document.hidden) document.addEventListener('visibilitychange', init);
+    else init();
+  });
+  window.setInterval(() => {
+    const rect = section.getBoundingClientRect();
+    if (!document.hidden && rect.top < innerHeight && rect.bottom >= 0) refresh(false);
+  }, 120000);
   if (document.hidden) document.addEventListener('visibilitychange', init);
   else init();
 }

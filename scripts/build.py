@@ -29,9 +29,14 @@ TEXT = {
 'en': {'home':'About','research':'Research','publications':'Publications','experience':'Experience','service':'Service','contact':'Join us','skip':'Skip to content','menu':'Menu','eyebrow':'Information science · Intelligent systems','news':'Recent updates','selected':'Selected publications','all':'All publications','education':'Education','awards':'Honors & awards','work':'Academic appointments','email':'Get in touch','opportunity':'Prospective students','invitation':'I welcome motivated students interested in information science and intelligent systems.','learn':'Explore opportunities','ucas':'UCAS profile','location':'Chinese Academy of Sciences','search':'Search publications','placeholder':'Title, author, venue, or keyword…','year':'Year','topic':'Research area','type':'Type','any':'All','reset':'Reset filters','none':'No publications match these filters. Try another keyword or reset the filters.','bib':'Download BibTeX','paper':'Paper','scholarsearch':'Scholar search','accepted':'Accepted','summary':'Work in federated learning, quantum computing, trustworthy AI, and intelligent energy systems.','scholarnote':'For the latest complete record, visit Google Scholar.','yearnote':'Journal issue years are used where verified; acceptance-year records are explicitly marked.','programs':'Graduate programs','updated':'Updated December 2026','top':'Back to top','publicnote':'Selected papers are highlighted on the homepage.','filtercount':'publications','nojs':'All publications are available below. Enable JavaScript to use search and filters.','early':'Online first','topics':{'quantum':'Quantum computing','federated':'Federated learning','energy':'Energy & smart grids','trustworthy':'Trustworthy AI','foundation':'Foundation models'},'types':{'journal':'Journal','conference':'Conference','preprint':'Preprint'}},
 'zh': {'home':'关于我','research':'研究方向','publications':'学术论文','experience':'学术经历','service':'学术服务','contact':'招生信息','skip':'跳转至正文','menu':'菜单','eyebrow':'信息科学 · 智能系统','news':'近期动态','selected':'代表性论文','all':'全部论文','education':'教育背景','awards':'荣誉与奖励','work':'工作经历','email':'邮件联系','opportunity':'招生与交流','invitation':'欢迎对信息科学与智能系统感兴趣、积极主动的同学加入。','learn':'查看招生信息','ucas':'中国科学院大学','location':'中国科学院','search':'检索论文','placeholder':'输入论文标题、作者、期刊或关键词…','year':'年份','topic':'研究主题','type':'论文类型','any':'全部','reset':'重置筛选','none':'没有符合条件的论文，请尝试其他关键词或重置筛选。','bib':'下载 BibTeX','paper':'论文链接','scholarsearch':'学术搜索','accepted':'录用','summary':'研究涵盖空天地遥感、联邦学习、量子计算、可信人工智能，以及智能能源与通信系统。','scholarnote':'最新完整成果请参阅 Google Scholar。','yearnote':'已核实的期刊论文按正式卷期年份列出；仅确认录用年份的条目已单独标注。','programs':'招生专业','updated':'更新于 2026 年 12 月','top':'返回顶部','publicnote':'首页展示部分代表性论文。','filtercount':'篇论文','nojs':'以下展示全部论文，启用 JavaScript 后可使用检索与筛选。','early':'在线发表','topics':{'quantum':'量子计算','federated':'联邦学习','energy':'能源与智能电网','trustworthy':'可信人工智能','foundation':'大模型'},'types':{'journal':'期刊','conference':'会议','preprint':'预印本'}}}
 
-TEXT['en']['topics'] = {'aerospace': 'Space–air–ground remote sensing', 'quantum': 'Quantum computing', 'federated': 'Federated & distributed learning', 'foundation': 'Foundation models & agents', 'energy': 'Power & energy systems', 'trustworthy': 'Trustworthy AI', 'communications': 'Communications & information theory'}
-TEXT['zh']['topics'] = {'aerospace': '空天地遥感', 'quantum': '量子计算', 'federated': '联邦与分布式学习', 'foundation': '大模型与智能体', 'energy': '电力与能源系统', 'trustworthy': '可信人工智能', 'communications': '通信与信息论'}
-TEXT['en']['summary'] = 'Research in space–air–ground remote sensing, federated learning, quantum computing, trustworthy AI, and intelligent energy and communication systems.'
+RESEARCH_TOPICS = ('federated', 'foundation', 'aerospace', 'energy', 'quantum')
+TEXT['en']['topics'] = {'federated': 'Distributed intelligence', 'foundation': 'Foundation models & agents',
+                       'aerospace': 'Space–air–ground remote sensing', 'energy': 'Electrical engineering & smart grids',
+                       'quantum': 'Quantum computing', 'trustworthy': 'Trustworthy AI', 'communications': 'Communications & information theory'}
+TEXT['zh']['topics'] = {'federated': '分布式协同智能', 'foundation': '大模型与智能体', 'aerospace': '空天地遥感',
+                       'energy': '电气工程与智能电网', 'quantum': '量子计算', 'trustworthy': '可信人工智能', 'communications': '通信与信息论'}
+TEXT['en']['summary'] = 'These publications cover distributed intelligence, foundation models and agents, space–air–ground remote sensing, electrical engineering and smart grids, and quantum computing.'
+TEXT['zh']['summary'] = '论文涵盖分布式协同智能、大模型与智能体、空天地遥感、电气工程与智能电网、量子计算等方向。'
 for lang in TEXT:
     TEXT[lang]['preprint'] = '预印本' if lang == 'zh' else 'Preprint'
     TEXT[lang]['cofirst'] = '共同第一作者' if lang == 'zh' else 'Co-first author'
@@ -40,9 +45,9 @@ for lang in TEXT:
     TEXT[lang]['corresponding'] = '通讯作者' if lang == 'zh' else 'Corresponding author'
     TEXT[lang]['other'] = '其他作者' if lang == 'zh' else 'Other author'
     TEXT[lang]['figure'] = '原文配图' if lang == 'zh' else 'Article figure'
-    TEXT[lang]['eyebrow'] = '空天地 · 分布式智能 · 大模型' if lang == 'zh' else 'Space–air–ground · Distributed intelligence · Foundation models'
+    TEXT[lang]['eyebrow'] = '分布式智能 · 基础模型 · 空天地 · 电气工程 · 量子计算' if lang == 'zh' else 'Distributed intelligence · Foundation models · Space–air–ground · Electrical engineering · Quantum computing'
     TEXT[lang]['projects'] = '科研项目' if lang == 'zh' else 'Research projects'
-    TEXT[lang]['contributions'] = '相关研究工作' if lang == 'zh' else 'Selected research themes'
+    TEXT[lang]['contributions'] = '相关研究工作' if lang == 'zh' else 'Related research'
     TEXT[lang]['teaching'] = '教学经历' if lang == 'zh' else 'Teaching'
     TEXT[lang]['viewlist'] = '查看条目' if lang == 'zh' else 'View entries'
     TEXT[lang]['invitation'] = '欢迎就相关研究与申请事宜邮件交流。' if lang == 'zh' else 'Please feel free to email me about research interests and study opportunities.'
@@ -140,9 +145,6 @@ def preview_label(lang, label):
             f'<span class="pinned-label">{"收起" if zh else "Close"}</span>{icon("down")}')
 
 
-RESEARCH_TOPICS = ('aerospace', 'federated', 'foundation')
-
-
 def masthead(lang, archive=False):
     t = TEXT[lang]
     name = '任超 <span lang="en">Chao Ren</span>' if lang == 'zh' else 'Chao Ren <span lang="zh-CN">任超</span>'
@@ -199,7 +201,7 @@ def paper_html(p, lang, searchable=False):
     attrs = ''
     if searchable:
         keywords = ' '.join(TEXT[key]['topics'].get(topic, topic) for key in ['en', 'zh'] for topic in p['topics'])
-        search_text = ' '.join([p['title'],p['authors'],p['venue'],p['shortVenue'],str(p['year']),p.get('doi',''),keywords])
+        search_text = ' '.join([p['title'],p['authors'],p['venue'],p['shortVenue'],str(p['year']),p.get('doi',''),keywords, 'power energy systems 电力与能源系统' if 'energy' in p['topics'] else '', 'federated distributed learning 联邦与分布式学习' if 'federated' in p['topics'] else ''])
         attrs = f' data-publication data-year="{p["year"]}" data-topics="{E(" ".join(p["topics"]))}" data-type="{E(p["type"])}" data-authorship="{E(" ".join(authorship(p)))}" data-search="{E(search_text.lower())}"'
     authors = re.sub(r'\b(Chao Ren|C\.\s?Ren)\b', r'<strong>\1</strong>', E(p['authors']))
     date = (t['accepted'] + ' ') if p.get('yearBasis') == 'acceptance' else ''
@@ -286,6 +288,14 @@ def projects_html(profile):
 def section(id, title, content, extra=''):
     return f'<section class="section" id="{id}" aria-labelledby="heading-{id}"><div class="section-head"><h2 id="heading-{id}">{title}</h2>{extra}</div>{content}</section>'
 
+def news_month(date, lang):
+    year, month = map(int, date.split('-'))
+    if lang == 'zh':
+        return f'{year}年{month}月'
+    names = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    return f'{names[month-1]} {year}'
+
+
 def home(lang):
     p, t = PROFILE[lang], TEXT[lang]
     zh = lang == 'zh'
@@ -302,19 +312,20 @@ def home(lang):
     content += section('education',t['education'],hover_hint(lang) + timeline(p['education'],lang))
 
 
-    news = '<ul class="news-list">' + ''.join(f'<li><time>{E(n["date"])}</time><div>'+ (f'<a href="{E(n["url"])}">{E(n["text"])}</a>' if n.get('url') else E(n['text'])) + '</div></li>' for n in p['news']) + '</ul>'
+    news = '<ul class="news-list">' + ''.join(f'<li><time datetime="{E(n["date"])}">{news_month(n["date"],lang)}</time><div>'+ (f'<a href="{E(n["url"])}">{E(n["text"])}</a>' if n.get('url') else E(n['text'])) + '</div></li>' for n in p['news']) + '</ul>'
     content += section('news',t['news'],news)
     related = '相关论文' if lang == 'zh' else 'Related papers'
     cards = []
-    for area, topic in zip(p['research'], RESEARCH_TOPICS, strict=True):
+    for area in p['research']:
+        topic = area['topic']
         tags = ''.join(f'<span class="tag">{E(tag)}</span>' for tag in area['tags'])
-        cards.append(f'<article class="research-item"><h3>{E(area["title"])}</h3><p>{E(area["description"])}</p><div class="tags">{tags}</div><a class="topic-link" href="publications.html?topic={topic}" aria-label="{E(area["title"])} · {related}">{related}</a></article>')
+        cards.append(f'<article class="research-item" id="research-{topic}"><h3>{E(area["title"])}</h3><p>{E(area["description"])}</p><div class="tags">{tags}</div><a class="topic-link" href="publications.html?topic={topic}" aria-label="{E(area["title"])} · {related}">{related}</a></article>')
     research = '<div class="research-grid">' + ''.join(cards) + '</div>'
     if p.get('contributions'):
         research += f'<div class="contributions"><h3>{t["contributions"]}</h3><div class="contribution-list">'
         for item in p['contributions']:
             links = ''.join(f'<a href="{E(link["url"])}">{E(link["label"])}</a>' for link in item.get('links', []))
-            research += f'<article><h4>{E(item["title"])}</h4><p>{E(item["description"])}</p><div class="contribution-links">{links}</div></article>'
+            research += f'<article id="work-{item["topic"]}"><h4>{E(item["title"])}</h4><p>{E(item["description"])}</p><div class="contribution-links">{links}</div></article>'
         research += '</div></div>'
     if p.get('applications'):
         application = p['applications']
@@ -331,7 +342,7 @@ def home(lang):
     content += section('service',t['service'],hover_hint(lang) + '<div class="service-list">'+''.join(service_group(group,lang) for group in p['service'] if group not in teaching_groups)+'</div>')
     r=p['recruiting']
     contact_links = '<div class="contact-emails">'+''.join(f'<a class="button secondary" href="mailto:{E(address)}">{E(address)}</a>' for address in EMAILS)+'</div>'
-    content += f'<section class="recruiting" id="contact"><div class="eyebrow">{t["opportunity"]}</div><h2>{E(r["title"])}</h2>'+''.join(f'<p>{E(v)}</p>' for v in r['paragraphs'])+f'<h3>{t["programs"]}</h3><ul>'+''.join(f'<li>{E(v)}</li>' for v in r['programs'])+f'</ul>{contact_links}</section>'
+    content += f'<section class="recruiting" id="contact"><div class="eyebrow">{t["opportunity"]}</div><h2>{E(r["title"])}</h2>'+''.join(f'<p>{E(v)}</p>' for v in r['paragraphs'])+f'<h3>{t["programs"]}</h3><ul class="degree-programs">'+''.join(f'<li><strong>{E(code)}</strong><span> · {E(name)}</span></li>' for code,name in (v.split(' · ',1) for v in r['programs']))+f'</ul>{contact_links}</section>'
     return content
 
 def publications(lang):
@@ -352,20 +363,20 @@ def visitor_map_html(lang):
     prefix = '../' if zh else ''
     title = '访客分布' if zh else 'Visitor map'
     label = '次访问' if zh else 'visits'
-    source_label = '访问来源及次数' if zh else 'Visits by origin'
+    source_label = '按国家汇总' if zh else 'Visits by country'
     since = '自 2026 年 12 月 9 日起' if zh else 'Since 9 December 2026'
     method = '统计说明' if zh else 'How visits are counted'
-    note = ('根据 IP 估算访问来源。中国的统计包含香港、澳门和台湾地区。圆点表示大致区域，圆点越大、颜色越暖，访问量越高。'
-            '统计库只保存各地区的累计次数。浏览器在本地保留上次计数时间，30 分钟内重复访问只计一次。'
-            '总数包含迁移时的 32 条历史记录。' if zh else
-            'IP geolocation estimates the origin of visits. Figures for China include Hong Kong, Macao and Taiwan. '
-            'Larger, warmer dots indicate more visits. Positions are approximate. The counter stores only regional totals. '
-            'A timestamp in your browser limits repeat counts to one per 30 minutes. '
-            'Totals include 32 records from the previous counter.')
-    fallback = ('历史汇总，截至 2026 年 12 月 18 日' if zh else 'Archived totals as of 18 December 2026')
+    note = ('每次打开或刷新页面均计一次，统计自动更新时不重复计数。中国的统计包含香港、澳门和台湾地区。'
+            '浏览器向 GeoJS 查询 IP 所在的省、市或地区，结果可能受网络出口影响。统计库仅保存地区累计次数和粗略位置，不保存完整 IP。'
+            '缺少定位信息的访问只计入国家汇总。浏览器发送 DNT 或 GPC 隐私信号时不参与统计。' if zh else
+            'Each page load or reload counts once. Automatic updates do not add visits. '
+            'Figures for China include Hong Kong, Macao and Taiwan. '
+            'Your browser contacts GeoJS for a local IP estimate, which may reflect your network gateway. Only geographic totals and approximate locations are stored. '
+            'Full IP addresses are never stored in the statistics database. Visits without a local estimate appear only in the country totals. We skip counting when your browser sends DNT or GPC signals.')
+    fallback = ('历史汇总，截至 2026 年 12 月 21 日' if zh else 'Archived totals as of 21 December 2026')
     names = VISITOR_MAP['names'][lang]
     counts = VISITOR_MAP['counts']
-    labels, markers = [], []
+    labels = []
     low, high = ('较少', '较多') if zh else ('Fewer visits', 'More visits')
     legend = ''.join(f'<i data-level="{n}"></i>' for n in range(5))
     peak = max(counts.values())
@@ -373,28 +384,29 @@ def visitor_map_html(lang):
         name = E(names[code])
         level = int(4 * ((count - 1) / max(peak - 1, 1))**0.5 + 0.5)
         labels.append(f'<li data-area="{code}" data-level="{level}"><span>{name}</span><i aria-hidden="true" style="--share:{count / peak:.4f}"></i><b>{count}</b></li>')
-        x, y = ATLAS['places'][code]
-        r = 2.1 + 4.2 * (count / peak)**0.5
-        markers.append(f'<g data-area="{code}" data-level="{level}" transform="translate({x} {y})">'
-                       f'<circle class="halo" r="{r+3.3:.2f}"/><circle r="{r:.2f}"/></g>')
-    locations = json.dumps(ATLAS['places'], separators=(',', ':'))
+    codes = json.dumps(sorted(ATLAS['places']),separators=(',',':'))
+    locations_title = '省市及地区分布' if zh else 'Provinces, cities and regions'
+    local_info = '仅显示可定位的访问' if zh else 'Only visits with local estimates are mapped'
     return f'''<section class="visitor-stats" id="visitor-map" aria-labelledby="visitor-heading" data-endpoint="{E(VISITOR_MAP['endpoint'])}">
 <div class="visitor-copy">
 <div class="visitor-title"><h2 id="visitor-heading">{title}</h2><span><strong id="visit-count">{sum(counts.values())}</strong> {label}</span></div>
-<p class="visitor-period">{since}</p>
+<p class="visitor-period">{source_label} · {since}</p>
 <ol class="visitor-list" aria-label="{source_label}">{''.join(labels)}</ol>
 <p class="visitor-fallback" role="status">{fallback}</p>
 <details class="visitor-method"><summary>{method}{icon('down')}</summary><p>{note}</p></details>
 </div>
-<div class="visitor-world" aria-hidden="true">
-<div class="visitor-plot">
-<img class="visitor-map" src="{prefix}assets/visitor-world.svg?v=20261218b" alt="" width="720" height="364" loading="lazy">
-<svg viewBox="0 0 360 182" class="visitor-markers">{''.join(markers)}</svg>
+<div class="visitor-world">
+<div class="location-heading"><h3>{locations_title}</h3><span class="mapped-count">{local_info}</span></div>
+<div class="visitor-plot" aria-hidden="true">
+<img class="visitor-map" src="{prefix}assets/visitor-world.svg?v=20261221a" alt="" width="720" height="364" loading="lazy">
+<svg viewBox="0 0 360 182" class="visitor-markers"></svg>
 <span class="map-label" hidden></span>
 </div>
-<div class="visitor-legend"><span>{low}</span>{legend}<span>{high}</span></div>
+<div class="visitor-legend" hidden><span>{low}</span>{legend}<span>{high}</span></div>
+<details class="location-details" hidden><summary>{"查看省市明细" if zh else "View locations"}{icon("down")}</summary>
+<ol class="location-list"></ol></details>
 </div>
-<script type="application/json" id="visitor-places">{locations}</script>
+<script type="application/json" id="visitor-areas">{codes}</script>
 </section>'''
 
 
@@ -415,7 +427,7 @@ def page(lang, is_pubs=False):
     alt_zh=filename if lang=='zh' else 'zh/'+filename
     schema={'@context':'https://schema.org','@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Chao Ren','alternateName':'任超','jobTitle':p['role'],'affiliation':{'@type':'Organization','name':p['affiliation']},'email':EMAILS,'image':BASE+'assets/portrait.jpg','url':BASE,'sameAs':[SCHOLAR,'https://people.ucas.ac.cn/~renchao','https://github.com/Rccccc-95']}}
     return f'''<!doctype html>
-<html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#17385c"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css?v=20261218b"><script src="{prefix}assets/site.js?v=20261218b" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
+<html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#17385c"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css?v=20261221a"><script src="{prefix}assets/site.js?v=20261221a" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
 <body id="top"><noscript><style>.menu-toggle,.interaction-key,.publication-tools{{display:none}}@media(max-width:850px){{.site-header{{height:auto;position:static}}.header-inner{{flex-wrap:wrap;padding-top:16px;padding-bottom:16px}}.header-nav{{position:static;display:flex;order:4;width:100%;border:0;padding:8px 0 0}}.header-nav .secondary-nav{{display:block}}}}</style></noscript><a class="skip-link" href="#main">{t['skip']}</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img class="brand-mark" src="{prefix}assets/brand-mark.png" alt="" width="46" height="46"><span>Chao Ren</span></a><nav class="header-nav" id="main-navigation" aria-label="{'主导航' if lang=='zh' else 'Main navigation'}">{nav}</nav><div class="language" aria-label="Language"><a href="{alt_en}" lang="en" hreflang="en"{' aria-current="true"' if lang=='en' else ''}>EN</a><span aria-hidden="true">/</span><a href="{alt_zh}" lang="zh-CN" hreflang="zh-CN"{' aria-current="true"' if lang=='zh' else ''}>中文</a></div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">{t['menu']}</button></div></header>
 <div class="cover" aria-hidden="true"><img src="{prefix}assets/remote-sensing.svg" alt="" width="640" height="200"></div>
 <div class="shell">{sidebar(lang,prefix,is_pubs)}<main id="main">{publications(lang) if is_pubs else home(lang)}</main></div>
@@ -438,7 +450,7 @@ def build():
         (OUT/old).write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chao Ren</title><link rel="canonical" href="{BASE+new}"><meta http-equiv="refresh" content="0;url={new}"><p>This page has moved. <a href="{new}">Continue to Chao Ren’s website</a>.</p></html>')
     (OUT/'.nojekyll').touch()
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+p+'</loc><lastmod>2026-12-18</lastmod></url>' for p in ['index.html','publications.html','zh/index.html','zh/publications.html'])+'</urlset>')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+p+'</loc><lastmod>2026-12-21</lastmod></url>' for p in ['index.html','publications.html','zh/index.html','zh/publications.html'])+'</urlset>')
     (OUT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Chao Ren</title><style>body{max-width:600px;margin:15vh auto;padding:25px;font:18px/1.7 system-ui;color:#182d42}a{color:#174f79}</style><h1>Page not found</h1><p>页面未找到。</p><p><a href="/">English homepage</a> · <a href="/zh/">中文主页</a></p></html>')
     print(f'Built 4 bilingual pages, {len(PAPERS)} publications, {sum(p["selected"] for p in PAPERS)} selected papers.')
 

@@ -190,8 +190,8 @@ def main():
     visitor = json.loads((ROOT / 'data/visitor-map.json').read_text())
     atlas = json.loads((ROOT / 'assets/visitor-atlas.json').read_text())
     counts = visitor['counts']
-    require(sum(counts.values()) == 32 and counts.get('CN') == 9,
-            'Check the original visitor totals and the combined count for China.')
+    require(sum(counts.values()) == 46 and counts.get('CN') == 9,
+            'Check the 21 December visitor snapshot and the combined count for China.')
     require(not {'HK', 'MO', 'TW'}.intersection(set(atlas['places']) | set(counts)),
             'The aggregate counter must group Hong Kong, Macao and Taiwan under China.')
     require(set(atlas['locations']) == set(atlas['places']), 'Map projection has missing markers.')
@@ -244,7 +244,18 @@ def main():
             require(honor.get('label', '').endswith(' Fellow') and urlsplit(honor.get('sourceUrl', '')).scheme == 'https',
                     f'{name}: Fellow honor needs an official source')
     profile = json.loads((ROOT / 'data/profile.json').read_text())
+    expected_topics = ['federated', 'foundation', 'aerospace', 'energy', 'quantum']
+    require([item['date'] for item in profile['zh']['news']] == [item['date'] for item in profile['en']['news']],
+            'News months differ across languages.')
     for lang in ('en', 'zh'):
+        news_dates = [item['date'] for item in profile[lang]['news']]
+        require(all(re.fullmatch(r'\d{4}-(0[1-9]|1[012])', d) for d in news_dates)
+                and news_dates == sorted(news_dates, reverse=True), 'Provide every news month, most recent first.')
+        for key in ('research', 'contributions'):
+            require([item['topic'] for item in profile[lang][key]] == expected_topics,
+                    f'{lang}: expected five ordered topics under {key}')
+        for item in profile[lang]['contributions']:
+            require(item.get('links'), f'{lang}: research references missing')
         groups = {group.get('id'): group for group in profile[lang]['service']}
         for group_id, count in {'editorial': 4, 'reviewing': 29, 'conference-organization': 6,
                                 'program-committees': 12, 'teaching': 5}.items():
@@ -300,7 +311,10 @@ def main():
             for cue in ['for-mouse', 'for-touch']:
                 require(sum(cue in a.get('class', '').split() for _, a in doc.tags) >= hint_count,
                         f'{path}: disclosure hints missing for {cue}')
-            for topic in ('aerospace', 'federated', 'foundation'):
+            banner = doc.source.partition('class="masthead"')[2].partition('</div></div>')[0]
+            require(re.findall(r'publications.html\?topic=([a-z]+)',banner) == expected_topics,
+                    f'{path}: wrong banner links')
+            for topic in expected_topics:
                 require(f'publications.html?topic={topic}' in doc.references and
                         any(topic in entry['topics'] for entry in publications),
                         f'{path}: missing topic shortcut or empty topic {topic}')
@@ -315,14 +329,16 @@ def main():
             require(endpoints == [visitor['endpoint']], f'{path}: unexpected visitor counter')
             footer = doc.source.partition('id="visitor-map"')[2].partition('</section>')[0]
             require('<a ' not in footer and 'href=' not in footer, f'{path}: visitor links should stay off the map')
-            for tag in ('li', 'g'):
-                keys = [a['data-area'] for t, a in doc.tags if t == tag and 'data-area' in a]
-                require(sorted(keys) == sorted(counts), f'{path}: check {tag} visitor groups')
+            keys = [a['data-area'] for t, a in doc.tags if t == 'li' and 'data-area' in a]
+            require(sorted(keys) == sorted(counts), f'{path}: check country totals')
+            require('class="visitor-markers"></svg>' in footer and 'class="location-list"' in footer,
+                    f'{path}: map should be populated only from IP estimates')
+            require('30 分钟' not in footer and '30 minutes' not in footer,
+                    f'{path}: stale visitor deduplication notice')
             colors = {code: str(int(4 * ((n - 1) / max(max(counts.values()) - 1, 1))**0.5 + 0.5))
                       for code, n in counts.items()}
-            for tag in ('g', 'li'):
-                require({a['data-area']: a.get('data-level') for t, a in doc.tags if t == tag and 'data-area' in a} == colors,
-                        f'{path}: inaccurate {tag} marker colors')
+            require({a['data-area']: a.get('data-level') for t, a in doc.tags if t == 'li' and 'data-area' in a} == colors,
+                    f'{path}: inaccurate country chart colors')
             require(f'id="visit-count">{sum(counts.values())}</strong>' in footer,
                     f'{path}: missing historical total')
             rows = [a for t, a in doc.tags if t == 'li' and 'publication' in a.get('class', '').split()]
@@ -364,6 +380,14 @@ def main():
                 section_text = {key: normalized(' '.join(parts)) for key, parts in doc.section_texts.items()}
                 for paragraph in language_profile['bio']:
                     require(normalized(paragraph) in section_text.get('about', ''), f'{path}: incomplete biography')
+                for key in ('research', 'work'):
+                    require([a['id'] for tag, a in doc.tags if tag == 'article' and a.get('id','').startswith(key + '-')] ==
+                            [key+'-'+topic for topic in expected_topics], f'{path}: {key} topics out of order')
+                degree_box = doc.source.partition('class="degree-programs">')[2].partition('</ul>')[0]
+                require(degree_box.count('<li>') == 2 and '081002' in degree_box and '085400' in degree_box,
+                        f'{path}: expected two distinct admission programs')
+                require([a['datetime'] for tag, a in doc.tags if tag == 'time' and 'datetime' in a] ==
+                        [n['date'] for n in language_profile['news']], f'{path}: monthly timeline invalid')
                 for update in language_profile['news']:
                     require(normalized(update['text']) in section_text.get('news', ''), f'{path}: missing news item')
                 for paper in selected:

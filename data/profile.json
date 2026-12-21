@@ -4,43 +4,64 @@
     "affiliation": "Aerospace Information Research Institute, Chinese Academy of Sciences",
     "lab": "National Key Laboratory of Target Cognition and Application Technology (TCAT)",
     "bio": [
-      "I am a Professor and Ph.D. Supervisor at the Aerospace Information Research Institute, Chinese Academy of Sciences (AIRCAS), and have been selected for a national high-level young talent program. My research focuses on space–air–ground remote sensing, distributed collaborative intelligence, and foundation models and agents. I study trustworthy learning, computational and communication efficiency, and model adaptation across heterogeneous data and environments.",
-      "I received my Ph.D. from Nanyang Technological University in 2022 and my B.E. from Nanjing University of Aeronautics and Astronautics in 2017. Before joining AIRCAS in 2026, I conducted research at Nanyang Technological University and KTH Royal Institute of Technology as a Wallenberg–NTU Presidential Postdoctoral Fellow and independent Principal Investigator. My earlier work in power and energy systems included data modelling, federated learning, quantum computing, and model adaptation. These topics continue to inform my research in aerospace information and remote sensing."
+      "I am a Professor and Ph.D. Supervisor at the Aerospace Information Research Institute, Chinese Academy of Sciences (AIRCAS), and have been selected for a national high-level young talent program. My research spans distributed collaborative intelligence, foundation models and agents, space–air–ground remote sensing, electrical engineering and smart grids, and quantum computing. I study how differences in data and computing resources affect collaborative learning and how reliably models adapt to unfamiliar conditions.",
+      "I received my Ph.D. from Nanyang Technological University in 2022 and my B.E. from Nanjing University of Aeronautics and Astronautics in 2017. Before joining AIRCAS in January 2026, I conducted research at Nanyang Technological University and KTH Royal Institute of Technology as a Wallenberg–NTU Presidential Postdoctoral Fellow and independent Principal Investigator. My earlier work in power and energy systems included data modelling, federated learning, quantum computing, and model adaptation. These topics continue to inform my research in aerospace information and remote sensing."
     ],
     "research": [
       {
-        "title": "Space–air–ground remote sensing",
-        "description": "I study learning from SAR and optical Earth-observation imagery, including adaptation across sensors and tasks. My interests also include perception, planning, and the use of evidence in remote-sensing analysis.",
-        "tags": [
-          "Earth observation",
-          "Optical–SAR learning",
-          "Cross-domain adaptation"
-        ]
-      },
-      {
         "title": "Distributed collaborative intelligence",
-        "description": "I study federated and distributed learning with heterogeneous data, models, and computing resources. Research questions include privacy, robustness, computational and communication efficiency, and the use of quantum methods in collaborative learning.",
+        "description": "I study how participants can train models together when their data, model architectures and computing resources differ. I am interested in the trade-offs between privacy, communication costs and reliability.",
         "tags": [
           "Federated learning",
           "Distributed computing",
-          "Resource efficiency",
-          "Quantum learning"
-        ]
+          "Privacy"
+        ],
+        "topic": "federated"
       },
       {
         "title": "Foundation models and agents",
-        "description": "My research includes federated foundation models, multimodal representation learning, and agents that use tools and collaborate. I am interested in their adaptation, reliability, and coordination in remote sensing and other complex information systems.",
+        "description": "My work covers collaborative training of foundation models and multimodal representation learning. I also study how agents divide tasks, use tools and check the evidence behind generated content.",
         "tags": [
-          "Foundation models",
+          "Federated foundation models",
           "Multimodal learning",
-          "Multi-agent systems",
-          "Trustworthy AI"
-        ]
+          "Multi-agent systems"
+        ],
+        "topic": "foundation"
+      },
+      {
+        "title": "Space–air–ground remote sensing",
+        "description": "I study how to combine optical imagery with synthetic aperture radar (SAR) observations and how differences between sensors affect a model’s ability to adapt to new observation conditions and tasks.",
+        "tags": [
+          "Earth observation",
+          "Optical and SAR imagery",
+          "Domain adaptation"
+        ],
+        "topic": "aerospace"
+      },
+      {
+        "title": "Electrical engineering and smart grids",
+        "description": "I study transient stability and dynamic security assessment in power systems. My work examines how to explain model predictions and assess their reliability when measurements are missing, faults are unfamiliar or inputs are perturbed.",
+        "tags": [
+          "Power system stability",
+          "Dynamic security assessment",
+          "Trustworthy learning"
+        ],
+        "topic": "energy"
+      },
+      {
+        "title": "Quantum computing",
+        "description": "I study how quantum circuits can be used alongside classical models in distributed learning. I am interested in where quantum methods may be useful in power grid simulation, optimisation and security assessment, and what limits their use.",
+        "tags": [
+          "Quantum machine learning",
+          "Quantum federated learning",
+          "Hybrid quantum–classical computing"
+        ],
+        "topic": "quantum"
       }
     ],
     "experience": [
       {
-        "period": "2026–present",
+        "period": "Jan 2026–present",
         "role": "Professor",
         "institution": "Aerospace Information Research Institute, Chinese Academy of Sciences",
         "detail": "National Key Laboratory of Target Cognition and Application Technology (TCAT); Ph.D. Supervisor."
@@ -148,7 +169,7 @@
     ],
     "awards": [
       {
-        "year": "2025",
+        "year": "Nov 2025",
         "title": "National High-Level Young Talent Program",
         "detail": "Selected for a national young talent program."
       },
@@ -439,7 +460,7 @@
     "recruiting": {
       "title": "Join the research group",
       "paragraphs": [
-        "If you are interested in space–air–ground remote sensing, distributed intelligence, or foundation models and agents, you are welcome to get in touch. A background in mathematics and programming is helpful, along with curiosity, a willingness to learn, and open discussion of research questions.",
+        "I welcome inquiries from students interested in distributed intelligence, foundation models and agents, remote sensing, electrical engineering and smart grids, or quantum computing. A background in mathematics and programming is helpful. Please feel free to share a research question you would like to explore.",
         "I welcome inquiries from prospective direct-entry Ph.D. students, including those with programming competition or research experience. Students considering admission through a recommendation-based route are also welcome to contact me by email.",
         "I maintain academic exchanges and research collaborations with colleagues in Singapore, Europe, Australia, Hong Kong, the United States, and universities in China."
       ],
@@ -450,63 +471,63 @@
     },
     "news": [
       {
-        "date": "Dec 2026",
-        "text": "Our paper on explainable federated active learning, FedMADS, was accepted to AAAI 2027. The preprint is available on arXiv.",
+        "date": "2026-12",
+        "text": "We posted our FedMADS preprint on explainable federated active learning on arXiv. The paper has been accepted for AAAI 2027.",
         "url": "https://arxiv.org/abs/2612.09536"
       },
       {
-        "date": "Nov 2026",
+        "date": "2026-11",
         "text": "Our DisasterAgent preprint, on evidence-based disaster reporting from remote sensing imagery, is available on arXiv.",
         "url": "https://arxiv.org/abs/2611.13776"
       },
       {
-        "date": "2026",
-        "text": "I joined the Aerospace Information Research Institute, Chinese Academy of Sciences, as a Professor and Ph.D. Supervisor.",
-        "url": "https://people.ucas.ac.cn/~renchao"
-      },
-      {
-        "date": "Sep 2026",
+        "date": "2026-09",
         "text": "Our RingMoClaw preprint, on multiagent methods for remote-sensing research, is available on arXiv.",
         "url": "https://arxiv.org/abs/2609.00814"
       },
       {
-        "date": "2026",
-        "text": "Our review “SAR foundation models: a comprehensive review of data, models, and applications” appeared in Science China Information Sciences.",
+        "date": "2026-07",
+        "text": "Science China Information Sciences published our review of data, models and applications for SAR foundation models online.",
         "url": "https://doi.org/10.1007/s11432-026-5040-3"
       },
       {
-        "date": "Jul 2026",
+        "date": "2026-07",
         "text": "Received research resources from the China Science and Technology Cloud “AI Star” Young Scientist Innovation Fund."
       },
       {
-        "date": "May 2026",
-        "text": "Our review “Quantum computing for smart grid” was published in Nature Reviews Electrical Engineering.",
+        "date": "2026-05",
+        "text": "Our review “Quantum computing for smart grid” was published online in Nature Reviews Electrical Engineering.",
         "url": "https://doi.org/10.1038/s44287-026-00295-6"
       },
       {
-        "date": "2025",
-        "text": "Selected for a national high-level young talent program."
+        "date": "2026-01",
+        "text": "I joined the Aerospace Information Research Institute, Chinese Academy of Sciences, as a Professor and Ph.D. Supervisor.",
+        "url": "https://people.ucas.ac.cn/~renchao"
       },
       {
-        "date": "2025",
-        "text": "QFEVAL was published in IEEE Journal on Selected Areas in Communications. The paper studies quantum federated learning for dynamic security assessment.",
+        "date": "2025-11",
+        "text": "I was selected for a national high-level young talent program."
+      },
+      {
+        "date": "2025-09",
+        "text": "Our paper on quantum federated learning for dynamic security assessment, QFEVAL, appeared in the September issue of IEEE Journal on Selected Areas in Communications.",
         "url": "https://doi.org/10.1109/JSAC.2025.3574588"
       },
       {
-        "date": "May 2025",
+        "date": "2025-05",
         "text": "“Efficient Heterogeneity-Aware Federated Active Data Selection” was accepted to ICML 2025.",
         "url": "https://proceedings.mlr.press/v267/tang25i.html"
       },
       {
-        "date": "Apr 2025",
+        "date": "2025-04",
         "text": "Served as a guest lecturer for Information and Network Engineering at KTH Royal Institute of Technology."
       },
       {
-        "date": "Apr 2025",
+        "date": "2025-04",
         "text": "Joined the Youth Editorial Committee of Energy Conversion and Economics."
       },
       {
-        "date": "Mar 2025",
+        "date": "2025-03",
         "text": "“Advances and Open Challenges in Federated Foundation Models” was published online in IEEE Communications Surveys & Tutorials.",
         "url": "https://doi.org/10.1109/COMST.2025.3552524"
       }
@@ -514,50 +535,107 @@
     "honor": "Selected for a National High-Level Young Talent Program",
     "contributions": [
       {
-        "title": "Trustworthy data modelling",
-        "description": "I study learning with missing data, model interpretability, and the analysis and mitigation of adversarial vulnerabilities, with applications to power-system assessment.",
+        "title": "Federated learning across heterogeneous clients",
+        "description": "My collaborators and I have studied how to select samples for labelling across clients and how to learn shared representations across different model architectures. We have also explored differential privacy in grid stability assessment.",
         "links": [
           {
-            "label": "Generative modelling with missing data",
-            "url": "https://doi.org/10.1109/TPWRS.2019.2922671"
+            "label": "Active data selection",
+            "url": "https://proceedings.mlr.press/v267/tang25i.html"
           },
           {
-            "label": "Adversarial robustness",
-            "url": "https://doi.org/10.1109/TSG.2021.3133604"
+            "label": "Shared representations",
+            "url": "https://doi.org/10.52202/079017-2125"
+          },
+          {
+            "label": "SecFedSA",
+            "url": "https://doi.org/10.1109/JIOT.2023.3308170"
           }
-        ]
+        ],
+        "topic": "federated"
       },
       {
-        "title": "Federated and quantum learning",
-        "description": "My work on federated foundation models and quantum federated learning examines collaborative modelling, privacy, resource efficiency, and assessment methods for intelligent systems.",
+        "title": "Federated foundation models and remote sensing agents",
+        "description": "Our review of federated foundation models examined resource requirements, data privacy and the assessment of individual contributions. In remote sensing, we study how agents collaborate and use image evidence to check disaster reports.",
         "links": [
           {
-            "label": "Federated foundation models",
+            "label": "Survey of federated foundation models",
             "url": "https://doi.org/10.1109/COMST.2025.3552524"
           },
           {
-            "label": "QFEVAL",
-            "url": "https://doi.org/10.1109/JSAC.2025.3574588"
+            "label": "RingMoClaw",
+            "url": "https://doi.org/10.1109/tgrs.2026.3734082"
           },
           {
-            "label": "Quantum federated learning",
-            "url": "https://doi.org/10.1109/TNNLS.2025.3552643"
+            "label": "DisasterAgent (preprint)",
+            "url": "https://arxiv.org/abs/2611.13776"
           }
-        ]
+        ],
+        "topic": "foundation"
       },
       {
-        "title": "Generalization across tasks and time",
-        "description": "I study transfer learning and temporal adaptation for assessment under faults and operating conditions not represented in training data. I also explore related questions of adaptation across remote-sensing domains, sensors, and tasks.",
+        "title": "Image generation and interpretation across sensors",
+        "description": "I contributed to a review of SAR foundation models and to studies of remote sensing image generation and interpretation. In PhysOS-Bench, we considered imaging physics when evaluating translation between optical and SAR images.",
         "links": [
           {
-            "label": "Cross-fault transfer learning",
+            "label": "Review of SAR foundation models",
+            "url": "https://doi.org/10.1007/s11432-026-5040-3"
+          },
+          {
+            "label": "UniEarth",
+            "url": "https://doi.org/10.1109/tgrs.2026.3725838"
+          },
+          {
+            "label": "PhysOS-Bench",
+            "url": "https://doi.org/10.1109/jstars.2026.3746285"
+          }
+        ],
+        "topic": "aerospace"
+      },
+      {
+        "title": "Generalisation and reliability in grid security assessment",
+        "description": "I have studied how to reconstruct missing measurements, transfer models to unseen faults and adjust the timing of post-fault assessments. Related work examines how to explain stability predictions and verify robustness to adversarial inputs.",
+        "links": [
+          {
+            "label": "Missing data",
+            "url": "https://doi.org/10.1109/TPWRS.2019.2922671"
+          },
+          {
+            "label": "Transfer across faults",
             "url": "https://doi.org/10.1109/TPWRS.2019.2947781"
           },
           {
             "label": "Temporal adaptation",
             "url": "https://doi.org/10.1109/TII.2019.2940098"
+          },
+          {
+            "label": "Tree regularisation",
+            "url": "https://doi.org/10.1109/TPWRS.2021.3133611"
+          },
+          {
+            "label": "Adversarial robustness",
+            "url": "https://doi.org/10.1109/TSG.2021.3133604"
           }
-        ]
+        ],
+        "topic": "energy"
+      },
+      {
+        "title": "Quantum federated learning for power grids",
+        "description": "My collaborators and I have reviewed applications and limitations of quantum computing in smart grids and federated learning. In QFEVAL, we studied how grid nodes can jointly train a hybrid model combining quantum circuits and classical neural networks for dynamic security assessment.",
+        "links": [
+          {
+            "label": "Quantum computing for smart grids",
+            "url": "https://www.nature.com/articles/s44287-026-00295-6"
+          },
+          {
+            "label": "Quantum federated learning",
+            "url": "https://doi.org/10.1109/TNNLS.2025.3552643"
+          },
+          {
+            "label": "QFEVAL",
+            "url": "https://doi.org/10.1109/JSAC.2025.3574588"
+          }
+        ],
+        "topic": "quantum"
       }
     ],
     "projects": [
@@ -628,43 +706,64 @@
     "affiliation": "中国科学院空天信息创新研究院",
     "lab": "目标认知与应用技术国家级重点实验室（TCAT）",
     "bio": [
-      "我是中国科学院空天信息创新研究院研究员、博士生导师，国家级高层次青年人才项目获得者，在目标认知与应用技术国家级重点实验室开展研究。研究主要关注空天地遥感、分布式协同智能、大模型与智能体，具体包括可信学习、计算与通信效率，以及异构数据和复杂环境下的模型泛化与适应。",
-      "2022 年获新加坡南洋理工大学博士学位，2017 年获南京航空航天大学学士学位。2026 年加入中科院空天院前，曾在南洋理工大学和瑞典皇家理工学院开展研究，担任 Wallenberg–NTU 校长荣誉研究员，并作为独立 PI 主持科研项目。此前围绕电力与能源系统研究数据建模、联邦学习、量子计算和模型适应，这些研究经验也为目前的空天信息与遥感研究提供参考。"
+      "我是中国科学院空天信息创新研究院研究员、博士生导师，国家级高层次青年人才项目获得者，在目标认知与应用技术国家级重点实验室开展研究。我的研究涉及分布式协同智能、大模型与智能体、空天地遥感、电气工程与智能电网、量子计算。我关注数据和计算资源差异对协同训练的影响，以及模型在复杂环境中的可靠性与适应能力。",
+      "2022 年获新加坡南洋理工大学博士学位，2017 年获南京航空航天大学学士学位。2026 年 1 月加入中科院空天院前，曾在南洋理工大学和瑞典皇家理工学院开展研究，担任 Wallenberg–NTU 校长荣誉研究员，并作为独立 PI 主持科研项目。此前围绕电力与能源系统研究数据建模、联邦学习、量子计算和模型适应，这些研究经验也为目前的空天信息与遥感研究提供参考。"
     ],
     "research": [
       {
-        "title": "空天地遥感",
-        "description": "研究 SAR 与光学对地观测影像的学习方法，关注跨传感器、跨任务的模型适应，以及感知、规划和证据利用在遥感分析中的作用。",
-        "tags": [
-          "对地观测",
-          "光学–SAR学习",
-          "跨域适应"
-        ]
-      },
-      {
         "title": "分布式协同智能",
-        "description": "研究异构数据、模型与计算资源条件下的联邦与分布式学习，关注隐私保护、鲁棒性、计算与通信效率，以及量子方法在协同学习中的应用。",
+        "description": "研究数据分布、模型结构和计算资源各异的参与方如何协同训练，关注隐私保护、通信开销与训练可靠性之间的权衡。",
         "tags": [
           "联邦学习",
           "分布式计算",
-          "资源效率",
-          "量子学习"
-        ]
+          "隐私保护"
+        ],
+        "topic": "federated"
       },
       {
         "title": "大模型与智能体",
-        "description": "研究联邦大模型、多模态表征学习，以及智能体的工具使用与协作，关注这些方法在遥感和复杂信息系统中的适应性、可靠性与协同机制。",
+        "description": "关注基础模型的协同训练与多模态表征学习，研究智能体如何分工、使用工具并核查生成内容所依据的证据。",
         "tags": [
-          "基础模型",
+          "联邦大模型",
           "多模态学习",
-          "多智能体协作",
-          "可信人工智能"
-        ]
+          "多智能体协作"
+        ],
+        "topic": "foundation"
+      },
+      {
+        "title": "空天地遥感",
+        "description": "研究如何联合利用光学影像与合成孔径雷达（SAR）影像，关注不同传感器的成像差异，以及模型在不同观测条件和任务间的适应能力。",
+        "tags": [
+          "对地观测",
+          "光学与 SAR 影像",
+          "跨域适应"
+        ],
+        "topic": "aerospace"
+      },
+      {
+        "title": "电气工程与智能电网",
+        "description": "围绕电力系统暂态稳定性和动态安全评估，研究如何在量测数据缺失、故障类型变化或输入受到扰动时判断模型的可靠性，并解释评估结果。",
+        "tags": [
+          "电力系统稳定性",
+          "动态安全评估",
+          "可信学习"
+        ],
+        "topic": "energy"
+      },
+      {
+        "title": "量子计算",
+        "description": "研究量子计算与经典机器学习相结合的方法，关注量子电路如何参与分布式训练，以及量子方法在电网仿真、优化和安全评估中的适用条件与局限。",
+        "tags": [
+          "量子机器学习",
+          "量子联邦学习",
+          "量子与经典混合计算"
+        ],
+        "topic": "quantum"
       }
     ],
     "experience": [
       {
-        "period": "2026年至今",
+        "period": "2026年1月至今",
         "role": "研究员",
         "institution": "中国科学院空天信息创新研究院",
         "detail": "目标认知与应用技术国家级重点实验室；博士生导师。"
@@ -772,7 +871,7 @@
     ],
     "awards": [
       {
-        "year": "2025",
+        "year": "2025年11月",
         "title": "国家级高层次青年人才项目",
         "detail": "入选国家级青年人才项目。"
       },
@@ -1063,7 +1162,7 @@
     "recruiting": {
       "title": "欢迎加入课题组",
       "paragraphs": [
-        "欢迎对空天地遥感、分布式智能、大模型与智能体感兴趣的同学交流。数学与编程基础有助于开展相关研究，也期待大家保持好奇心、主动学习，并一起讨论研究问题。",
+        "欢迎对分布式协同智能、大模型与智能体、空天地遥感、电气工程与智能电网或量子计算感兴趣的同学来信交流。数学和编程基础有助于开展研究，也欢迎同学们分享自己想探索的问题。",
         "欢迎有编程竞赛或科研经历的同学申请直博，也欢迎计划通过推荐免试攻读研究生的同学邮件联系，交流研究兴趣与申请安排。",
         "与新加坡、欧洲、澳大利亚、香港、美国及国内高校的学者开展学术交流与研究合作。"
       ],
@@ -1074,63 +1173,63 @@
     },
     "news": [
       {
-        "date": "2026年12月",
-        "text": "可解释联邦主动学习研究 FedMADS 获 AAAI 2027 录用，预印本已在 arXiv 公开。",
+        "date": "2026-12",
+        "text": "在 arXiv 公开可解释联邦主动学习论文 FedMADS 的预印本。该论文已获 AAAI 2027 录用。",
         "url": "https://arxiv.org/abs/2612.09536"
       },
       {
-        "date": "2026年11月",
+        "date": "2026-11",
         "text": "在 arXiv 公开 DisasterAgent 预印本，研究基于遥感影像与证据的灾情报告生成方法。",
         "url": "https://arxiv.org/abs/2611.13776"
       },
       {
-        "date": "2026年",
+        "date": "2026-09",
+        "text": "在 arXiv 公开 RingMoClaw 预印本，探讨多智能体如何协作完成遥感研究任务。",
+        "url": "https://arxiv.org/abs/2609.00814"
+      },
+      {
+        "date": "2026-07",
+        "text": "关于合成孔径雷达（SAR）基础模型的数据、方法与应用的合作综述在 Science China Information Sciences 在线发表。",
+        "url": "https://doi.org/10.1007/s11432-026-5040-3"
+      },
+      {
+        "date": "2026-07",
+        "text": "获得中国科技云“AI之星”青年科学家创新基金科研资源支持。"
+      },
+      {
+        "date": "2026-05",
+        "text": "合作综述《Quantum computing for smart grid》在 Nature Reviews Electrical Engineering 在线发表。",
+        "url": "https://doi.org/10.1038/s44287-026-00295-6"
+      },
+      {
+        "date": "2026-01",
         "text": "加入中国科学院空天信息创新研究院，任研究员、博士生导师。",
         "url": "https://people.ucas.ac.cn/~renchao"
       },
       {
-        "date": "2026年9月",
-        "text": "在 arXiv 公开 RingMoClaw 预印本，研究面向遥感研究任务的多智能体方法。",
-        "url": "https://arxiv.org/abs/2609.00814"
-      },
-      {
-        "date": "2026年",
-        "text": "综述“SAR foundation models: a comprehensive review of data, models, and applications”发表于 Science China Information Sciences。",
-        "url": "https://doi.org/10.1007/s11432-026-5040-3"
-      },
-      {
-        "date": "2026年7月",
-        "text": "获得中国科技云“AI之星”青年科学家创新基金科研资源支持。"
-      },
-      {
-        "date": "2026年5月",
-        "text": "合作综述“Quantum computing for smart grid”发表于 Nature Reviews Electrical Engineering。",
-        "url": "https://doi.org/10.1038/s44287-026-00295-6"
-      },
-      {
-        "date": "2025年",
+        "date": "2025-11",
         "text": "入选国家级高层次青年人才项目。"
       },
       {
-        "date": "2025年",
-        "text": "QFEVAL 发表于 IEEE Journal on Selected Areas in Communications，研究量子联邦学习在动态安全评估中的应用。",
+        "date": "2025-09",
+        "text": "QFEVAL 刊登于 IEEE Journal on Selected Areas in Communications 9 月刊，探讨量子联邦学习在动态安全评估中的应用。",
         "url": "https://doi.org/10.1109/JSAC.2025.3574588"
       },
       {
-        "date": "2025年5月",
+        "date": "2025-05",
         "text": "论文“Efficient Heterogeneity-Aware Federated Active Data Selection”获 ICML 2025 录用。",
         "url": "https://proceedings.mlr.press/v267/tang25i.html"
       },
       {
-        "date": "2025年4月",
+        "date": "2025-04",
         "text": "担任瑞典皇家理工学院 Information and Network Engineering 课程客座讲师。"
       },
       {
-        "date": "2025年4月",
+        "date": "2025-04",
         "text": "担任 Energy Conversion and Economics 青年编委。"
       },
       {
-        "date": "2025年3月",
+        "date": "2025-03",
         "text": "综述“Advances and Open Challenges in Federated Foundation Models”在 IEEE Communications Surveys & Tutorials 在线发表。",
         "url": "https://doi.org/10.1109/COMST.2025.3552524"
       }
@@ -1138,50 +1237,107 @@
     "honor": "国家级高层次青年人才项目获得者",
     "contributions": [
       {
-        "title": "可信数据建模",
-        "description": "围绕数据缺失、模型可解释性与对抗脆弱性，研究数据建模、鲁棒性验证和防护方法，并在电力系统评估任务中开展分析。",
+        "title": "异构环境下的联邦学习",
+        "description": "与合作者研究如何从不同参与方的数据中选择值得标注的样本，以及在模型结构不同时如何学习共享表征。另有工作探讨差分隐私在电网稳定性评估中的应用。",
         "links": [
           {
-            "label": "缺失数据下的生成建模",
+            "label": "主动数据选择",
+            "url": "https://proceedings.mlr.press/v267/tang25i.html"
+          },
+          {
+            "label": "异构模型表征学习",
+            "url": "https://doi.org/10.52202/079017-2125"
+          },
+          {
+            "label": "差分隐私与电网评估",
+            "url": "https://doi.org/10.1109/JIOT.2023.3308170"
+          }
+        ],
+        "topic": "federated"
+      },
+      {
+        "title": "联邦大模型与遥感智能体",
+        "description": "参与梳理联邦大模型训练中的资源开销、数据隐私和贡献评估问题。在遥感任务中，与合作者探索多智能体协作，以及如何根据影像证据核查灾情报告。",
+        "links": [
+          {
+            "label": "联邦基础模型综述",
+            "url": "https://doi.org/10.1109/COMST.2025.3552524"
+          },
+          {
+            "label": "RingMoClaw",
+            "url": "https://doi.org/10.1109/tgrs.2026.3734082"
+          },
+          {
+            "label": "DisasterAgent（预印本）",
+            "url": "https://arxiv.org/abs/2611.13776"
+          }
+        ],
+        "topic": "foundation"
+      },
+      {
+        "title": "跨传感器影像生成与理解",
+        "description": "参与综述 SAR 基础模型的数据、方法与应用，并与合作者研究遥感影像的生成与理解，以及如何结合成像物理评估光学与 SAR 影像之间的转换。",
+        "links": [
+          {
+            "label": "SAR 基础模型综述",
+            "url": "https://doi.org/10.1007/s11432-026-5040-3"
+          },
+          {
+            "label": "UniEarth",
+            "url": "https://doi.org/10.1109/tgrs.2026.3725838"
+          },
+          {
+            "label": "PhysOS-Bench",
+            "url": "https://doi.org/10.1109/jstars.2026.3746285"
+          }
+        ],
+        "topic": "aerospace"
+      },
+      {
+        "title": "电网安全评估中的泛化与可信性",
+        "description": "研究如何用生成模型补全缺失量测、用迁移学习评估训练中未见的故障，以及如何根据故障后的观测调整判断时机。相关工作也探讨了稳定性判断的可解释性和模型对抗鲁棒性的验证方法。",
+        "links": [
+          {
+            "label": "缺失数据建模",
             "url": "https://doi.org/10.1109/TPWRS.2019.2922671"
           },
           {
-            "label": "对抗鲁棒性研究",
+            "label": "跨故障迁移",
+            "url": "https://doi.org/10.1109/TPWRS.2019.2947781"
+          },
+          {
+            "label": "时序适应",
+            "url": "https://doi.org/10.1109/TII.2019.2940098"
+          },
+          {
+            "label": "树正则化",
+            "url": "https://doi.org/10.1109/TPWRS.2021.3133611"
+          },
+          {
+            "label": "对抗鲁棒性",
             "url": "https://doi.org/10.1109/TSG.2021.3133604"
           }
-        ]
+        ],
+        "topic": "energy"
       },
       {
-        "title": "联邦与量子协同学习",
-        "description": "围绕联邦大模型与量子联邦学习，研究协同建模、隐私保护、资源效率及智能系统评估方法。",
+        "title": "量子联邦学习与电网应用",
+        "description": "与合作者梳理量子计算在智能电网和联邦学习中的应用与局限。QFEVAL 探讨了电网节点如何共同训练由量子电路和经典神经网络组成的混合模型，用于动态安全评估。",
         "links": [
           {
-            "label": "联邦基础模型",
-            "url": "https://doi.org/10.1109/COMST.2025.3552524"
+            "label": "智能电网量子计算综述",
+            "url": "https://www.nature.com/articles/s44287-026-00295-6"
+          },
+          {
+            "label": "量子联邦学习综述",
+            "url": "https://doi.org/10.1109/TNNLS.2025.3552643"
           },
           {
             "label": "QFEVAL",
             "url": "https://doi.org/10.1109/JSAC.2025.3574588"
-          },
-          {
-            "label": "量子联邦学习",
-            "url": "https://doi.org/10.1109/TNNLS.2025.3552643"
           }
-        ]
-      },
-      {
-        "title": "跨任务与跨时间泛化",
-        "description": "研究迁移学习和时序适应方法，面向训练数据未覆盖的故障与运行条件开展评估，也探索遥感领域、传感器和任务之间的模型适应问题。",
-        "links": [
-          {
-            "label": "跨故障迁移学习",
-            "url": "https://doi.org/10.1109/TPWRS.2019.2947781"
-          },
-          {
-            "label": "时序适应方法",
-            "url": "https://doi.org/10.1109/TII.2019.2940098"
-          }
-        ]
+        ],
+        "topic": "quantum"
       }
     ],
     "projects": [
