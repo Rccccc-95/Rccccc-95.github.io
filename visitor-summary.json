@@ -1,0 +1,72 @@
+{
+  "since": "2026-12-09",
+  "visits": 101,
+  "byArea": {
+    "CN": 9,
+    "GB": 1,
+    "JP": 40,
+    "NO": 1,
+    "SE": 5,
+    "SG": 3,
+    "US": 42
+  },
+  "byCity": [
+    {
+      "area": "JP",
+      "region": "Tokyo",
+      "city": "Tokyo",
+      "visits": 29,
+      "lat": 35.7,
+      "lon": 139.7
+    },
+    {
+      "area": "US",
+      "region": "New Jersey",
+      "city": "Cedar Knolls",
+      "visits": 10,
+      "lat": 40.8,
+      "lon": -74.5
+    },
+    {
+      "area": "US",
+      "region": "New York",
+      "city": "Queens",
+      "visits": 9,
+      "lat": 40.7,
+      "lon": -73.9
+    },
+    {
+      "area": "SE",
+      "region": "Stockholm County",
+      "city": "Stockholm",
+      "visits": 2,
+      "lat": 59.3,
+      "lon": 18.1
+    },
+    {
+      "area": "SG",
+      "region": "",
+      "city": "Singapore",
+      "visits": 1,
+      "lat": 1.3,
+      "lon": 103.9
+    },
+    {
+      "area": "US",
+      "region": "Georgia",
+      "city": "Atlanta",
+      "visits": 1,
+      "lat": 33.8,
+      "lon": -84.4
+    },
+    {
+      "area": "US",
+      "region": "Virginia",
+      "city": "Boydton",
+      "visits": 1,
+      "lat": 36.7,
+      "lon": -78.4
+    }
+  ],
+  "asOf": "2026-12-23T03:53:38Z"
+}

@@ -3,8 +3,8 @@
 @font-face{font-family:Lato;src:url('fonts/lato/Lato_400Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Lato;src:url('fonts/lato/Lato_700Bold.ttf') format('truetype');font-weight:700;font-display:swap}
 @font-face{font-family:Lato;src:url('fonts/lato/Lato_400Regular_Italic.ttf') format('truetype');font-style:italic;font-weight:400;font-display:swap}
-@font-face{font-family:'Site Chinese Sans';src:url('fonts/chinese-regular.woff?v=20261223a') format('woff');font-weight:400;font-display:swap;unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF}
-@font-face{font-family:'Site Chinese Sans';src:url('fonts/chinese-bold.woff?v=20261223a') format('woff');font-weight:500 900;font-display:swap;unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF}
+@font-face{font-family:'Site Chinese Sans';src:url('fonts/chinese-regular.woff?v=20261223b') format('woff');font-weight:400;font-display:swap;unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF}
+@font-face{font-family:'Site Chinese Sans';src:url('fonts/chinese-bold.woff?v=20261223b') format('woff');font-weight:500 900;font-display:swap;unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF}
 
 :root{
  --ink:#20364b;--navy:#102f51;--soft:#526980;--blue:#125b98;--line:#d6e1ea;--rule:#b9cfe2;--wash:#f2f7fc;
@@ -296,7 +296,9 @@ details[data-pinned]:is(.timeline-entry,.service-disclosure)>summary{background:
 .visitor-sync::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .visitor-sync[data-state="live"]{color:var(--blue)}
 .visitor-sync[data-state="live"]::before{box-shadow:0 0 0 3px #ddecfa}
-.visitor-sync[data-state="offline"]{color:#8c501d}
+.visitor-sync[data-state="saved"]{color:var(--soft)}
+.visitor-sync[data-state="saved"]::before{background:#8096b0}
+.visitor-fallback{padding:7px 10px;border-left:2px solid var(--rule);background:var(--wash)}
 .visitor-retry{color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .visitor-copy h2,html:lang(zh-CN) .visitor-copy h2{font-size:1.34rem;letter-spacing:0}
 .visitor-title strong{font-size:1.15rem;color:var(--blue);font-variant-numeric:tabular-nums}
@@ -494,7 +496,7 @@ html:lang(zh-CN) .visitor-list li span{flex-basis:3.1em}
   .visitor-list{grid-template-columns:1fr;max-height:264px}
   .visitor-title{column-gap:10px}
   .visitor-sync{font-size:.77rem}
-  html:lang(en) .visitor-sync{flex-basis:100%}
+  html:lang(en) .visitor-sync,.visitor-sync[data-state="saved"]{flex-basis:100%}
 }
 @media(max-width:380px){
   .brand-mark{width:31px;height:31px}

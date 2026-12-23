@@ -77,7 +77,7 @@
         "mentorLabel": "Host mentor"
       },
       {
-        "period": "Jan 2023–Jan 2024",
+        "period": "2023–2024",
         "role": "Wallenberg–NTU Presidential Postdoctoral Fellow",
         "institution": "Nanyang Technological University, Singapore",
         "detail": "Independent Principal Investigator in the School of Electrical and Electronic Engineering. Led the NTU-funded project “Modern Smart Grid Stability Assessment Using Advanced Big Data-Analytics Techniques”.",
@@ -88,7 +88,7 @@
         "mentorLabel": "Host mentors"
       },
       {
-        "period": "Jul–Dec 2022",
+        "period": "2022",
         "role": "Research Fellow",
         "institution": "AI Singapore (AISG), Nanyang Technological University",
         "detail": "Trustworthy Federated Ubiquitous Learning Research Lab (TrustFUL).",
@@ -99,7 +99,7 @@
         ]
       },
       {
-        "period": "Jan–Jun 2022",
+        "period": "2022",
         "role": "Research Associate",
         "institution": "AI Singapore (AISG), Nanyang Technological University",
         "detail": "Trustworthy Federated Ubiquitous Learning Research Lab (TrustFUL).",
@@ -110,7 +110,7 @@
         ]
       },
       {
-        "period": "Sep–Dec 2021",
+        "period": "2021",
         "role": "Research Associate",
         "institution": "SP Group–NTU Joint Lab, Singapore",
         "detail": "Research on intelligent power systems for the SP Group project.",
@@ -120,7 +120,7 @@
         ]
       },
       {
-        "period": "Jan–Aug 2021",
+        "period": "2021",
         "role": "Research Associate",
         "institution": "Singtel Cognitive and Artificial Intelligence Lab (SCALE@NTU), Singapore",
         "detail": "Research for the Singtel project.",
@@ -130,7 +130,7 @@
         ]
       },
       {
-        "period": "Jan–Oct 2018",
+        "period": "2018",
         "role": "Research Assistant",
         "institution": "Energy Research Institute @ NTU (ERI@N), Singapore",
         "detail": "Research for the ERI@N project.",
@@ -779,7 +779,7 @@
         "mentorLabel": "合作导师"
       },
       {
-        "period": "2023.01–2024.01",
+        "period": "2023–2024",
         "role": "校长荣誉研究员",
         "institution": "新加坡南洋理工大学",
         "detail": "电气与电子工程学院，独立 PI。主持南洋理工大学资助的“基于先进大数据分析的现代智能电网稳定评估”项目。",
@@ -790,7 +790,7 @@
         "mentorLabel": "合作导师"
       },
       {
-        "period": "2022.07–12",
+        "period": "2022",
         "role": "研究员",
         "institution": "新加坡人工智能计划（AISG），南洋理工大学",
         "detail": "可信联邦泛在学习研究实验室（TrustFUL）。",
@@ -801,7 +801,7 @@
         ]
       },
       {
-        "period": "2022.01–06",
+        "period": "2022",
         "role": "研究助理",
         "institution": "新加坡人工智能计划（AISG），南洋理工大学",
         "detail": "可信联邦泛在学习研究实验室（TrustFUL）。",
@@ -812,7 +812,7 @@
         ]
       },
       {
-        "period": "2021.09–12",
+        "period": "2021",
         "role": "研究助理",
         "institution": "新加坡电网—南洋理工大学联合实验室",
         "detail": "参与新加坡电网项目，开展智能电力系统研究。",
@@ -822,7 +822,7 @@
         ]
       },
       {
-        "period": "2021.01–08",
+        "period": "2021",
         "role": "研究助理",
         "institution": "新电信企业认知与人工智能实验室（SCALE@NTU），新加坡",
         "detail": "参与新电信合作研究项目。",
@@ -832,7 +832,7 @@
         ]
       },
       {
-        "period": "2018.01–10",
+        "period": "2018",
         "role": "研究助理",
         "institution": "南洋理工大学能源研究所（ERI@N），新加坡",
         "detail": "参与能源研究所研究项目。",
@@ -871,7 +871,7 @@
     ],
     "awards": [
       {
-        "year": "2025年",
+        "year": "2025",
         "title": "国家级高层次青年人才项目",
         "detail": "入选国家级青年人才项目。"
       },

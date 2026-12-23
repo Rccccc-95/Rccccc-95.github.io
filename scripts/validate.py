@@ -189,6 +189,12 @@ def main():
     require(set(paper_notes) == {p['id'] for p in selected}, 'Research notes must match the selected bibliography.')
     visitor = json.loads((ROOT / 'data/visitor-map.json').read_text())
     atlas = json.loads((ROOT / 'assets/visitor-atlas.json').read_text())
+    summary = json.loads((OUT/'visitor-summary.json').read_text())
+    require(set(summary) == {'asOf', 'since', 'visits', 'byArea', 'byCity'}
+            and sum(summary['byArea'].values()) == summary['visits']
+            and sum(c['visits'] for c in summary['byCity']) <= summary['visits'],
+            'Check the timestamped country and city totals.')
+    require(not {'HK', 'MO', 'TW'}.intersection(summary['byArea']), 'Check country grouping.')
     require('counts' not in visitor and 'snapshotDate' not in visitor,
             'Live statistics must not be replaced by a hard-coded visit snapshot.')
     require(not {'HK', 'MO', 'TW'}.intersection(atlas['places']),
@@ -246,6 +252,9 @@ def main():
     require([item['date'] for item in profile['zh']['news']] == [item['date'] for item in profile['en']['news']],
             'News dates differ across languages.')
     for lang in ('en', 'zh'):
+        require(all(re.fullmatch(r'\d{4}(?:–\d{4}|年至今|–present)?', item['period'])
+                    for item in profile[lang]['experience']), 'Work dates must use years only.')
+        require(profile[lang]['awards'][0]['year'] == '2025', 'Use a numeric year for the talent award.')
         news_dates = [item['date'] for item in profile[lang]['news']]
         require(news_dates == sorted(news_dates, reverse=True), 'List news most recent first.')
         require([n.get('url') for n in profile[lang]['news'] if n['date'] == '2026'] ==
@@ -330,8 +339,13 @@ def main():
             require(endpoints == [visitor['endpoint']], f'{path}: unexpected visitor counter')
             footer = doc.source.partition('id="visitor-map"')[2].partition('</section>')[0]
             require('<a ' not in footer and 'href=' not in footer, f'{path}: visitor links should stay off the map')
-            require('data-area=' not in footer and 'id="visit-count">—</strong>' in footer,
-                    f'{path}: show only live visitor data')
+            backup = footer.partition('id="visitor-snapshot">')[2].partition('</script>')[0]
+            require(backup and json.loads(backup) == summary, f'{path}: inconsistent built-in summary')
+            require(f'id="visit-count">{summary["visits"]}</strong>' in footer and
+                    'data-state="saved"' in footer and 'visitor-summary.json' in footer,
+                    f'{path}: missing timestamped fallback')
+            require({a['data-area'] for t, a in doc.tags if t == 'li' and 'data-area' in a}
+                    == set(summary['byArea']), f'{path}: missing country totals')
             require(all(key in footer for key in ['visitor-names', 'visitor-sync', 'visitor-retry', 'visitor-areas']),
                     f'{path}: missing live sync controls')
             require('class="visitor-markers"></svg>' in footer and 'class="location-list"' in footer,

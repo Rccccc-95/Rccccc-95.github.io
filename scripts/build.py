@@ -5,6 +5,7 @@ import html
 import json
 import re
 import shutil
+from counter_snapshot import snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / '_site'
@@ -361,7 +362,7 @@ def publications(lang):
         content+=f'<section class="year-group" id="year-{year}"><h2 class="year-heading">{year}</h2><ul class="publication-list">'+''.join(paper_html(p,lang,True) for p in PAPERS if p['year']==year)+'</ul></section>'
     return content
 
-def visitor_map_html(lang):
+def visitor_map_html(lang, summary):
     zh = lang == 'zh'
     prefix = '../' if zh else ''
     title = '访客分布' if zh else 'Visitor map'
@@ -369,29 +370,38 @@ def visitor_map_html(lang):
     source_label = '按国家汇总' if zh else 'Visits by country'
     since = '自 2026 年 12 月 9 日起' if zh else 'Since 9 December 2026'
     method = '统计说明' if zh else 'How visits are counted'
-    note = ('每次打开或刷新页面均计一次。查看本栏时每 3 秒自动同步，自动同步和重试均不增加访问次数。中国的统计包含香港、澳门和台湾地区。'
+    note = ('每次打开或刷新页面均计一次。实时服务可用时，本栏每 3 秒同步一次。若服务无法访问，则显示带日期的站内汇总。未能送达的访问可能无法计入，自动同步和重试不会重复计数。中国的统计包含香港、澳门和台湾地区。'
             '浏览器向 GeoJS 查询 IP 所在的省、市或地区，结果可能受网络出口影响。统计库仅保存地区累计次数和粗略位置，不保存完整 IP。'
             '缺少定位信息的访问只计入国家汇总。浏览器发送 DNT 或 GPC 隐私信号时不参与统计。' if zh else
-            'Each page load or reload counts once. While this section is visible, totals update every 3 seconds. Updates and retries do not add visits. '
+            'Each page load or reload counts once. While visible, this section checks the live counter every 3 seconds. If the service is unreachable, the page shows a dated copy of the totals. Visits that cannot reach the service may be missed. Automatic updates and retries do not add visits. '
             'Figures for China include Hong Kong, Macao and Taiwan. '
             'Your browser contacts GeoJS for a local IP estimate, which may reflect your network gateway. Only geographic totals and approximate locations are stored. '
             'Full IP addresses are never stored in the statistics database. Visits without a local estimate appear only in the country totals. We skip counting when your browser sends DNT or GPC signals.')
-    fallback = '暂时无法同步，正在自动重试。' if zh else 'Unable to sync. Retrying automatically.'
+    fallback = '正在显示最近的汇总数据，连接恢复后将自动更新。' if zh else 'Showing saved totals. Live updates will resume when available.'
     retry = '立即重试' if zh else 'Retry now'
     private_note = '浏览器已发送隐私信号，本次访问不计入总数。' if zh else 'Your browser has opted out. This visit is not counted.'
     no_script = '请启用 JavaScript 查看实时访问统计。' if zh else 'Enable JavaScript to view live statistics.'
-    synced = '上次成功同步的本地时间' if zh else 'Last successful update in your local time'
+    synced = '数据更新时间' if zh else 'Time of last update'
+    stamp = summary['asOf'][:16].replace('T', ' ') + ' UTC'
+    saved = ('截至 ' if zh else 'As of ') + stamp
+    snapshot_json = json.dumps(summary, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    labels = []
+    peak = max(summary['byArea'].values())
+    for code, count in sorted(summary['byArea'].items(), key=lambda kv: (-kv[1], kv[0])):
+        name = E(VISITOR_MAP['names'][lang].get(code, code))
+        level = int(4 * ((count - 1) / max(peak - 1, 1))**0.5 + 0.5)
+        labels.append(f'<li data-area="{code}" data-level="{level}"><span>{name}</span><i aria-hidden="true" style="--share:{count/peak:.4f}"></i><b>{count}</b></li>')
     names = json.dumps(VISITOR_MAP['names'][lang], ensure_ascii=False, separators=(',',':'))
     low, high = ('较少', '较多') if zh else ('Fewer visits', 'More visits')
     legend = ''.join(f'<i data-level="{n}"></i>' for n in range(5))
     codes = json.dumps(sorted(ATLAS['places']),separators=(',',':'))
     locations_title = '省市及地区分布' if zh else 'Provinces, cities and regions'
     local_info = '仅显示可定位的访问' if zh else 'Only visits with local estimates are mapped'
-    return f'''<section class="visitor-stats" id="visitor-map" aria-labelledby="visitor-heading" data-endpoint="{E(VISITOR_MAP['endpoint'])}">
+    return f'''<section class="visitor-stats" id="visitor-map" aria-labelledby="visitor-heading" data-endpoint="{E(VISITOR_MAP['endpoint'])}" data-summary="{prefix}visitor-summary.json">
 <div class="visitor-copy">
-<div class="visitor-title"><h2 id="visitor-heading">{title}</h2><span aria-live="polite" aria-atomic="true"><strong id="visit-count">—</strong> {label}</span><span class="visitor-sync" title="{synced}" hidden></span></div>
+<div class="visitor-title"><h2 id="visitor-heading">{title}</h2><span aria-live="polite" aria-atomic="true"><strong id="visit-count">{summary['visits']}</strong> {label}</span><span class="visitor-sync" data-state="saved" title="{synced}">{saved}</span></div>
 <p class="visitor-period">{source_label} · {since}</p>
-<ol class="visitor-list" aria-label="{source_label}"></ol>
+<ol class="visitor-list" aria-label="{source_label}">{''.join(labels)}</ol>
 <p class="visitor-period visitor-private" hidden>{private_note}</p>
 <noscript><p class="visitor-period">{no_script}</p></noscript>
 <p class="visitor-fallback" role="status" hidden>{fallback} <button type="button" class="visitor-retry" hidden>{retry}</button></p>
@@ -408,12 +418,13 @@ def visitor_map_html(lang):
 <details class="location-details" hidden><summary>{"查看省市明细" if zh else "View locations"}{icon("down")}</summary>
 <ol class="location-list"></ol></details>
 </div>
+<script type="application/json" id="visitor-snapshot">{snapshot_json}</script>
 <script type="application/json" id="visitor-names">{names}</script>
 <script type="application/json" id="visitor-areas">{codes}</script>
 </section>'''
 
 
-def page(lang, is_pubs=False):
+def page(lang, is_pubs, summary):
     t, p = TEXT[lang], PROFILE[lang]
     prefix='../' if lang=='zh' else ''
     filename='publications.html' if is_pubs else 'index.html'
@@ -430,15 +441,17 @@ def page(lang, is_pubs=False):
     alt_zh=filename if lang=='zh' else 'zh/'+filename
     schema={'@context':'https://schema.org','@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Chao Ren','alternateName':'任超','jobTitle':p['role'],'affiliation':{'@type':'Organization','name':p['affiliation']},'email':EMAILS,'image':BASE+'assets/portrait.jpg','url':BASE,'sameAs':[SCHOLAR,'https://people.ucas.ac.cn/~renchao','https://github.com/Rccccc-95']}}
     return f'''<!doctype html>
-<html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#17385c"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css?v=20261223a"><script src="{prefix}assets/site.js?v=20261223a" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
+<html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{E(p['bio'][0])}"><meta name="theme-color" content="#17385c"><link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+filename}"><link rel="alternate" hreflang="zh-CN" href="{BASE+'zh/'+filename}"><link rel="alternate" hreflang="x-default" href="{BASE+filename}"><meta property="og:title" content="{title}"><meta property="og:description" content="{E(p['bio'][0])}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}"><meta property="og:image" content="{BASE}assets/portrait.jpg"><link rel="icon" type="image/png" href="{prefix}assets/brand-mark.png"><link rel="stylesheet" href="{prefix}assets/site.css?v=20261223b"><script src="{prefix}assets/site.js?v=20261223b" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
 <body id="top"><noscript><style>.menu-toggle,.interaction-key,.publication-tools{{display:none}}@media(max-width:850px){{.site-header{{height:auto;position:static}}.header-inner{{flex-wrap:wrap;padding-top:16px;padding-bottom:16px}}.header-nav{{position:static;display:flex;order:4;width:100%;border:0;padding:8px 0 0}}.header-nav .secondary-nav{{display:block}}}}</style></noscript><a class="skip-link" href="#main">{t['skip']}</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img class="brand-mark" src="{prefix}assets/brand-mark.png" alt="" width="46" height="46"><span>Chao Ren</span></a><nav class="header-nav" id="main-navigation" aria-label="{'主导航' if lang=='zh' else 'Main navigation'}">{nav}</nav><div class="language" aria-label="Language"><a href="{alt_en}" lang="en" hreflang="en"{' aria-current="true"' if lang=='en' else ''}>EN</a><span aria-hidden="true">/</span><a href="{alt_zh}" lang="zh-CN" hreflang="zh-CN"{' aria-current="true"' if lang=='zh' else ''}>中文</a></div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">{t['menu']}</button></div></header>
 <div class="cover" aria-hidden="true"><img src="{prefix}assets/remote-sensing.svg" alt="" width="640" height="200"></div>
 <div class="shell">{sidebar(lang,prefix,is_pubs)}<main id="main">{publications(lang) if is_pubs else home(lang)}</main></div>
-<footer class="page-footer"><div class="footer-meta"><div>© 2026 Chao Ren · 任超 &nbsp; <span>{t['updated']}</span></div><a class="back-top" href="#top">{t['top']}</a></div>{visitor_map_html(lang)}</footer></body></html>'''
+<footer class="page-footer"><div class="footer-meta"><div>© 2026 Chao Ren · 任超 &nbsp; <span>{t['updated']}</span></div><a class="back-top" href="#top">{t['top']}</a></div>{visitor_map_html(lang, summary)}</footer></body></html>'''
 
 def build():
     if OUT.exists(): shutil.rmtree(OUT)
     (OUT/'zh').mkdir(parents=True)
+    summary = snapshot()
+    (OUT/'visitor-summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')
     shutil.copytree(ROOT/'assets', OUT/'assets', ignore=shutil.ignore_patterns('bib', 'publications.bib'))
     (OUT/'assets/bib').mkdir(exist_ok=True)
     for p in PAPERS:
@@ -447,7 +460,7 @@ def build():
     for lang in ['en','zh']:
         for pub in [False,True]:
             target=OUT/('zh' if lang=='zh' else '')/('publications.html' if pub else 'index.html')
-            target.write_text(page(lang,pub))
+            target.write_text(page(lang,pub,summary))
     aliases={'publication.html':'publications.html','publication-simple.html':'index.html#publications','competitionAwards.html':'index.html#awards','professionalServices.html':'index.html#service','researchExperiences.html':'index.html#research','news.html':'index.html#news'}
     for old,new in aliases.items():
         (OUT/old).write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chao Ren</title><link rel="canonical" href="{BASE+new}"><meta http-equiv="refresh" content="0;url={new}"><p>This page has moved. <a href="{new}">Continue to Chao Ren’s website</a>.</p></html>')

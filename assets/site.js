@@ -239,6 +239,15 @@ function startVisitorMap(section) {
   const localTime = new Intl.DateTimeFormat(locale, {
     hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
   });
+  // Keep a timestamped copy of public totals, independent of the external counter.
+  const cacheKey = 'public-visitor-summary-v1';
+  const savedTime = new Intl.DateTimeFormat(locale, {
+    year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+  });
+  let mirrorReading = false;
+  let nextMirror = 0;
+  let nextPoll = 0;
+  let failures = 0;
   let reading = false;
   let lastSuccess = 0;
   let sequence = 0;
@@ -250,21 +259,69 @@ function startVisitorMap(section) {
     return rect.top < window.innerHeight && rect.bottom > 0;
   };
   function readVisible() {
-    if (visible()) refresh(false);
+    if (!visible()) return;
+    if (Date.now() >= nextPoll) refresh(false);
+    if (sync.dataset.state !== 'live') readMirror();
+  }
+  function markSaved() {
+    sync.dataset.state = 'saved';
+    sync.textContent = lastSuccess
+      ? (zh ? '截至 ' : 'As of ') + savedTime.format(lastSuccess)
+      : (zh ? '正在重试' : 'Retrying');
+  }
+  function applySummary(data) {
+    if (!data || sync.dataset.state === 'live' || data.since !== '2026-12-09') return;
+    const stamp = Date.parse(data.asOf);
+    if (!Number.isFinite(stamp) || data.visits < latestTotal ||
+        (data.visits === latestTotal && stamp <= lastSuccess) || !show(data)) return;
+    lastSuccess = stamp;
+    markSaved();
+  }
+  async function readMirror() {
+    if (mirrorReading || Date.now() < nextMirror || !section.dataset.summary) return;
+    mirrorReading = true;
+    nextMirror = Date.now() + 60000;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6500);
+    try {
+      const response = await fetch(section.dataset.summary, {
+        cache:'no-cache', credentials:'omit', mode:'same-origin', signal:controller.signal
+      });
+      if (response.ok) applySummary(await response.json());
+    } catch {
+      // The page already contains the last published country and city totals.
+    } finally {
+      clearTimeout(timer);
+      mirrorReading = false;
+    }
   }
   function disconnected() {
-    sync.dataset.state = 'offline';
-    sync.textContent = lastSuccess
-      ? (zh ? '上次同步 ' : 'Last synced ') + localTime.format(lastSuccess)
-      : (zh ? '未连接' : 'Offline');
+    markSaved();
     fallback.hidden = retry.hidden = false;
+    // A repeatedly unreachable host should not keep the network busy.
+    nextPoll = Date.now() + Math.min(60000, 3000 * 2 ** Math.min(failures++, 5));
+    readMirror();
   }
-  function synced() {
+  function synced(data) {
+    nextPoll = failures = 0;
     lastSuccess = Date.now();
     sync.dataset.state = 'live';
     sync.textContent = (zh ? '已同步 ' : 'Synced ') + localTime.format(lastSuccess);
     fallback.hidden = retry.hidden = true;
+    // Session-only, public aggregates. Do not store a visitor ID or request details.
+    if (!privateMode) {
+      try {
+        const {since, visits, byArea, byCity} = data;
+        sessionStorage.setItem(cacheKey, JSON.stringify({
+          since, visits, byArea, byCity, asOf:new Date(lastSuccess).toISOString()
+        }));
+      } catch { /* Storage can be disabled. */ }
+    }
   }
+  try {
+    applySummary(JSON.parse(section.querySelector('#visitor-snapshot').textContent));
+    if (!privateMode) applySummary(JSON.parse(sessionStorage.getItem(cacheKey)));
+  } catch { /* A damaged cache cannot prevent a live request. */ }
   // Tell other visible tabs to read the new total, without sending location data.
   try {
     if (window.BroadcastChannel) {
@@ -291,7 +348,7 @@ function startVisitorMap(section) {
       if (Number.isSafeInteger(data.visits) && data.visits < latestTotal) return;
       if (!show(data)) throw new Error('Incomplete statistics');
       committed = Math.max(committed, ticket);
-      synced();
+      synced(data);
       if (record && channel) channel.postMessage('updated');
     } catch {
       if (ticket >= committed) disconnected();
@@ -318,7 +375,13 @@ function startVisitorMap(section) {
       window.removeEventListener('pagehide', flush);
       document.removeEventListener('visibilitychange', onVisibility);
       lookup.abort();
-      refresh(true, place);
+      if (navigator.onLine === false) {
+        // No POST has been sent. Submit exactly once when the browser reconnects.
+        window.addEventListener('online', () => refresh(true), {once:true});
+        disconnected();
+      } else {
+        refresh(true, place);
+      }
     }
     window.addEventListener('pagehide', flush);
     document.addEventListener('visibilitychange', onVisibility);
@@ -329,7 +392,11 @@ function startVisitorMap(section) {
     if (document.hidden) document.addEventListener('visibilitychange', init);
     else init();
   });
-  retry.addEventListener('click', () => refresh(false));
+  retry.addEventListener('click', () => {
+    nextMirror = 0;
+    readMirror();
+    refresh(false);
+  });
   window.addEventListener('online', () => refresh(false));
   window.addEventListener('offline', disconnected);
   window.addEventListener('focus', readVisible);
@@ -342,7 +409,7 @@ function startVisitorMap(section) {
   }
   window.setInterval(readVisible, 3000);
   sync.hidden = false;
-  sync.textContent = zh ? '同步中…' : 'Syncing…';
+  if (!lastSuccess) sync.textContent = zh ? '同步中…' : 'Syncing…';
   if (document.hidden) document.addEventListener('visibilitychange', init);
   else init();
 }
