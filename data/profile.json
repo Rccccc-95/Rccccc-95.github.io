@@ -5,7 +5,7 @@
     "lab": "National Key Laboratory of Target Cognition and Application Technology (TCAT)",
     "bio": [
       "I am a Professor and Ph.D. Supervisor at the Aerospace Information Research Institute, Chinese Academy of Sciences (AIRCAS), and have been selected for a national high-level young talent program. My research spans distributed collaborative intelligence, foundation models and agents, space–air–ground remote sensing, electrical engineering and smart grids, and quantum computing. I study how differences in data and computing resources affect collaborative learning and how reliably models adapt to unfamiliar conditions.",
-      "I received my Ph.D. from Nanyang Technological University in 2022 and my B.E. from Nanjing University of Aeronautics and Astronautics in 2017. Before joining AIRCAS in January 2026, I conducted research at Nanyang Technological University and KTH Royal Institute of Technology as a Wallenberg–NTU Presidential Postdoctoral Fellow and independent Principal Investigator. My earlier work in power and energy systems included data modelling, federated learning, quantum computing, and model adaptation. These topics continue to inform my research in aerospace information and remote sensing."
+      "I received my Ph.D. from Nanyang Technological University in 2022 and my B.E. from Nanjing University of Aeronautics and Astronautics in 2017. Before joining AIRCAS in 2026, I conducted research at Nanyang Technological University and KTH Royal Institute of Technology as a Wallenberg–NTU Presidential Postdoctoral Fellow and independent Principal Investigator. My earlier work in power and energy systems included data modelling, federated learning, quantum computing, and model adaptation. These topics continue to inform my research in aerospace information and remote sensing."
     ],
     "research": [
       {
@@ -61,7 +61,7 @@
     ],
     "experience": [
       {
-        "period": "Jan 2026–present",
+        "period": "2026–present",
         "role": "Professor",
         "institution": "Aerospace Information Research Institute, Chinese Academy of Sciences",
         "detail": "National Key Laboratory of Target Cognition and Application Technology (TCAT); Ph.D. Supervisor."
@@ -169,7 +169,7 @@
     ],
     "awards": [
       {
-        "year": "Nov 2025",
+        "year": "2025",
         "title": "National High-Level Young Talent Program",
         "detail": "Selected for a national young talent program."
       },
@@ -500,7 +500,7 @@
         "url": "https://doi.org/10.1038/s44287-026-00295-6"
       },
       {
-        "date": "2026-01",
+        "date": "2026",
         "text": "I joined the Aerospace Information Research Institute, Chinese Academy of Sciences, as a Professor and Ph.D. Supervisor.",
         "url": "https://people.ucas.ac.cn/~renchao"
       },
@@ -707,7 +707,7 @@
     "lab": "目标认知与应用技术国家级重点实验室（TCAT）",
     "bio": [
       "我是中国科学院空天信息创新研究院研究员、博士生导师，国家级高层次青年人才项目获得者，在目标认知与应用技术国家级重点实验室开展研究。我的研究涉及分布式协同智能、大模型与智能体、空天地遥感、电气工程与智能电网、量子计算。我关注数据和计算资源差异对协同训练的影响，以及模型在复杂环境中的可靠性与适应能力。",
-      "2022 年获新加坡南洋理工大学博士学位，2017 年获南京航空航天大学学士学位。2026 年 1 月加入中科院空天院前，曾在南洋理工大学和瑞典皇家理工学院开展研究，担任 Wallenberg–NTU 校长荣誉研究员，并作为独立 PI 主持科研项目。此前围绕电力与能源系统研究数据建模、联邦学习、量子计算和模型适应，这些研究经验也为目前的空天信息与遥感研究提供参考。"
+      "2022 年获新加坡南洋理工大学博士学位，2017 年获南京航空航天大学学士学位。2026年加入中科院空天院前，曾在南洋理工大学和瑞典皇家理工学院开展研究，担任 Wallenberg–NTU 校长荣誉研究员，并作为独立 PI 主持科研项目。此前围绕电力与能源系统研究数据建模、联邦学习、量子计算和模型适应，这些研究经验也为目前的空天信息与遥感研究提供参考。"
     ],
     "research": [
       {
@@ -763,7 +763,7 @@
     ],
     "experience": [
       {
-        "period": "2026年1月至今",
+        "period": "2026年至今",
         "role": "研究员",
         "institution": "中国科学院空天信息创新研究院",
         "detail": "目标认知与应用技术国家级重点实验室；博士生导师。"
@@ -871,7 +871,7 @@
     ],
     "awards": [
       {
-        "year": "2025年11月",
+        "year": "2025年",
         "title": "国家级高层次青年人才项目",
         "detail": "入选国家级青年人才项目。"
       },
@@ -1202,7 +1202,7 @@
         "url": "https://doi.org/10.1038/s44287-026-00295-6"
       },
       {
-        "date": "2026-01",
+        "date": "2026",
         "text": "加入中国科学院空天信息创新研究院，任研究员、博士生导师。",
         "url": "https://people.ucas.ac.cn/~renchao"
       },

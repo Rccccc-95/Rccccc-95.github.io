@@ -31,6 +31,8 @@ function startVisitorMap(section) {
   const list = section.querySelector('.visitor-list');
   const markers = section.querySelector('.visitor-markers');
   const fallback = section.querySelector('.visitor-fallback');
+  const sync = section.querySelector('.visitor-sync');
+  const retry = section.querySelector('.visitor-retry');
   const tooltip = section.querySelector('.map-label');
   const total = section.querySelector('#visit-count');
   const mappedCount = section.querySelector('.mapped-count');
@@ -40,11 +42,13 @@ function startVisitorMap(section) {
   const areas = new Set(JSON.parse(section.querySelector('#visitor-areas').textContent));
   const locale = document.documentElement.lang;
   const zh = locale === 'zh-CN';
-  const names = new Map([...list.children].map(row => [row.dataset.area, row.firstChild.textContent]));
-  names.set('ZZ', zh ? '来源未知' : 'Unknown');
-  const display = Intl.DisplayNames && new Intl.DisplayNames([locale], {type:'region'});
+  const names = new Map(Object.entries(JSON.parse(section.querySelector('#visitor-names').textContent)));
+  let display;
+  try {
+    if (Intl.DisplayNames) display = new Intl.DisplayNames([locale], {type:'region'});
+  } catch { /* Country codes remain usable on browsers without region labels. */ }
   const number = new Intl.NumberFormat(locale);
-  let latestTotal = Number(total.textContent);
+  let latestTotal = -1;
   let last = '';
   const svg = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
   const country = code => ['TW', 'HK', 'MO'].includes(code) ? 'CN' : areas.has(code) ? code : 'ZZ';
@@ -66,8 +70,13 @@ function startVisitorMap(section) {
   };
   function placeLabel(point) {
     const parts = [nameOf(point.area), point.region, point.city].filter(Boolean)
-      .map(name => zh && Object.hasOwn(localNames, name) ? localNames[name] : name);
+      .map(name => zh && Object.prototype.hasOwnProperty.call(localNames, name) ? localNames[name] : name);
     return [...new Set(parts)].join(' · ');
+  }
+
+  function replace(target, fragment) {
+    target.textContent = '';
+    target.appendChild(fragment);
   }
 
   function show(data) {
@@ -94,8 +103,10 @@ function startVisitorMap(section) {
       points.push({...item,area,region:typeof item.region === 'string' ? item.region : ''});
     }
     const signature = JSON.stringify([entries,points]);
-    if (last === signature) return;
+    if (last === signature) return true;
+    // Do not let a map rendering problem freeze the country totals.
     latestTotal = data.visits;
+    total.textContent = number.format(data.visits);
     const peak = entries[0][1];
     const rows = document.createDocumentFragment();
     for (const [code, count] of entries) {
@@ -112,6 +123,19 @@ function startVisitorMap(section) {
       row.append(label, bar, value);
       rows.append(row);
     }
+    replace(list, rows);
+    try {
+      drawMap(points);
+      last = signature;
+    } catch {
+      markers.textContent = '';
+      legend.hidden = breakdown.hidden = tooltip.hidden = true;
+      mappedCount.textContent = zh ? '地图暂时无法显示' : 'Map unavailable';
+    }
+    return true;
+  }
+
+  function drawMap(points) {
     const placed = [];
     const dots = document.createDocumentFragment();
     const details = document.createDocumentFragment();
@@ -157,17 +181,13 @@ function startVisitorMap(section) {
       dots.append(g);
     }
     clear();
-    list.replaceChildren(rows);
-    markers.replaceChildren(dots);
-    locations.replaceChildren(details);
-    total.textContent = number.format(data.visits);
+    replace(markers, dots);
+    replace(locations, details);
     const covered = number.format(points.reduce((sum,p)=>sum+p.visits,0));
     mappedCount.textContent = points.length
       ? (zh ? 'IP 估算 · 已定位 ' + covered + ' 次访问' : 'IP estimates · ' + covered + ' visits mapped')
       : (zh ? '暂无可定位的访问' : 'No local estimates yet');
     legend.hidden = breakdown.hidden = points.length === 0;
-    fallback.hidden = true;
-    last = signature;
   }
 
   let highlighted = [];
@@ -213,36 +233,77 @@ function startVisitorMap(section) {
   });
   window.addEventListener('resize', clear);
 
-  // One submission per visible page view, including reloads and history restores.
-  // Only the periodic read is skipped when a previous request is still active.
-  let inFlight = 0;
+  // A POST represents a page view. All sync triggers and retries are GET-only.
+  const privateMode = navigator.doNotTrack === '1' || navigator.globalPrivacyControl;
+  if (privateMode) section.querySelector('.visitor-private').hidden = false;
+  const localTime = new Intl.DateTimeFormat(locale, {
+    hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+  });
+  let reading = false;
+  let lastSuccess = 0;
+  let sequence = 0;
+  let committed = 0;
+  let channel;
+  const visible = () => {
+    if (document.hidden) return false;
+    const rect = section.getBoundingClientRect();
+    return rect.top < window.innerHeight && rect.bottom > 0;
+  };
+  function readVisible() {
+    if (visible()) refresh(false);
+  }
+  function disconnected() {
+    sync.dataset.state = 'offline';
+    sync.textContent = lastSuccess
+      ? (zh ? '上次同步 ' : 'Last synced ') + localTime.format(lastSuccess)
+      : (zh ? '未连接' : 'Offline');
+    fallback.hidden = retry.hidden = false;
+  }
+  function synced() {
+    lastSuccess = Date.now();
+    sync.dataset.state = 'live';
+    sync.textContent = (zh ? '已同步 ' : 'Synced ') + localTime.format(lastSuccess);
+    fallback.hidden = retry.hidden = true;
+  }
+  // Tell other visible tabs to read the new total, without sending location data.
+  try {
+    if (window.BroadcastChannel) {
+      channel = new BroadcastChannel('homepage-visit-updates');
+      channel.onmessage = readVisible;
+    }
+  } catch { /* Polling works without cross-tab messaging. */ }
   async function refresh(record, place) {
-    if (!record && inFlight > 0) return;
-    inFlight++;
+    if (!record && (reading || document.hidden)) return;
+    if (!record) reading = true;
+    const ticket = ++sequence;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 9000);
+    const timer = setTimeout(() => controller.abort(), record ? 9000 : 6000);
+    const endpoint = section.dataset.endpoint;
     try {
-      const response = await fetch(section.dataset.endpoint, {
+      const response = await fetch(record ? endpoint : endpoint + '?t=' + Date.now(), {
         method: record ? 'POST' : 'GET',
         credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
         body: record && place ? JSON.stringify(place) : undefined,
         keepalive: record, signal: controller.signal
       });
-      if (!response.ok) return;
+      if (!response.ok) throw new Error('Statistics unavailable');
       const data = await response.json();
-      if (data.visits >= latestTotal) show(data);
+      if (Number.isSafeInteger(data.visits) && data.visits < latestTotal) return;
+      if (!show(data)) throw new Error('Incomplete statistics');
+      committed = Math.max(committed, ticket);
+      synced();
+      if (record && channel) channel.postMessage('updated');
     } catch {
-      // Keep the last successful totals, or the dated HTML fallback.
+      if (ticket >= committed) disconnected();
     } finally {
       clearTimeout(timer);
-      inFlight--;
+      if (!record) reading = false;
     }
   }
   function init() {
     if (document.hidden) return;
     document.removeEventListener('visibilitychange', init);
-    if (location.origin !== 'https://rccccc-95.github.io' ||
-        navigator.doNotTrack === '1' || navigator.globalPrivacyControl) {
+    if (location.origin !== 'https://rccccc-95.github.io' || privateMode) {
       refresh(false);
       return;
     }
@@ -268,10 +329,20 @@ function startVisitorMap(section) {
     if (document.hidden) document.addEventListener('visibilitychange', init);
     else init();
   });
-  window.setInterval(() => {
-    const rect = section.getBoundingClientRect();
-    if (!document.hidden && rect.top < innerHeight && rect.bottom >= 0) refresh(false);
-  }, 120000);
+  retry.addEventListener('click', () => refresh(false));
+  window.addEventListener('online', () => refresh(false));
+  window.addEventListener('offline', disconnected);
+  window.addEventListener('focus', readVisible);
+  document.addEventListener('visibilitychange', readVisible);
+  if (window.IntersectionObserver) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) readVisible();
+    });
+    observer.observe(section);
+  }
+  window.setInterval(readVisible, 3000);
+  sync.hidden = false;
+  sync.textContent = zh ? '同步中…' : 'Syncing…';
   if (document.hidden) document.addEventListener('visibilitychange', init);
   else init();
 }
@@ -392,7 +463,7 @@ if (sectionLinks.length) {
       if (section.getBoundingClientRect().top <= offset + 54) current = link;
     }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-      current = sections.at(-1)?.link;
+      current = sections[sections.length - 1]?.link;
     }
     if (!current || active === current) return;
     active = current;

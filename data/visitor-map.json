@@ -1,16 +1,6 @@
 {
   "endpoint": "https://renchao-visitor-counts.ganfandiyiming.chatgpt.site/v1/visits",
   "since": "2026-12-09",
-  "snapshotDate": "2026-12-21",
-  "counts": {
-    "US": 19,
-    "CN": 9,
-    "JP": 11,
-    "SE": 3,
-    "GB": 1,
-    "NO": 1,
-    "SG": 2
-  },
   "names": {
     "zh": {
       "US": "美国",

@@ -189,15 +189,13 @@ def main():
     require(set(paper_notes) == {p['id'] for p in selected}, 'Research notes must match the selected bibliography.')
     visitor = json.loads((ROOT / 'data/visitor-map.json').read_text())
     atlas = json.loads((ROOT / 'assets/visitor-atlas.json').read_text())
-    counts = visitor['counts']
-    require(sum(counts.values()) == 46 and counts.get('CN') == 9,
-            'Check the 21 December visitor snapshot and the combined count for China.')
-    require(not {'HK', 'MO', 'TW'}.intersection(set(atlas['places']) | set(counts)),
+    require('counts' not in visitor and 'snapshotDate' not in visitor,
+            'Live statistics must not be replaced by a hard-coded visit snapshot.')
+    require(not {'HK', 'MO', 'TW'}.intersection(atlas['places']),
             'The aggregate counter must group Hong Kong, Macao and Taiwan under China.')
     require(set(atlas['locations']) == set(atlas['places']), 'Map projection has missing markers.')
     require(all(0 <= x <= 360 and 0 <= y <= 182 for x, y in atlas['places'].values()),
             'Visitor marker outside projected extent.')
-    require(set(counts) <= set(atlas['places']), 'Missing map marker for a visitor group.')
     try:
         svg = ET.parse(OUT / 'assets/visitor-world.svg').getroot()
         require(svg.get('viewBox') == '0 0 360 182' and svg.find('.//*[@id="coast"]') is not None,
@@ -246,11 +244,14 @@ def main():
     profile = json.loads((ROOT / 'data/profile.json').read_text())
     expected_topics = ['federated', 'foundation', 'aerospace', 'energy', 'quantum']
     require([item['date'] for item in profile['zh']['news']] == [item['date'] for item in profile['en']['news']],
-            'News months differ across languages.')
+            'News dates differ across languages.')
     for lang in ('en', 'zh'):
         news_dates = [item['date'] for item in profile[lang]['news']]
-        require(all(re.fullmatch(r'\d{4}-(0[1-9]|1[012])', d) for d in news_dates)
-                and news_dates == sorted(news_dates, reverse=True), 'Provide every news month, most recent first.')
+        require(news_dates == sorted(news_dates, reverse=True), 'List news most recent first.')
+        require([n.get('url') for n in profile[lang]['news'] if n['date'] == '2026'] ==
+                ['https://people.ucas.ac.cn/~renchao'], 'Use only the year for the AIRCAS appointment.')
+        require(all(d == '2026' or re.fullmatch(r'\d{4}-(0[1-9]|1[012])', d) for d in news_dates),
+                'Provide a month for all other news.')
         for key in ('research', 'contributions'):
             require([item['topic'] for item in profile[lang][key]] == expected_topics,
                     f'{lang}: expected five ordered topics under {key}')
@@ -329,18 +330,14 @@ def main():
             require(endpoints == [visitor['endpoint']], f'{path}: unexpected visitor counter')
             footer = doc.source.partition('id="visitor-map"')[2].partition('</section>')[0]
             require('<a ' not in footer and 'href=' not in footer, f'{path}: visitor links should stay off the map')
-            keys = [a['data-area'] for t, a in doc.tags if t == 'li' and 'data-area' in a]
-            require(sorted(keys) == sorted(counts), f'{path}: check country totals')
+            require('data-area=' not in footer and 'id="visit-count">—</strong>' in footer,
+                    f'{path}: show only live visitor data')
+            require(all(key in footer for key in ['visitor-names', 'visitor-sync', 'visitor-retry', 'visitor-areas']),
+                    f'{path}: missing live sync controls')
             require('class="visitor-markers"></svg>' in footer and 'class="location-list"' in footer,
                     f'{path}: map should be populated only from IP estimates')
             require('30 分钟' not in footer and '30 minutes' not in footer,
                     f'{path}: stale visitor deduplication notice')
-            colors = {code: str(int(4 * ((n - 1) / max(max(counts.values()) - 1, 1))**0.5 + 0.5))
-                      for code, n in counts.items()}
-            require({a['data-area']: a.get('data-level') for t, a in doc.tags if t == 'li' and 'data-area' in a} == colors,
-                    f'{path}: inaccurate country chart colors')
-            require(f'id="visit-count">{sum(counts.values())}</strong>' in footer,
-                    f'{path}: missing historical total')
             rows = [a for t, a in doc.tags if t == 'li' and 'publication' in a.get('class', '').split()]
             expected = len(publications) if filename == 'publications.html' else selected_count
             require(len(rows) == expected, f'{path}: expected {expected} publication rows, found {len(rows)}')
@@ -387,7 +384,7 @@ def main():
                 require(degree_box.count('<li>') == 2 and '081002' in degree_box and '085400' in degree_box,
                         f'{path}: expected two distinct admission programs')
                 require([a['datetime'] for tag, a in doc.tags if tag == 'time' and 'datetime' in a] ==
-                        [n['date'] for n in language_profile['news']], f'{path}: monthly timeline invalid')
+                        [n['date'] for n in language_profile['news']], f'{path}: news timeline invalid')
                 for update in language_profile['news']:
                     require(normalized(update['text']) in section_text.get('news', ''), f'{path}: missing news item')
                 for paper in selected:
