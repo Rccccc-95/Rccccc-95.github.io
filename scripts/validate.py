@@ -253,7 +253,8 @@ def main():
             'News dates differ across languages.')
     for lang in ('en', 'zh'):
         require(all(re.fullmatch(r'\d{4}(?:–\d{4}|年至今|–present)?', item['period'])
-                    for item in profile[lang]['experience']), 'Work dates must use years only.')
+                    for section in ('experience', 'education') for item in profile[lang][section]),
+                'Work and education dates must use years only.')
         require(profile[lang]['awards'][0]['year'] == '2025', 'Use a numeric year for the talent award.')
         news_dates = [item['date'] for item in profile[lang]['news']]
         require(news_dates == sorted(news_dates, reverse=True), 'List news most recent first.')
